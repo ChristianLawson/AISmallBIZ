@@ -1,0 +1,30 @@
+# AISmallBiz
+
+> Free AI help for small businesses: practical guides, workflows, and
+> tools for Google Maps, social media, hiring, and daily operations.
+> Aimed first at NYC small businesses, intended for every small
+> business in America.
+
+## Guides
+
+- [Start Here](https://www.aismallbiz.org/start-here): the router page
+  for picking the right guide.
+- [Guides](https://www.aismallbiz.org/guides): the full guide library.
+- [AI Search Prep](https://www.aismallbiz.org/ai-search-prep): how a
+  small business gets found and recommended by AI assistants, not
+  just Google.
+- [Social Media Guide](https://www.aismallbiz.org/social-media-guide):
+  free and paid scheduling tools, with posting habits that keep a
+  business visible.
+- [Home Services](https://www.aismallbiz.org/home-services): a
+  playbook for plumbers, contractors, and similar trades.
+- Industry guides also cover delis, retail, restaurants, salons,
+  bakeries, pizza shops, fitness studios, cleaning services, and more,
+  each at /[industry]-guide.
+
+## Notes
+
+- This site is free. There is no sign up fee or paywall on the guides.
+- Built on the idea that large businesses can already afford constant
+  AI-driven content and search presence; AISmallBiz gives small
+  businesses that same capability for free.
