@@ -2,9 +2,10 @@
 type AccessControlState__45017055 =
   {
     var adminAssigned : Bool;
-    userRoles : Map__386906547<Principal, UserRole__1073662873>
+    userRoles : Map__175655829<Principal, UserRole__1073662873>
   };
 type ApprovalStatus__944573617 = {#approved; #pending; #rejected};
+type AuthorType__140731486 = {#admin; #community};
 type AuthorType__705314743 = {#admin; #community};
 type AuthorType__873987400 = {#admin; #community};
 type BusinessProfile__463469443 =
@@ -19,6 +20,18 @@ type BusinessProfile__463469443 =
     subscriptionTier : ?SubscriptionTier__469126857;
     teamSize : TeamSize__1003787933
   };
+type BusinessProfile__588485413 =
+  {
+    businessName : Text;
+    email : ?Text;
+    goals : [Goal__96474166];
+    industryType : IndustryType__874095638;
+    location : Text;
+    name : ?Text;
+    signupDate : ?Int;
+    subscriptionTier : ?SubscriptionTier__365193487;
+    teamSize : TeamSize__742310813
+  };
 type BusinessProfile__98684351 =
   {
     businessName : Text;
@@ -32,6 +45,7 @@ type BusinessProfile__98684351 =
     teamSize : TeamSize__423514047
   };
 type ContributionId__128687992 = Nat;
+type ContributionStatus__692023512 = {#approved; #pending; #rejected};
 type ContributionStatus__714759334 = {#approved; #pending; #rejected};
 type ContributionStatus__959521044 = {#approved; #pending; #rejected};
 type Contribution__578882276 =
@@ -47,6 +61,20 @@ type Contribution__578882276 =
     submittedAt : Timestamp__301639476;
     title : Text;
     topic : Topic__36306924
+  };
+type Contribution__807522591 =
+  {
+    authorName : Text;
+    authorPrincipal : Principal;
+    businessContext : Text;
+    content : Text;
+    id : Nat;
+    rejectionReason : ?Text;
+    reviewedAt : ?Int;
+    status : ContributionStatus__692023512;
+    submittedAt : Int;
+    title : Text;
+    topic : Topic__362495133
   };
 type Contribution__843760347 =
   {
@@ -64,6 +92,26 @@ type Contribution__843760347 =
   };
 type CourseId__331402257 = Nat;
 type Course__1042965152 =
+  {
+    addedAt : Int;
+    borough : Text;
+    category : Text;
+    contactPhone : Text;
+    courseType : Text;
+    description : Text;
+    endDate : Text;
+    expiresAt : Int;
+    fetchedAt : Int;
+    id : Nat;
+    isExpired : Bool;
+    isNew : Bool;
+    language : Text;
+    location : Text;
+    registrationUrl : Text;
+    startDate : Text;
+    title : Text
+  };
+type Course__331341874 =
   {
     addedAt : Int;
     borough : Text;
@@ -103,10 +151,12 @@ type Course__771579559 =
     startDate : Text;
     title : Text
   };
-type Data__265875254<K, V> = {var count : Nat__58649523; kvs : [var ?(K, V)]};
-type Data__859131645<T> = {var count : Nat__58649523; elements : [var ?T]};
+type Data__1012705489<T> = {var count : Nat__565224867; elements : [var ?T]};
+type Data__1061330525<K, V> =
+  {var count : Nat__565224867; kvs : [var ?(K, V)]};
 type Goal__827988172 = {#businessPlanning; #googleMaps; #socialAds};
 type Goal__958190818 = {#businessPlanning; #googleMaps; #socialAds};
+type Goal__96474166 = {#businessPlanning; #googleMaps; #socialAds};
 type GuideId__241435462 = Nat;
 type Guide__1060396992 =
   {
@@ -122,6 +172,21 @@ type Guide__1060396992 =
     recommendedNext : [Nat];
     title : Text;
     topic : Topic__264845797
+  };
+type Guide__193987299 =
+  {
+    authorName : Text;
+    authorType : AuthorType__140731486;
+    businessTypeTags : [Text];
+    content : Text;
+    excerpt : Text;
+    id : Nat;
+    isPublished : Bool;
+    publishedAt : ?Int;
+    readTimeMinutes : Nat;
+    recommendedNext : [Nat];
+    title : Text;
+    topic : Topic__362495133
   };
 type Guide__386566805 =
   {
@@ -162,70 +227,137 @@ type IndustryType__694657784 =
     #retail;
     #salon
   };
-type Internal__161573640<K, V> =
-  {children : [var ?Node__430031793<K, V>]; data : Data__265875254<K, V>};
-type Internal__778364379<T> =
-  {children : [var ?Node__1045371124<T>]; data : Data__859131645<T>};
-type Leaf__1045638083<K, V> = {data : Data__265875254<K, V>};
-type Leaf__776840865<T> = {data : Data__859131645<T>};
-type List__1004628775<T> =
+type IndustryType__874095638 =
   {
-    var blockIndex : Nat__58649523;
-    var blocks : [var [var ?T]];
-    var elementIndex : Nat__58649523
+    #consulting;
+    #deli;
+    #newBusiness;
+    #onlineServices;
+    #other;
+    #poolHall;
+    #restaurant;
+    #retail;
+    #salon
   };
-type List__89170296<T> = List__1004628775<T>;
-type Map__13625999<K, V> =
-  {var root : Node__430031793<K, V>; var size : Nat__58649523};
-type Map__386906547<K, V> = Map__670138087<K, V>;
-type Map__670138087<K, V> = Map__13625999<K, V>;
-type Nat__58649523 = Nat__920180692;
+type Int__326488490 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__1027873607<T> =
+  {children : [var ?Node__467501754<T>]; data : Data__1012705489<T>};
+type Internal__1060388275<K, V> =
+  {children : [var ?Node__1010487028<K, V>]; data : Data__1061330525<K, V>};
+type Leaf__537180585<T> = {data : Data__1012705489<T>};
+type Leaf__8515789<K, V> = {data : Data__1061330525<K, V>};
+type List__837846721<T> = List__931548990<T>;
+type List__931548990<T> =
+  {
+    var blockIndex : Nat__565224867;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__565224867
+  };
+type Map__175655829<K, V> = Map__975833162<K, V>;
+type Map__925935234<K, V> =
+  {var root : Node__1010487028<K, V>; var size : Nat__565224867};
+type Map__975833162<K, V> = Map__925935234<K, V>;
+type Nat__565224867 = Nat__920180692;
 type Nat__920180692 = Nat;
+type NewActor__175984543 =
+  {
+    accessControlState : AccessControlState__45017055;
+    approvalState : UserApprovalState__666071610;
+    contributionState : {var nextContributionId : Nat};
+    contributions : List__837846721<Contribution__807522591>;
+    courseState : {var nextCourseId : Nat};
+    courseTimerId : {var value : Nat};
+    courses : List__837846721<Course__331341874>;
+    emailSubscribers : State__831079374;
+    guideState : {var nextGuideId : Nat};
+    guides : List__837846721<Guide__193987299>;
+    lastCourseFetch : {var value : Int};
+    newsletterContent : Map__175655829<Nat, NewsletterContent__595936216>;
+    outageState : {var nextOutageId : Nat};
+    outages : List__837846721<OutageRecord__677115207>;
+    profiles : Map__175655829<Principal, BusinessProfile__588485413>;
+    subscriberNames : Map__175655829<Text, Text>;
+    unsubscribeTokens : State__544604036;
+    verificationTokens : State__548007775;
+    verifiedEmails : State__344192770
+  };
 type NewActor__918492184 =
   {
     accessControlState : AccessControlState__45017055;
     approvalState : UserApprovalState__666071610;
     contributionState : {var nextContributionId : Nat};
-    contributions : List__89170296<Contribution__843760347>;
+    contributions : List__837846721<Contribution__843760347>;
     courseState : {var nextCourseId : Nat};
     courseTimerId : {var value : Nat};
-    courses : List__89170296<Course__1042965152>;
-    emailSubscribers : State__800379463;
+    courses : List__837846721<Course__1042965152>;
+    emailSubscribers : State__831079374;
     guideState : {var nextGuideId : Nat};
-    guides : List__89170296<Guide__1060396992>;
+    guides : List__837846721<Guide__1060396992>;
     lastCourseFetch : {var value : Int};
-    newsletterContent : Map__386906547<Nat, NewsletterContent__1043750068>;
+    newsletterContent : Map__175655829<Nat, NewsletterContent__1043750068>;
     outageState : {var nextOutageId : Nat};
-    outages : List__89170296<OutageRecord__498438456>;
-    profiles : Map__386906547<Principal, BusinessProfile__98684351>;
-    subscriberNames : Map__386906547<Text, Text>;
-    verifiedEmails : State__958573863
+    outages : List__837846721<OutageRecord__498438456>;
+    profiles : Map__175655829<Principal, BusinessProfile__98684351>;
+    subscriberNames : Map__175655829<Text, Text>;
+    verifiedEmails : State__344192770
   };
 type NewsletterContent__1043750068 = {htmlBody : Text; subject : Text};
+type NewsletterContent__595936216 = {htmlBody : Text; subject : Text};
 type NewsletterContent__745117606 = {htmlBody : Text; subject : Text};
-type Node__1045371124<T> =
-  {#internal : Internal__778364379<T>; #leaf : Leaf__776840865<T>};
-type Node__430031793<K, V> =
-  {#internal : Internal__161573640<K, V>; #leaf : Leaf__1045638083<K, V>};
+type Node__1010487028<K, V> =
+  {#internal : Internal__1060388275<K, V>; #leaf : Leaf__8515789<K, V>};
+type Node__467501754<T> =
+  {#internal : Internal__1027873607<T>; #leaf : Leaf__537180585<T>};
 type OldActor__309866086 =
   {
     accessControlState : AccessControlState__45017055;
     allProviderNames : [Text];
     approvalState : UserApprovalState__666071610;
     contributionState : {var nextContributionId : Nat};
-    contributions : List__89170296<Contribution__843760347>;
+    contributions : List__837846721<Contribution__843760347>;
     courseState : {var nextCourseId : Nat};
     courseTimerId : {var value : Nat};
-    courses : List__89170296<Course__1042965152>;
+    courses : List__837846721<Course__1042965152>;
     guideState : {var nextGuideId : Nat};
-    guides : List__89170296<Guide__1060396992>;
+    guides : List__837846721<Guide__1060396992>;
     lastCourseFetch : {var value : Int};
     outageState : {var nextOutageId : Nat};
-    outages : List__89170296<OutageRecord__498438456>;
-    profiles : Map__386906547<Principal, BusinessProfile__98684351>
+    outages : List__837846721<OutageRecord__498438456>;
+    profiles : Map__175655829<Principal, BusinessProfile__98684351>
+  };
+type OldActor__870326314 =
+  {
+    accessControlState : AccessControlState__45017055;
+    approvalState : UserApprovalState__666071610;
+    contributionState : {var nextContributionId : Nat};
+    contributions : List__837846721<Contribution__807522591>;
+    courseState : {var nextCourseId : Nat};
+    courseTimerId : {var value : Nat};
+    courses : List__837846721<Course__331341874>;
+    emailSubscribers : State__831079374;
+    guideState : {var nextGuideId : Nat};
+    guides : List__837846721<Guide__193987299>;
+    lastCourseFetch : {var value : Int};
+    newsletterContent : Map__175655829<Nat, NewsletterContent__595936216>;
+    outageState : {var nextOutageId : Nat};
+    outages : List__837846721<OutageRecord__677115207>;
+    profiles : Map__175655829<Principal, BusinessProfile__588485413>;
+    subscriberNames : Map__175655829<Text, Text>;
+    verifiedEmails : State__344192770
   };
 type OutageId__785580633 = Nat;
 type OutageRecord__498438456 =
+  {
+    date : Text;
+    durationHours : Float;
+    id : Nat;
+    incidentType : Text;
+    nycImpactDescription : Text;
+    provider : Text;
+    regionScope : Text
+  };
+type OutageRecord__677115207 =
   {
     date : Text;
     durationHours : Float;
@@ -245,91 +377,113 @@ type OutageRecord__770303007 =
     provider : Text;
     regionScope : Text
   };
-type Set__195681557<T> = Set__29061695<T>;
-type Set__29061695<T> =
-  {var root : Node__1045371124<T>; var size : Nat__58649523};
-type State__800379463 =
+type Pending__301187763 = {createdAt : Time__947132877; email : Text};
+type Set__1052680779<T> = Set__753738869<T>;
+type Set__753738869<T> =
+  {var root : Node__467501754<T>; var size : Nat__565224867};
+type State__344192770 = {verifiedEmails : Set__1052680779<Text>};
+type State__544604036 =
+  {
+    bySubscription : Map__175655829<Text, Text>;
+    byToken : Map__175655829<Text, Subscription__638762636>
+  };
+type State__548007775 = {tokens : Map__175655829<Text, Pending__301187763>};
+type State__831079374 =
   {
     var idGen : Nat;
-    topics : Map__386906547<Nat, TopicRecord__34462814>;
-    topicsByName : Map__386906547<Text, Nat>
+    topics : Map__175655829<Nat, TopicRecord__507126506>;
+    topicsByName : Map__175655829<Text, Nat>
   };
-type State__958573863 = {verifiedEmails : Set__195681557<Text>};
+type SubscriptionTier__365193487 = {#free; #paid};
 type SubscriptionTier__469126857 = {#free; #paid};
 type SubscriptionTier__67133760 = {#free; #paid};
+type Subscription__638762636 = {email : Text; topicId : Nat};
 type TeamSize__1003787933 = {#medium; #small; #solo};
 type TeamSize__423514047 = {#medium; #small; #solo};
+type TeamSize__742310813 = {#medium; #small; #solo};
+type Time__504000406 = Int__326488490;
+type Time__947132877 = Time__504000406;
 type Timestamp__301639476 = Int;
-type TopicRecord__34462814 =
-  {var name : Text; subscribers : Set__195681557<Text>};
+type TopicRecord__507126506 =
+  {var name : Text; subscribers : Set__1052680779<Text>};
 type Topic__264845797 =
+  {#branding; #businessPlanning; #googleMaps; #socialAds; #techUpgrades};
+type Topic__362495133 =
   {#branding; #businessPlanning; #googleMaps; #socialAds; #techUpgrades};
 type Topic__36306924 =
   {#branding; #businessPlanning; #googleMaps; #socialAds; #techUpgrades};
 type UserApprovalState__666071610 =
-  {var approvalStatus : Map__386906547<Principal, ApprovalStatus__944573617>};
+  {var approvalStatus : Map__175655829<Principal, ApprovalStatus__944573617>};
 type UserRole__1073662873 = {#admin; #guest; #user};
 {
-  "20260828_120000" : (old : OldActor__309866086) -> NewActor__918492184
+  "20260828_120000" : (old : OldActor__309866086) -> NewActor__918492184;
+  "20260829_120000" : (old : OldActor__870326314) -> NewActor__175984543
 }
 actor  {
   stable accessControlState :
     {
       var adminAssigned : Bool;
-      userRoles : Map__386906547<Principal, UserRole__1073662873>
+      userRoles : Map__175655829<Principal, UserRole__1073662873>
     };
   stable approvalState :
     {
       var approvalStatus :
-        Map__386906547<Principal, ApprovalStatus__944573617>
+        Map__175655829<Principal, ApprovalStatus__944573617>
     };
   stable contributionState : {var nextContributionId : Nat};
   stable contributions :
     {
-      var blockIndex : Nat__58649523;
+      var blockIndex : Nat__565224867;
       var blocks : [var [var ?Contribution__578882276]];
-      var elementIndex : Nat__58649523
+      var elementIndex : Nat__565224867
     };
   stable courseState : {var nextCourseId : Nat};
   stable courseTimerId : {var value : Nat};
   stable courses :
     {
-      var blockIndex : Nat__58649523;
+      var blockIndex : Nat__565224867;
       var blocks : [var [var ?Course__771579559]];
-      var elementIndex : Nat__58649523
+      var elementIndex : Nat__565224867
     };
   stable emailSubscribers :
     {
       var idGen : Nat;
-      topics : Map__386906547<Nat, TopicRecord__34462814>;
-      topicsByName : Map__386906547<Text, Nat>
+      topics : Map__175655829<Nat, TopicRecord__507126506>;
+      topicsByName : Map__175655829<Text, Nat>
     };
   stable guideState : {var nextGuideId : Nat};
   stable guides :
     {
-      var blockIndex : Nat__58649523;
+      var blockIndex : Nat__565224867;
       var blocks : [var [var ?Guide__386566805]];
-      var elementIndex : Nat__58649523
+      var elementIndex : Nat__565224867
     };
   stable lastCourseFetch : {var value : Timestamp__301639476};
   stable newsletterContent :
     {
-      var root : Node__430031793<Nat, NewsletterContent__745117606>;
-      var size : Nat__58649523
+      var root : Node__1010487028<Nat, NewsletterContent__745117606>;
+      var size : Nat__565224867
     };
   stable outageState : {var nextOutageId : Nat};
   stable outages :
     {
-      var blockIndex : Nat__58649523;
+      var blockIndex : Nat__565224867;
       var blocks : [var [var ?OutageRecord__770303007]];
-      var elementIndex : Nat__58649523
+      var elementIndex : Nat__565224867
     };
   stable profiles :
     {
-      var root : Node__430031793<Principal, BusinessProfile__463469443>;
-      var size : Nat__58649523
+      var root : Node__1010487028<Principal, BusinessProfile__463469443>;
+      var size : Nat__565224867
     };
   stable subscriberNames :
-    {var root : Node__430031793<Text, Text>; var size : Nat__58649523};
-  stable verifiedEmails : {verifiedEmails : Set__195681557<Text>}
+    {var root : Node__1010487028<Text, Text>; var size : Nat__565224867};
+  stable unsubscribeTokens :
+    {
+      bySubscription : Map__175655829<Text, Text>;
+      byToken : Map__175655829<Text, Subscription__638762636>
+    };
+  stable verificationTokens :
+    {tokens : Map__175655829<Text, Pending__301187763>};
+  stable verifiedEmails : {verifiedEmails : Set__1052680779<Text>}
 };

@@ -165,7 +165,7 @@ export default function LawFirmsGuide() {
                 className="flex items-start gap-3 rounded-[calc(var(--radius)*2)] bg-card border border-border p-4"
                 data-ocid={`law_firms_guide.prompts.item.${index + 1}`}
               >
-                <span className="shrink-0 w-7 h-7 rounded-full bg-[rgba(99,102,241,0.1)] text-[#6366F1] text-sm font-bold flex items-center justify-center">
+                <span className="shrink-0 w-7 h-7 rounded-full bg-[rgba(99,102,241,0.1)] text-[rgb(var(--accent-indigo-text))] text-sm font-bold flex items-center justify-center">
                   {index + 1}
                 </span>
                 <p className="text-[0.9375rem] leading-[1.65] text-[rgb(var(--text-readable))]">

@@ -88,7 +88,7 @@ export function CleaningServiceImmediateWinsSection() {
       <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
         7-Day Immediate Wins Action Plan
       </h2>
-      <p className="text-[#71717A] text-lg mb-8 max-w-2xl">
+      <p className="text-muted-readable text-lg mb-8 max-w-2xl">
         One concrete action per day. Do these 7 things and you&rsquo;ll be ahead
         of 90% of your cleaning service competitors.
       </p>

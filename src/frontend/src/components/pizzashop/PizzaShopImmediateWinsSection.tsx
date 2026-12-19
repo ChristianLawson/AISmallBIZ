@@ -234,9 +234,9 @@ export function PizzaShopImmediateWinsSection() {
           <CheckCircle2 size={20} style={{ color: ACCENT }} />
         </div>
         <div>
-          <h4 className="font-display font-bold text-foreground mb-1">
+          <h3 className="font-display font-bold text-foreground mb-1">
             After Day 7: What Comes Next
-          </h4>
+          </h3>
           <p className="text-sm text-muted-foreground leading-relaxed">
             You now have a permit roadmap, a location shortlist, a priced menu,
             a social media strategy, SBS support, and an equipment plan. The

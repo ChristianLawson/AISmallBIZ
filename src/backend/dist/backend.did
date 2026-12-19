@@ -262,9 +262,18 @@ type AdminStats =
    totalPublished: nat;
  };
 service : {
+  _caffeineEmailConfirmVerification: (token: text) ->
+   (variant {
+      err: text;
+      ok: text;
+    });
+  _caffeineEmailUnsubscribe: (token: text) ->
+   (variant {
+      err: text;
+      ok: record {topic: opt text;};
+    });
   _caffeineEmailUnsubscribeFromTopic: (args:
    _CaffeineEmailUnsubscribeArgs) -> (_CaffeineEmailUnsubscribeResult);
-  _caffeineEmailVerify: (email: text) -> ();
   _initializeAccessControl: () -> ();
   addNewsletterTopic: (name: text) -> (nat);
   approveContribution: (id: ContributionId) -> (bool);
@@ -275,6 +284,7 @@ service : {
   fetchCourses: () -> ();
   fetchProviderHealthStatus: () -> (vec ProviderHealthStatus);
   getAdminStats: () -> (AdminStats) query;
+  getApiDoc: () -> (text) query;
   getBusinessProfile: () -> (opt BusinessProfile) query;
   getCallerUserRole: () -> (UserRole) query;
   getCourses: () -> (vec Course) query;

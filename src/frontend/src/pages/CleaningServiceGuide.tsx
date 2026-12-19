@@ -155,7 +155,7 @@ export default function CleaningServiceGuide() {
               </span>
             </h1>
 
-            <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-[#71717A]">
+            <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-muted-readable">
               You get a complete 7-day action plan that fills your booking
               calendar with paying residential clients, plus service packages,
               referral systems, and Appreciated Branding tactics that turn one
@@ -235,7 +235,7 @@ export default function CleaningServiceGuide() {
                   "flex items-center gap-1.5 whitespace-nowrap text-[15px] font-medium px-3 py-2 rounded-md transition-colors duration-200 shrink-0",
                   activeSection === s.id
                     ? "bg-[#EEF2FF] text-[#6366F1]"
-                    : "text-zinc-500 hover:text-[#6366F1]",
+                    : "text-muted-readable hover:text-primary-text",
                 ].join(" ")}
               >
                 <s.icon size={12} />
@@ -248,6 +248,7 @@ export default function CleaningServiceGuide() {
 
       {/* PAGE CONTENT */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-20">
+        <h2 className="sr-only">Getting started</h2>
         <GuidePrerequisiteBanner />
 
         <GuideTabToggle

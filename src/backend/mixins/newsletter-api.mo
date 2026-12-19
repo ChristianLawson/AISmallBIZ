@@ -1,16 +1,20 @@
 import Map "mo:core/Map";
 import Runtime "mo:core/Runtime";
-import Text "mo:core/Text";
 import AccessControl "mo:caffeineai-authorization/access-control";
-import EmailClient "mo:caffeineai-email/emailClient";
 import Subscribers "mo:caffeineai-email-marketing/subscribers";
+import Marketing "mo:caffeineai-email-marketing/marketing";
+import UnsubscribeTokens "mo:caffeineai-email-marketing/unsubscribeTokens";
 import VerifiedEmails "mo:caffeineai-email-verification/verifiedEmails";
+import Verification "mo:caffeineai-email-verification/verification";
+import VerificationTokens "mo:caffeineai-email-verification/verificationTokens";
 import NewsletterTypes "../types/newsletter";
 
 mixin (
   accessControlState : AccessControl.AccessControlState,
   emailSubscribers : Subscribers.State,
   verifiedEmails : VerifiedEmails.State,
+  unsubscribeTokens : UnsubscribeTokens.State,
+  verificationTokens : VerificationTokens.State,
   subscriberNames : Map.Map<Text, Text>,
   newsletterContent : Map.Map<Nat, NewsletterTypes.NewsletterContent>,
 ) {
@@ -31,7 +35,8 @@ mixin (
       };
     };
     subscriberNames.add(email, firstName);
-    let result = await EmailClient.sendVerificationEmail(
+    let result = await Verification.sendVerificationEmail(
+      verificationTokens,
       "no-reply",
       [email],
       "Confirm your newsletter subscription",
@@ -83,7 +88,7 @@ mixin (
     if (not AccessControl.hasPermission(accessControlState, caller, #admin)) {
       Runtime.trap("Unauthorized: Only admins can remove newsletter topics");
     };
-    Subscribers.removeTopic(emailSubscribers, topicId);
+    Subscribers.removeTopic(emailSubscribers, unsubscribeTokens, topicId);
     newsletterContent.remove(topicId);
   };
 
@@ -110,20 +115,21 @@ mixin (
   func sendNewsletterForTopicName(topicName : Text) : async () {
     let topicId = Subscribers.getTopicId(emailSubscribers, topicName) ?? Runtime.trap("Topic not found: " # topicName);
     let content = newsletterContent.get(topicId) ?? Runtime.trap("No newsletter content set for topic: " # topicName);
-    let recipientEmails = Subscribers.verified(emailSubscribers, verifiedEmails, topicId) ?? [];
-    if (recipientEmails.size() == 0) { return };
-    let finalHtmlBody = if (content.htmlBody.contains(#text "{{UNSUBSCRIBE_URL}}")) {
-      content.htmlBody;
-    } else {
-      content.htmlBody # "<br><br>To unsubscribe from this newsletter <a href=\"{{UNSUBSCRIBE_URL}}\">click here</a>";
-    };
-    let recipients = recipientEmails.filterMap(func(email) {
-      switch (subscriberNames.get(email)) {
-        case (?firstName) { ?{ email; substitutions = ?[("NAME", firstName)] } };
-        case null { ?{ email; substitutions = null } };
-      };
-    });
-    let result = await EmailClient.sendMarketingEmail(topicId, "no-reply", recipients, content.subject, finalHtmlBody);
+    let result = await Marketing.sendMarketingEmail(
+      emailSubscribers,
+      verifiedEmails,
+      unsubscribeTokens,
+      topicId,
+      "no-reply",
+      content.subject,
+      content.htmlBody,
+      func(email) {
+        switch (subscriberNames.get(email)) {
+          case (?firstName) { [("NAME", firstName)] };
+          case null { [] };
+        };
+      },
+    );
     switch (result) {
       case (#ok) {};
       case (#err(error)) { Runtime.trap("Failed to send newsletter: " # error) };

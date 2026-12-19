@@ -290,7 +290,10 @@ export function PizzaShopWomensStrategySection() {
                 className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5"
                 style={{ background: `${ACCENT}40` }}
               >
-                <span className="text-xs font-bold" style={{ color: "#fff" }}>
+                <span
+                  className="text-xs font-bold"
+                  style={{ color: "#27272a" }}
+                >
                   {i + 1}
                 </span>
               </div>

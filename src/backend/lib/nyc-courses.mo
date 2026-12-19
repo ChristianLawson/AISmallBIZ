@@ -220,8 +220,7 @@ module {
         } else if (c == '}') {
           depth -= 1;
           if (depth == 0) {
-            let len = i - start + 1;
-            let sliceChars = chars.sliceToArray(start, start + len);
+            let sliceChars = chars.sliceToArray(start, i + 1);
             let slice = Text.fromArray(sliceChars);
             results.add(slice);
           };

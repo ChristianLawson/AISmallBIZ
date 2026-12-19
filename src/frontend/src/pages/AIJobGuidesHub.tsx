@@ -151,7 +151,7 @@ export default function AIJobGuidesHub() {
                       {guide.name}
                     </h3>
                     <span
-                      className="shrink-0 w-9 h-9 rounded-full bg-[rgba(99,102,241,0.08)] text-[#6366F1] flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5"
+                      className="shrink-0 w-9 h-9 rounded-full bg-[rgba(99,102,241,0.08)] text-[rgb(var(--accent-indigo-text))] flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5"
                       aria-hidden="true"
                     >
                       <Icon className="w-4 h-4" />
@@ -161,7 +161,7 @@ export default function AIJobGuidesHub() {
                     {guide.description}
                   </p>
                   <span
-                    className="inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold text-[#6366F1] mt-1"
+                    className="inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold text-[rgb(var(--accent-indigo-text))] mt-1"
                     data-ocid={`ai_job_guides.link.${index + 1}`}
                   >
                     Read the {guide.name} guide

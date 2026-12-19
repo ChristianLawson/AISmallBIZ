@@ -174,7 +174,7 @@ export default function PizzaShopGuide() {
 
             <RotatingText />
 
-            <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-[#71717A]">
+            <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-muted-readable">
               You get a complete, step-by-step playbook for moving your mobile
               pizza truck into a profitable brick-and-mortar store. Following it
               protects your revenue, saves you months of permit and equipment
@@ -220,8 +220,8 @@ export default function PizzaShopGuide() {
                 className={[
                   "flex items-center gap-1.5 whitespace-nowrap text-[15px] font-medium px-3 py-2 rounded-md transition-colors duration-200 shrink-0",
                   activeSection === s.id
-                    ? "bg-[#FFF7ED] text-[#D97706]"
-                    : "text-zinc-500 hover:text-[#D97706]",
+                    ? "bg-[#FFF7ED] text-[#92400E]"
+                    : "text-muted-readable hover:text-primary-text",
                 ].join(" ")}
               >
                 <s.icon size={14} />
@@ -234,6 +234,7 @@ export default function PizzaShopGuide() {
 
       {/* PAGE CONTENT */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-20">
+        <h2 className="sr-only">Getting started</h2>
         <GuidePrerequisiteBanner />
 
         <GuideTabToggle
@@ -349,7 +350,7 @@ export default function PizzaShopGuide() {
                   <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
                     Appreciated Branding for Pizza Shops
                   </h2>
-                  <p className="text-[#71717A] text-lg mb-8 max-w-2xl">
+                  <p className="text-muted-readable text-lg mb-8 max-w-2xl">
                     Your brand is not your logo. It is the feeling customers get
                     when they walk in, smell the dough, and see your oven. Reid
                     Holmes' framework helps you build that feeling
@@ -361,7 +362,7 @@ export default function PizzaShopGuide() {
                       <h3 className="font-semibold text-foreground mb-3">
                         The Four Pillars
                       </h3>
-                      <ul className="space-y-3 text-[15px] text-[#71717A]">
+                      <ul className="space-y-3 text-[15px] text-muted-readable">
                         <li>
                           <strong className="text-foreground">
                             Consistency:
@@ -394,7 +395,7 @@ export default function PizzaShopGuide() {
                       <h3 className="font-semibold text-foreground mb-3">
                         Signage & Visual Identity
                       </h3>
-                      <ul className="space-y-2 text-[15px] text-[#71717A]">
+                      <ul className="space-y-2 text-[15px] text-muted-readable">
                         <li>
                           Hand-painted sign over digital: artisan credibility
                         </li>
@@ -441,7 +442,7 @@ export default function PizzaShopGuide() {
               <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
                 Women's Strategy for Pizza Shops
               </h2>
-              <p className="text-[#71717A] text-lg mb-8 max-w-2xl">
+              <p className="text-muted-readable text-lg mb-8 max-w-2xl">
                 Women make 85% of household food purchasing decisions. A pizza
                 shop that welcomes women wins families, groups, and repeat
                 orders.
@@ -452,7 +453,7 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     Safety & Comfort
                   </h3>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>Well-lit entrance and parking area</li>
                     <li>Clear sightlines from street to counter</li>
                     <li>Clean, well-stocked restrooms (non-negotiable)</li>
@@ -464,7 +465,7 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     Menu Appeal
                   </h3>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>Salad and lighter options (not just pizza)</li>
                     <li>Gluten-free and vegan alternatives</li>
                     <li>Half-pie options for smaller groups</li>
@@ -476,7 +477,7 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     Atmosphere
                   </h3>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>Comfortable seating with back support</li>
                     <li>Conversational noise level (not sports-bar loud)</li>
                     <li>Clean, uncluttered tables and floors</li>
@@ -488,7 +489,7 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     Marketing
                   </h3>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>Mom-focused social content (easy weeknight dinners)</li>
                     <li>Group ordering incentives for book clubs, teams</li>
                     <li>Loyalty program with family-friendly rewards</li>
@@ -528,7 +529,7 @@ export default function PizzaShopGuide() {
               <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
                 Atmosphere & Design
               </h2>
-              <p className="text-[#71717A] text-lg mb-8 max-w-2xl">
+              <p className="text-muted-readable text-lg mb-8 max-w-2xl">
                 The best pizza shops sell an experience, not just food. The oven
                 is your stage. The seating is your theater. Design both
                 intentionally.
@@ -539,12 +540,12 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     Open Kitchen Layout
                   </h3>
-                  <p className="text-[15px] text-[#71717A] mb-3">
+                  <p className="text-[15px] text-muted-readable mb-3">
                     Position your oven so customers see the dough toss, the
                     sauce spread, and the cheese melt. The open kitchen builds
                     trust, creates theater, and justifies premium pricing.
                   </p>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>Oven visible within 5 seconds of entering</li>
                     <li>Prep counter as a performance stage</li>
                     <li>Clean, organized mise en place on display</li>
@@ -555,12 +556,12 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     Seating Flow
                   </h3>
-                  <p className="text-[15px] text-[#71717A] mb-3">
+                  <p className="text-[15px] text-muted-readable mb-3">
                     Design for three customer modes: quick slice (5 min), casual
                     dine (30 min), and group gathering (60+ min). Each needs
                     different seating and spacing.
                   </p>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>High-top counters for quick slice customers</li>
                     <li>Banquette seating for families and groups</li>
                     <li>Communal table for solo diners and laptop users</li>
@@ -571,7 +572,7 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     Lighting
                   </h3>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>Warm white (2700K-3000K) over the dining area</li>
                     <li>Brighter task lighting over prep and counter</li>
                     <li>Accent lighting on the oven as focal point</li>
@@ -582,7 +583,7 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     Music & Sound
                   </h3>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>Volume under 70 dB for conversation comfort</li>
                     <li>Italian-American classics during lunch rush</li>
                     <li>Indie/alt during dinner for younger crowd</li>
@@ -621,7 +622,7 @@ export default function PizzaShopGuide() {
               <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
                 Community & Local Marketing
               </h2>
-              <p className="text-[#71717A] text-lg mb-8 max-w-2xl">
+              <p className="text-muted-readable text-lg mb-8 max-w-2xl">
                 Pizza is the ultimate community food. The shop that becomes a
                 neighborhood institution outlasts every trend.
               </p>
@@ -631,7 +632,7 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     School & Youth Partnerships
                   </h3>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>Pizza fundraiser nights (20% back to school)</li>
                     <li>Sports team sponsorships with logo on jerseys</li>
                     <li>Student discount with valid school ID</li>
@@ -643,7 +644,7 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     Late-Night Slice Culture
                   </h3>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>Stay open until 2 AM on weekends (if zoning allows)</li>
                     <li>$2 slice special 11 PM-close</li>
                     <li>Partner with nearby bars for cross-promotion</li>
@@ -655,7 +656,7 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     Neighborhood Events
                   </h3>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>Monthly 'Meet the Maker' pizza-making demo</li>
                     <li>Annual block party with free slices for residents</li>
                     <li>Local artist showcase on your walls</li>
@@ -667,7 +668,7 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     Sports & Team Culture
                   </h3>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>Game-day specials during major sports events</li>
                     <li>Team catering with 15% group discount</li>
                     <li>Score prediction contests for free pies</li>
@@ -707,7 +708,7 @@ export default function PizzaShopGuide() {
               <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
                 Social Media Strategy
               </h2>
-              <p className="text-[#71717A] text-lg mb-8 max-w-2xl">
+              <p className="text-muted-readable text-lg mb-8 max-w-2xl">
                 Pizza is the most photogenic food on earth. Your social media
                 should make people hungry before they finish scrolling.
               </p>
@@ -717,7 +718,7 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     Instagram-Worthy Content
                   </h3>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>Cheese pull shots (slow-motion video)</li>
                     <li>Oven fire and dough toss behind-the-scenes</li>
                     <li>Before/after of specialty monthly pizzas</li>
@@ -729,7 +730,7 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     TikTok & Short-Form Video
                   </h3>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>Dough-tossing tutorials and fails</li>
                     <li>"Day in the life of a pizza shop owner" series</li>
                     <li>Speed challenges: 60-second pie prep</li>
@@ -741,7 +742,7 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     Local SEO & Reviews
                   </h3>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>Claim and optimize Google Business Profile</li>
                     <li>Respond to every review within 24 hours</li>
                     <li>Post weekly updates with photos to GBP</li>
@@ -753,7 +754,7 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     Review Management
                   </h3>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>Thank every positive review by name</li>
                     <li>Address negative reviews with solution, not defense</li>
                     <li>Share best reviews as Stories with gratitude</li>
@@ -793,7 +794,7 @@ export default function PizzaShopGuide() {
               <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
                 Marketing & Growth
               </h2>
-              <p className="text-[#71717A] text-lg mb-8 max-w-2xl">
+              <p className="text-muted-readable text-lg mb-8 max-w-2xl">
                 Beyond social media: the marketing tactics that drive
                 consistent, measurable growth for pizza shops.
               </p>
@@ -803,7 +804,7 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     Grand Opening Strategy
                   </h3>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>
                       Soft opening: friends, family, and truck regulars only
                     </li>
@@ -817,7 +818,7 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     Loyalty & Retention
                   </h3>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>Digital punch card: 10th slice free</li>
                     <li>Birthday free slice with email capture</li>
                     <li>Family meal deal: 2 pies + salad + drinks for $45</li>
@@ -829,7 +830,7 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     Catering & B2B
                   </h3>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>Office lunch packages (10-50 people)</li>
                     <li>School event catering with healthy options</li>
                     <li>Party room rental for birthdays and celebrations</li>
@@ -841,7 +842,7 @@ export default function PizzaShopGuide() {
                   <h3 className="font-semibold text-foreground mb-3">
                     Delivery & Digital
                   </h3>
-                  <ul className="space-y-2 text-[15px] text-[#71717A]">
+                  <ul className="space-y-2 text-[15px] text-muted-readable">
                     <li>Own your ordering: website first, apps second</li>
                     <li>
                       Third-party delivery (DoorDash, Uber Eats) for reach
@@ -892,7 +893,7 @@ export default function PizzaShopGuide() {
                   <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
                     30-Day Rescue Checklist
                   </h2>
-                  <p className="text-[#71717A] text-lg mb-8 max-w-2xl">
+                  <p className="text-muted-readable text-lg mb-8 max-w-2xl">
                     For pizza shops in trouble. Week 1: stop the bleeding. Week
                     2: fix the fundamentals. Week 3: relaunch. Week 4: stabilize
                     and grow.
@@ -906,7 +907,7 @@ export default function PizzaShopGuide() {
                         </span>
                         Week 1: Stop the Bleeding
                       </h3>
-                      <ul className="space-y-2 text-[15px] text-[#71717A]">
+                      <ul className="space-y-2 text-[15px] text-muted-readable">
                         <li>Audit all expenses: cut anything non-essential</li>
                         <li>Reduce menu to top 8 sellers (80/20 rule)</li>
                         <li>Renegotiate with suppliers or find alternatives</li>
@@ -923,7 +924,7 @@ export default function PizzaShopGuide() {
                         </span>
                         Week 2: Fix the Fundamentals
                       </h3>
-                      <ul className="space-y-2 text-[15px] text-[#71717A]">
+                      <ul className="space-y-2 text-[15px] text-muted-readable">
                         <li>Retrain staff on portion control and speed</li>
                         <li>Clean and repair every visible surface</li>
                         <li>
@@ -940,7 +941,7 @@ export default function PizzaShopGuide() {
                         </span>
                         Week 3: Relaunch
                       </h3>
-                      <ul className="space-y-2 text-[15px] text-[#71717A]">
+                      <ul className="space-y-2 text-[15px] text-muted-readable">
                         <li>Announce "We Are Back" campaign on all channels</li>
                         <li>Offer "Comeback Special": 25% off for one week</li>
                         <li>
@@ -957,7 +958,7 @@ export default function PizzaShopGuide() {
                         </span>
                         Week 4: Stabilize & Grow
                       </h3>
-                      <ul className="space-y-2 text-[15px] text-[#71717A]">
+                      <ul className="space-y-2 text-[15px] text-muted-readable">
                         <li>Measure daily sales vs. pre-rescue baseline</li>
                         <li>
                           Reintroduce 2-3 new menu items based on customer
@@ -988,7 +989,7 @@ export default function PizzaShopGuide() {
               <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
                 Pizza Shop Q&amp;A
               </h2>
-              <p className="text-[#71717A] text-lg mb-8 max-w-2xl">
+              <p className="text-muted-readable text-lg mb-8 max-w-2xl">
                 Real answers to the questions pizza shop owners ask most.
               </p>
 
@@ -1030,7 +1031,7 @@ export default function PizzaShopGuide() {
                       </span>
                       {item.q}
                     </h3>
-                    <p className="text-[15px] text-[#71717A] leading-relaxed flex items-start gap-2">
+                    <p className="text-[15px] text-muted-readable leading-relaxed flex items-start gap-2">
                       <span className="text-[#D97706] font-bold shrink-0">
                         A:
                       </span>
@@ -1063,7 +1064,7 @@ export default function PizzaShopGuide() {
           <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-3">
             Ready to Open Your Pizza Shop?
           </h2>
-          <p className="text-[#71717A] mb-6 max-w-xl mx-auto">
+          <p className="text-muted-readable mb-6 max-w-xl mx-auto">
             Start with Day 1 of the Quick Start plan. Audit your permits today:
             the rest follows.
           </p>
@@ -1075,7 +1076,7 @@ export default function PizzaShopGuide() {
               }}
               data-ocid="pizzashop-guide.cta.quickstart_button"
               size="lg"
-              className="bg-[#F59E0B] hover:bg-[#D97706] text-white"
+              className="bg-[#F59E0B] hover:bg-[#D97706] text-[#09090B] hover:text-[#09090B]"
             >
               Start the 7-Day Plan
               <ChevronRight size={16} className="ml-1" />

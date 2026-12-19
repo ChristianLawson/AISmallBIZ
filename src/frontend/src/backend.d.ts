@@ -7,32 +7,46 @@ export interface None {
     __kind__: "None";
 }
 export type Option<T> = Some<T> | None;
-export type Timestamp = bigint;
-export interface TransformationOutput {
-    status: bigint;
-    body: Uint8Array;
-    headers: Array<HttpHeader>;
+export interface AdminStats {
+    totalPublished: bigint;
+    recentGuides: Array<Guide>;
+    pendingContributions: bigint;
 }
-export interface HttpRequestResult {
-    status: bigint;
-    body: Uint8Array;
-    headers: Array<HttpHeader>;
+export interface BusinessProfile {
+    teamSize: TeamSize;
+    signupDate?: bigint;
+    name?: string;
+    subscriptionTier?: SubscriptionTier;
+    businessName: string;
+    email?: string;
+    goals: Array<Goal>;
+    industryType: IndustryType;
+    location: string;
 }
-export interface OutageRecord {
-    id: OutageId;
-    provider: string;
-    date: string;
-    durationHours: number;
-    nycImpactDescription: string;
-    regionScope: string;
-    incidentType: string;
+export interface Cell {
+    value: Value;
+    name: string;
 }
-export interface ProviderHealthStatus {
-    provider: string;
-    errorMessage?: string;
-    isHealthy?: boolean;
-    statusUrl: string;
-    lastCheckedAt?: string;
+export interface Contribution {
+    id: ContributionId;
+    status: ContributionStatus;
+    title: string;
+    topic: Topic;
+    content: string;
+    authorName: string;
+    rejectionReason?: string;
+    submittedAt: Timestamp;
+    reviewedAt?: Timestamp;
+    businessContext: string;
+    authorPrincipal: Principal;
+}
+export type ContributionId = bigint;
+export interface ContributionInput {
+    title: string;
+    topic: Topic;
+    content: string;
+    authorName: string;
+    businessContext: string;
 }
 export interface Course {
     id: CourseId;
@@ -53,32 +67,100 @@ export interface Course {
     contactPhone: string;
     startDate: string;
 }
+export type CourseId = bigint;
+export interface Guide {
+    id: GuideId;
+    title: string;
+    topic: Topic;
+    content: string;
+    isPublished: boolean;
+    businessTypeTags: Array<string>;
+    authorName: string;
+    authorType: AuthorType;
+    publishedAt?: Timestamp;
+    recommendedNext: Array<GuideId>;
+    excerpt: string;
+    readTimeMinutes: bigint;
+}
 export interface GuideFilter {
     topic?: Topic;
     keyword?: string;
     businessTypeTag?: string;
 }
+export type GuideId = bigint;
+export interface GuideInput {
+    title: string;
+    topic: Topic;
+    content: string;
+    businessTypeTags: Array<string>;
+    authorName: string;
+    recommendedNext: Array<GuideId>;
+    excerpt: string;
+    readTimeMinutes: bigint;
+}
+export interface HttpHeader {
+    value: string;
+    name: string;
+}
+export interface HttpRequestResult {
+    status: bigint;
+    body: Uint8Array;
+    headers: Array<HttpHeader>;
+}
+export interface NewsletterContent {
+    htmlBody: string;
+    subject: string;
+}
+export interface OutageFilter {
+    provider?: string;
+    endDate?: string;
+    incidentType?: string;
+    startDate?: string;
+}
+export type OutageId = bigint;
+export interface OutageRecord {
+    id: OutageId;
+    provider: string;
+    date: string;
+    durationHours: number;
+    nycImpactDescription: string;
+    regionScope: string;
+    incidentType: string;
+}
+export interface ProviderHealthStatus {
+    provider: string;
+    errorMessage?: string;
+    isHealthy?: boolean;
+    statusUrl: string;
+    lastCheckedAt?: string;
+}
+export interface ProviderStats {
+    provider: string;
+    totalOutages: bigint;
+    averageDurationHours: number;
+    mostCommonIncidentType: string;
+}
+export interface Result {
+    hasMore: boolean;
+    rows: Array<Array<Cell>>;
+}
+export type Timestamp = bigint;
+export interface Topic__1 {
+    id: bigint;
+    name: string;
+}
 export interface TransformationInput {
     context: Uint8Array;
     response: HttpRequestResult;
 }
-export interface Cell {
-    value: Value;
-    name: string;
+export interface TransformationOutput {
+    status: bigint;
+    body: Uint8Array;
+    headers: Array<HttpHeader>;
 }
-export type CourseId = bigint;
-export interface Contribution {
-    id: ContributionId;
-    status: ContributionStatus;
-    title: string;
-    topic: Topic;
-    content: string;
-    authorName: string;
-    rejectionReason?: string;
-    submittedAt: Timestamp;
-    reviewedAt?: Timestamp;
-    businessContext: string;
-    authorPrincipal: Principal;
+export interface UserApprovalInfo {
+    status: ApprovalStatus;
+    principal: Principal;
 }
 export type Value = {
     __kind__: "int";
@@ -99,87 +181,10 @@ export type Value = {
     __kind__: "text";
     text: string;
 };
-export type ContributionId = bigint;
-export interface ContributionInput {
-    title: string;
-    topic: Topic;
-    content: string;
-    authorName: string;
-    businessContext: string;
-}
-export interface ProviderStats {
-    provider: string;
-    totalOutages: bigint;
-    averageDurationHours: number;
-    mostCommonIncidentType: string;
-}
-export interface NewsletterContent {
-    htmlBody: string;
-    subject: string;
-}
-export interface Guide {
-    id: GuideId;
-    title: string;
-    topic: Topic;
-    content: string;
-    isPublished: boolean;
-    businessTypeTags: Array<string>;
-    authorName: string;
-    authorType: AuthorType;
-    publishedAt?: Timestamp;
-    recommendedNext: Array<GuideId>;
-    excerpt: string;
-    readTimeMinutes: bigint;
-}
-export interface HttpHeader {
-    value: string;
-    name: string;
-}
-export interface UserApprovalInfo {
-    status: ApprovalStatus;
-    principal: Principal;
-}
-export interface GuideInput {
-    title: string;
-    topic: Topic;
-    content: string;
-    businessTypeTags: Array<string>;
-    authorName: string;
-    recommendedNext: Array<GuideId>;
-    excerpt: string;
-    readTimeMinutes: bigint;
-}
-export interface Result {
-    hasMore: boolean;
-    rows: Array<Array<Cell>>;
-}
-export interface OutageFilter {
-    provider?: string;
-    endDate?: string;
-    incidentType?: string;
-    startDate?: string;
-}
-export interface Topic__1 {
-    id: bigint;
-    name: string;
-}
-export type OutageId = bigint;
-export interface AdminStats {
-    totalPublished: bigint;
-    recentGuides: Array<Guide>;
-    pendingContributions: bigint;
-}
-export type GuideId = bigint;
-export interface BusinessProfile {
-    teamSize: TeamSize;
-    signupDate?: bigint;
-    name?: string;
-    subscriptionTier?: SubscriptionTier;
-    businessName: string;
-    email?: string;
-    goals: Array<Goal>;
-    industryType: IndustryType;
-    location: string;
+export enum ApprovalStatus {
+    pending = "pending",
+    approved = "approved",
+    rejected = "rejected"
 }
 export enum AuthorType {
     admin = "admin",
@@ -242,6 +247,7 @@ export interface backendInterface {
     fetchCourses(): Promise<void>;
     fetchProviderHealthStatus(): Promise<Array<ProviderHealthStatus>>;
     getAdminStats(): Promise<AdminStats>;
+    getApiDoc(): Promise<string>;
     getBusinessProfile(): Promise<BusinessProfile | null>;
     getCallerUserRole(): Promise<UserRole>;
     getCourses(): Promise<Array<Course>>;

@@ -828,6 +828,7 @@ export default function PersonasPage() {
         className="bg-background py-16 md:py-20 px-4"
       >
         <div className="max-w-5xl mx-auto">
+          <h2 className="sr-only">Explore owner journeys</h2>
           {/* Filter bar */}
           <fieldset
             className="flex flex-wrap gap-2 mb-10 justify-center border-none p-0 m-0"

@@ -277,7 +277,7 @@ export function BadActorsArticleSection() {
             <h3 className="font-display text-2xl font-bold text-foreground mb-2">
               The Six Question Categories
             </h3>
-            <p className="text-[15px] text-[#52525b] leading-relaxed max-w-3xl">
+            <p className="text-[15px] text-[#52525b] dark:text-muted-foreground leading-relaxed max-w-3xl">
               Each category has a goal, three questions, what to listen for, and
               the warning signs that should stop you.
             </p>
@@ -294,14 +294,14 @@ export function BadActorsArticleSection() {
               >
                 {/* Category header */}
                 <div className="flex items-start gap-4 px-6 sm:px-8 py-6 border-b border-border bg-muted/30">
-                  <div className="w-10 h-10 rounded-lg bg-[#EEF2FF] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[#EEF2FF] dark:bg-[#312e81] flex items-center justify-center shrink-0">
                     <Icon size={20} className="text-[#6366F1]" />
                   </div>
                   <div className="min-w-0">
                     <h4 className="font-display text-xl font-bold text-foreground">
                       {idx + 1}. {cat.name}
                     </h4>
-                    <p className="text-[15px] text-[#52525b] mt-1 leading-relaxed">
+                    <p className="text-[15px] text-[#52525b] dark:text-muted-foreground mt-1 leading-relaxed">
                       <span className="font-semibold text-foreground">
                         Goal:
                       </span>{" "}
@@ -314,7 +314,7 @@ export function BadActorsArticleSection() {
                 <div className="px-6 sm:px-8 py-6 space-y-6">
                   {/* Questions */}
                   <div>
-                    <h5 className="text-[13px] font-semibold uppercase tracking-wide text-[#6366F1] mb-3">
+                    <h5 className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(var(--accent-indigo-text))] mb-3">
                       The Questions
                     </h5>
                     <ol className="space-y-3">
@@ -324,7 +324,7 @@ export function BadActorsArticleSection() {
                           data-ocid={`hiring.bad_actors.${cat.id}.question.item.${qi + 1}`}
                           className="flex gap-3 text-[15px] leading-relaxed text-foreground"
                         >
-                          <span className="font-mono text-[#6366F1] font-semibold shrink-0">
+                          <span className="font-mono text-[rgb(var(--accent-indigo-text))] font-semibold shrink-0">
                             {qi + 1}.
                           </span>
                           <span>{q}</span>
@@ -334,8 +334,8 @@ export function BadActorsArticleSection() {
                   </div>
 
                   {/* What to listen for */}
-                  <div className="rounded-xl border border-[#C7D2FE] bg-[#EEF2FF]/60 px-5 py-5">
-                    <h5 className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-wide text-[#4338CA] mb-3">
+                  <div className="rounded-xl border border-[#C7D2FE] bg-[#EEF2FF]/60 dark:border-indigo-600/40 dark:bg-indigo-950/50 px-5 py-5">
+                    <h5 className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-wide text-[#4338CA] dark:text-indigo-200 mb-3">
                       <Ear size={14} />
                       What to Listen For
                     </h5>
@@ -344,7 +344,7 @@ export function BadActorsArticleSection() {
                         <li
                           key={`${cat.id}-l-${li}`}
                           data-ocid={`hiring.bad_actors.${cat.id}.listen_for.item.${li + 1}`}
-                          className="flex gap-2.5 text-[15px] leading-relaxed text-[#1e1b4b]"
+                          className="flex gap-2.5 text-[15px] leading-relaxed text-[#1e1b4b] dark:text-indigo-100"
                         >
                           <span
                             className="mt-2 w-1.5 h-1.5 rounded-full bg-[#6366F1] shrink-0"
@@ -359,9 +359,9 @@ export function BadActorsArticleSection() {
                   {/* Warning signs: visually distinct amber/red callout */}
                   <div
                     data-ocid={`hiring.bad_actors.${cat.id}.warning_signs`}
-                    className="rounded-xl border border-[#fecaca] bg-[#fef2f2] px-5 py-5"
+                    className="rounded-xl border border-[#fecaca] bg-[#fef2f2] dark:border-red-700/50 dark:bg-red-950/40 px-5 py-5"
                   >
-                    <h5 className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-wide text-[#b91c1c] mb-3">
+                    <h5 className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-wide text-[#b91c1c] dark:text-red-200 mb-3">
                       <AlertTriangle size={14} />
                       Warning Signs
                     </h5>
@@ -370,7 +370,7 @@ export function BadActorsArticleSection() {
                         <li
                           key={`${cat.id}-w-${si}`}
                           data-ocid={`hiring.bad_actors.${cat.id}.warning_signs.item.${si + 1}`}
-                          className="flex gap-2.5 text-[15px] leading-relaxed text-[#7f1d1d]"
+                          className="flex gap-2.5 text-[15px] leading-relaxed text-[#7f1d1d] dark:text-red-100"
                         >
                           <AlertTriangle
                             size={16}
@@ -394,7 +394,7 @@ export function BadActorsArticleSection() {
             <h3 className="font-display text-2xl font-bold text-foreground mb-2">
               Six Listening Tests
             </h3>
-            <p className="text-[15px] text-[#52525b] leading-relaxed max-w-3xl">
+            <p className="text-[15px] text-[#52525b] dark:text-muted-foreground leading-relaxed max-w-3xl">
               Questions open the door. Listening tests tell you what to watch
               for once it is open.
             </p>
@@ -408,7 +408,7 @@ export function BadActorsArticleSection() {
                 className="rounded-2xl border border-border bg-card px-6 py-6 transition-smooth hover:border-[#C7D2FE] hover:shadow-card"
               >
                 <div className="flex items-center gap-2.5 mb-3">
-                  <span className="font-mono text-sm font-semibold text-[#6366F1]">
+                  <span className="font-mono text-sm font-semibold text-[rgb(var(--accent-indigo-text))]">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <h4 className="font-display text-lg font-bold text-foreground">
@@ -429,7 +429,7 @@ export function BadActorsArticleSection() {
             <h3 className="font-display text-2xl font-bold text-foreground mb-2">
               Verification Methods
             </h3>
-            <p className="text-[15px] text-[#52525b] leading-relaxed max-w-3xl">
+            <p className="text-[15px] text-[#52525b] dark:text-muted-foreground leading-relaxed max-w-3xl">
               The interview is one signal. These five methods are how you
               confirm it.
             </p>
@@ -467,7 +467,7 @@ export function BadActorsArticleSection() {
           <h3 className="font-display text-2xl font-bold text-foreground mb-4">
             A Final Word
           </h3>
-          <div className="space-y-4 text-[15px] sm:text-base leading-[1.8] text-[#1e1b4b] max-w-3xl">
+          <div className="space-y-4 text-[15px] sm:text-base leading-[1.8] text-[#1e1b4b] dark:text-indigo-100 max-w-3xl">
             <p>
               You will not catch every bad actor. No process is perfect. But you
               can dramatically reduce the odds against you by treating hiring as
@@ -511,7 +511,7 @@ export function BadActorsArticleSection() {
               target="_blank"
               rel="noopener noreferrer"
               data-ocid="hiring.bad_actors.attribution.link"
-              className="text-[14px] text-[#6366F1] hover:text-[#4338CA] underline underline-offset-2 break-words transition-colors duration-200"
+              className="text-[14px] text-[#4338CA] dark:text-indigo-200 hover:text-[#312e81] dark:hover:text-indigo-100 underline underline-offset-2 break-words transition-colors duration-200"
             >
               Read the original article on Substack
             </a>

@@ -168,7 +168,7 @@ export default function OnlineServicesGuide() {
                   "flex items-center gap-1.5 whitespace-nowrap text-[15px] font-medium px-4 py-2 rounded-md transition-colors duration-200 shrink-0 min-w-fit",
                   activeSection === s.id
                     ? "bg-accent-neutral-soft text-accent-neutral"
-                    : "text-zinc-500 hover:text-accent-neutral",
+                    : "text-muted-readable hover:text-accent-neutral",
                 ].join(" ")}
               >
                 <s.icon size={12} />

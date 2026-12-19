@@ -185,7 +185,7 @@ export default function NYCDeliGuide() {
               2026
             </h1>
 
-            <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-[#71717A]">
+            <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-muted-readable">
               You get a step-by-step playbook to run a more profitable NYC deli
               that keeps customers coming back. These strategies protect your
               revenue, save you time on daily operations, and turn first-time
@@ -240,7 +240,7 @@ export default function NYCDeliGuide() {
                   "flex items-center gap-1.5 whitespace-nowrap text-[15px] font-medium px-3 py-2 rounded-md transition-colors duration-200 shrink-0",
                   activeSection === s.id
                     ? "bg-[#EEF2FF] text-[#6366F1]"
-                    : "text-zinc-500 hover:text-[#6366F1]",
+                    : "text-muted-readable hover:text-primary-text",
                 ].join(" ")}
               >
                 <s.icon size={12} />
@@ -253,6 +253,7 @@ export default function NYCDeliGuide() {
 
       {/* PAGE CONTENT */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-20">
+        <h2 className="sr-only">Getting started</h2>
         {/* Prerequisite Banner */}
         <GuidePrerequisiteBanner />
 
@@ -510,7 +511,7 @@ export default function NYCDeliGuide() {
             <h2 className="font-display text-3xl font-bold text-foreground mt-2">
               Deli Owner FAQs
             </h2>
-            <p className="text-[#71717A] mt-2 max-w-xl mx-auto">
+            <p className="text-muted-readable mt-2 max-w-xl mx-auto">
               Have a question specific to delis? Find quick answers below.
             </p>
           </div>
@@ -572,10 +573,10 @@ export default function NYCDeliGuide() {
           className="rounded-2xl p-10 text-center bg-[#EEF2FF] border border-[#C7D2FE]"
           data-ocid="deli-guide.cta_section"
         >
-          <h2 className="font-display text-3xl font-bold text-foreground mb-3">
+          <h2 className="font-display text-3xl font-bold text-[#27272a] mb-3">
             Ready to Build Your Legendary Deli?
           </h2>
-          <p className="text-[#71717A] text-lg mb-6 max-w-2xl mx-auto">
+          <p className="text-[#3f3f46] text-lg mb-6 max-w-2xl mx-auto">
             Use AISmallBiz™ to get a personalized action plan tailored to your
             specific deli, neighborhood, and goals.
           </p>

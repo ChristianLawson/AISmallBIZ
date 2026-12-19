@@ -20,6 +20,22 @@
     <meta name="twitter:image" content="https://www.aismallbiz.org/assets/generated/social-card.png" />
     <meta name="twitter:image:alt" content="AISmallBiz: Free AI Help for Small Businesses" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <!--
+      Performance: start critical resources loading sooner.
+      - The above-the-fold body typeface (General Sans) is preloaded so body and
+        UI text paints in the intended face without a post-paint swap. The
+        display face (Lora) is used below the fold and is left to load normally.
+      - The hero background image is a decorative, low-opacity layer, so it is
+        preloaded at low priority: it starts early but yields to the critical
+        font and text path instead of delaying first paint.
+      - Preconnects warm TLS/DNS to the external origins the app contacts on
+        first load (IC boundary node, Internet Identity provider, storage gateway).
+    -->
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/GeneralSans.woff2" crossorigin />
+    <link rel="preload" as="image" href="/assets/generated/hero-women-business.dim_1200x600.jpg" fetchpriority="low" />
+    <link rel="preconnect" href="https://icp-api.io" crossorigin />
+    <link rel="preconnect" href="https://identity.internetcomputer.org" crossorigin />
+    <link rel="preconnect" href="https://blob.caffeine.ai" crossorigin />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

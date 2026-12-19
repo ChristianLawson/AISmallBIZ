@@ -938,6 +938,112 @@ export function getPageJsonLd(path: string): string {
   return JSON.stringify(meta.jsonLd);
 }
 
+/**
+ * Crawler-visible homepage fallback content.
+ *
+ * The homepage is served by Vite's dist/index.html (the SPA shell), which
+ * generate-snapshots.mjs does not overwrite because that would destroy the
+ * hashed bundle tags Vite emitted. Instead the snapshot script injects a
+ * <noscript> block into dist/index.html at build time, using this data as the
+ * single source of truth. The block gives crawlers and users without
+ * JavaScript the hero headline, the features summary, and links to every main
+ * guide, matching the prerendered fallback approach used for every other
+ * route. Human visitors are unaffected: React replaces #root on mount and the
+ * <noscript> block is ignored by browsers with JavaScript enabled.
+ *
+ * Copy rules: no em dashes, no en dashes, no contractions.
+ */
+export interface HomeFallback {
+  /** Hero headline shown at the top of the homepage. */
+  headline: string;
+  /** Hero subtitle shown under the headline. */
+  subtitle: string;
+  /** Short paragraph describing what the homepage offers. */
+  intro: string;
+  /** Heading for the features summary section. */
+  featuresHeading: string;
+  /** Feature titles and descriptions, mirroring the FEATURES array. */
+  features: { title: string; description: string }[];
+  /** Heading for the guide links section. */
+  guidesHeading: string;
+  /** Main guide links, mirroring the ALL_GUIDES array plus key links. */
+  guides: { title: string; path: string }[];
+}
+
+export const HOME_FALLBACK: HomeFallback = {
+  headline: "Free AI Guidance for Small Businesses",
+  subtitle: "People First, Machines Second.",
+  intro:
+    "AISmallBiz offers free AI help for small business owners. Browse practical guides, ready to run workflows, and tool tutorials for Google Maps, social media, hiring, branding, and daily operations. No signup is required to start.",
+  featuresHeading: "Everything Your Business Needs",
+  features: [
+    {
+      title: "AI Business Guides",
+      description:
+        "Find the exact guide for your business type. No more guessing.",
+    },
+    {
+      title: "Workflow Automation",
+      description:
+        "Automate repetitive tasks with step by step training workflows.",
+    },
+    {
+      title: "Website Health Monitoring",
+      description:
+        "Check whether the tools your business depends on are up and running.",
+    },
+    {
+      title: "Social Media Marketing",
+      description:
+        "Learn to plan and schedule posts with a clear 30 day action plan.",
+    },
+    {
+      title: "NYC Small Business Resources",
+      description: "Find free courses, support centers, and programs near you.",
+    },
+    {
+      title: "Brand Strategy",
+      description:
+        "Build your brand playbook with interactive worksheets. Skip the consultant.",
+    },
+    {
+      title: "AI Job Guides",
+      description:
+        "Detailed AI adoption guides for plumbers, restaurants, accountants, dentists, real estate, contractors, law firms, and insurance agents.",
+    },
+  ],
+  guidesHeading: "Browse All Guides",
+  guides: [
+    { title: "Security for Small Business", path: "/security-guide" },
+    { title: "AI Job Guides", path: "/ai-job-guides" },
+    { title: "AI Training", path: "/ai-training" },
+    { title: "Branding Guide", path: "/branding" },
+    { title: "Hiring Guide", path: "/hiring" },
+    { title: "Social Media Guide", path: "/social-media-guide" },
+    { title: "Start Your Business Guide", path: "/start-your-business" },
+    { title: "Online Services Guide", path: "/online-services-guide" },
+    { title: "NYC Deli Guide", path: "/deli-guide" },
+    { title: "Salon Guide", path: "/salon-guide" },
+    { title: "Restaurant Guide", path: "/restaurant-guide" },
+    { title: "Retail Guide", path: "/retail-guide" },
+    { title: "Pool Hall Guide", path: "/pool-hall-guide" },
+    { title: "Fitness Studio Guide", path: "/fitness-studio-guide" },
+    { title: "Bakery and Cafe Guide", path: "/bakery-guide" },
+    { title: "Cleaning Service Guide", path: "/cleaning-service" },
+    { title: "Online Schooling Guide", path: "/online-schooling" },
+    { title: "Boutique Clothing Store Guide", path: "/boutique-guide" },
+    { title: "Pizza Shop Guide", path: "/pizza-shop-guide" },
+    { title: "Browse All Guides", path: "/guides" },
+    { title: "Start Here", path: "/start-here" },
+    {
+      title: "How to Prepare Your Small Business for AI Search",
+      path: "/ai-search-prep",
+    },
+    { title: "Small Business Owner Personas", path: "/personas" },
+    { title: "About AISmallBiz", path: "/about" },
+  ],
+};
+
 /** Absolute canonical URL for a route path. */
 export function getCanonicalUrl(path: string): string {
   const meta = getRouteMeta(path);

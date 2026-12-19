@@ -23,7 +23,7 @@ export function ToolGuideLayout({
           {/* Breadcrumb */}
           <Link
             to="/ai-training"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-[#6366F1] transition-colors duration-200 mb-6"
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-[rgb(var(--accent-indigo-text))] transition-colors duration-200 mb-6"
             data-ocid="tool-guide.back_link"
           >
             <ArrowLeft size={14} />
@@ -33,7 +33,10 @@ export function ToolGuideLayout({
           {/* Header */}
           <div className="flex items-center gap-4 mb-4">
             <div className="w-12 h-12 rounded-xl bg-[#EEF2FF] dark:bg-[#1e1b4b]/50 flex items-center justify-center shrink-0">
-              <Icon size={24} className="text-[#6366F1]" />
+              <Icon
+                size={24}
+                className="text-[rgb(var(--accent-indigo-text))]"
+              />
             </div>
             <div>
               <h1 className="font-display font-bold text-2xl md:text-3xl text-foreground">

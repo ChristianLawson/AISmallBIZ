@@ -31,7 +31,7 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
     >
       <Link
         to="/"
-        className="flex items-center gap-1 hover:text-primary transition-colors duration-200 min-h-[1.75rem]"
+        className="flex items-center gap-1 hover:text-primary-text transition-colors duration-200 min-h-[1.75rem]"
         data-ocid="breadcrumb.home_link"
         aria-label="Home"
       >
@@ -61,7 +61,7 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
             ) : (
               <Link
                 to={item.to}
-                className="hover:text-primary transition-colors duration-200"
+                className="hover:text-primary-text transition-colors duration-200"
                 data-ocid={`breadcrumb.${item.label.toLowerCase().replace(/\s+/g, "_")}_link`}
               >
                 {item.label}

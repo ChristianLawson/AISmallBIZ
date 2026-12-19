@@ -1396,7 +1396,7 @@ export default function Admin() {
           data-ocid="admin.error_state"
         >
           <XCircle className="size-10 text-destructive mx-auto" />
-          <p className="font-medium">Access Denied</p>
+          <h1 className="font-medium">Access Denied</h1>
           <p className="text-sm text-muted-foreground">
             You do not have admin privileges.
           </p>
@@ -1484,14 +1484,17 @@ export default function Admin() {
           </TabsList>
 
           <TabsContent value="guides" className="mt-6">
+            <h2 className="sr-only">Guides</h2>
             <GuidesTab />
           </TabsContent>
 
           <TabsContent value="contributions" className="mt-6">
+            <h2 className="sr-only">Contributions</h2>
             <ContributionsTab />
           </TabsContent>
 
           <TabsContent value="newsletter" className="mt-6">
+            <h2 className="sr-only">Newsletter</h2>
             <NewsletterTab />
           </TabsContent>
         </Tabs>

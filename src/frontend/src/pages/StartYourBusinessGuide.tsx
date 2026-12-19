@@ -45,8 +45,8 @@ const SECTIONS = [
     icon: Scale,
   },
   { id: "women-organizations", label: "Women's Organizations", icon: Heart },
-  { id: "opening-day", label: "Opening Day Checklist", icon: Star },
   { id: "social-media", label: "Social Media", icon: Share2 },
+  { id: "opening-day", label: "Opening Day Checklist", icon: Star },
 ];
 
 const QUICK_START_DAYS = [
@@ -373,7 +373,7 @@ export default function StartYourBusinessGuide() {
                   "flex items-center gap-1.5 whitespace-nowrap text-[15px] font-medium px-4 py-2 rounded-md transition-colors duration-200 shrink-0 min-w-fit",
                   activeSection === s.id
                     ? "bg-accent-neutral-soft text-accent-neutral"
-                    : "text-zinc-500 hover:text-accent-neutral",
+                    : "text-muted-readable hover:text-accent-neutral",
                 ].join(" ")}
               >
                 <s.icon size={12} />
@@ -395,6 +395,7 @@ export default function StartYourBusinessGuide() {
           accentColor={ACCENT}
         />
 
+        <h2 className="sr-only">Getting started</h2>
         <NYCHelpCallout />
 
         {activeTab === "quickstart" ? (
@@ -1236,9 +1237,9 @@ export default function StartYourBusinessGuide() {
               <Users size={18} className="text-white" />
             </div>
             <div>
-              <h3 className="font-display font-bold text-lg text-foreground mb-1">
+              <h2 className="font-display font-bold text-lg text-foreground mb-1">
                 Ready for industry-specific strategies?
-              </h3>
+              </h2>
               <p className="text-[15px] text-muted-readable mb-4">
                 Once you have handled the basics, dive into the guide for your
                 specific business type. Each includes Taffer&rsquo;s Bar Rescue

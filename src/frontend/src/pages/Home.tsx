@@ -1,7 +1,6 @@
-import { NewsletterForm } from "@/components/NewsletterForm";
-import { PersonaQuiz } from "@/components/PersonaQuiz";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Button } from "@/components/ui/button";
-import { useAuth } from "@/hooks/useAuth";
+import { lazyWithIdentity, useAuth } from "@/hooks/useAuth";
 import { Link, useNavigate } from "@tanstack/react-router";
 import {
   Activity,
@@ -22,7 +21,19 @@ import {
   Workflow,
 } from "lucide-react";
 import { motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+
+// Heavy homepage widgets are split out of the entry bundle and loaded on
+// demand after the page is interactive. Each has a reserved-height placeholder
+// so the swap-in causes no layout shift.
+const PersonaQuiz = lazyWithIdentity(() =>
+  import("@/components/PersonaQuiz").then((m) => ({ default: m.PersonaQuiz })),
+);
+const NewsletterForm = lazyWithIdentity(() =>
+  import("@/components/NewsletterForm").then((m) => ({
+    default: m.NewsletterForm,
+  })),
+);
 
 const BUSINESS_TYPES = [
   {
@@ -250,7 +261,7 @@ const ALL_GUIDES = [
     emoji: "🔒",
     title: "Security for Small Business",
     description:
-      "Practical cybersecurity basics plus New York SHIELD Act compliance. Free forever, no product to sell you.",
+      "Free cybersecurity basics that every business must do. Free forever, no product to sell you.",
     to: "/security-guide",
   },
   {
@@ -344,6 +355,24 @@ export default function Home() {
   const navigate = useNavigate();
   const heroRef = useRef<HTMLElement | null>(null);
   const [showSticky, setShowSticky] = useState(false);
+  // Defer mounting the heavy widgets until after the first paint so the hero
+  // and navigation are interactive before their chunks are requested.
+  const [widgetsReady, setWidgetsReady] = useState(false);
+
+  useEffect(() => {
+    const schedule =
+      typeof window.requestIdleCallback === "function"
+        ? window.requestIdleCallback
+        : (cb: () => void) => window.setTimeout(cb, 200);
+    const handle = schedule(() => setWidgetsReady(true));
+    return () => {
+      if (typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(handle as number);
+      } else {
+        window.clearTimeout(handle as number);
+      }
+    };
+  }, []);
 
   // Show the sticky CTA only after the hero leaves the viewport, and hide it
   // once the footer (data-home-footer) enters the viewport so it does not
@@ -485,6 +514,39 @@ export default function Home() {
               </Link>
             </Button>
           </div>
+
+          {/* Security guide CTA */}
+          <div
+            data-ocid="home.hero.security_cta"
+            className="mt-8 mx-auto max-w-xl rounded-2xl border border-primary/25 bg-card/80 backdrop-blur-sm p-5 shadow-elevated"
+          >
+            <div className="flex flex-col sm:flex-row items-center gap-4">
+              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                <Lock size={22} className="text-primary" />
+              </div>
+              <div className="text-left flex-1">
+                <p className="font-display font-semibold text-foreground">
+                  Security for Small Business
+                </p>
+                <p className="text-[14px] text-muted-readable">
+                  Free cybersecurity basics that every business must do
+                </p>
+              </div>
+              <Button
+                asChild
+                size="lg"
+                data-ocid="home.hero.cta.security_button"
+                className="button-cta-gold font-semibold text-base px-6 shrink-0"
+              >
+                <Link
+                  to="/security-guide"
+                  onClick={() => window.scrollTo(0, 0)}
+                >
+                  Read the Guide
+                </Link>
+              </Button>
+            </div>
+          </div>
         </motion.div>
       </section>
 
@@ -522,10 +584,42 @@ export default function Home() {
         </div>
       </section>
       {/* NEWSLETTER */}
-      <NewsletterForm variant="home" />
+      {widgetsReady ? (
+        <ErrorBoundary variant="inline">
+          <Suspense
+            fallback={
+              <section
+                aria-hidden="true"
+                className="bg-background py-20 md:py-24 px-4"
+              >
+                <div className="max-w-5xl mx-auto newsletter-card min-h-[9rem]" />
+              </section>
+            }
+          >
+            <NewsletterForm variant="home" />
+          </Suspense>
+        </ErrorBoundary>
+      ) : (
+        <section
+          aria-hidden="true"
+          className="bg-background py-20 md:py-24 px-4"
+        >
+          <div className="max-w-5xl mx-auto newsletter-card min-h-[9rem]" />
+        </section>
+      )}
       {/* PERSONA QUIZ */}
       <section className="py-20 md:py-24">
-        <PersonaQuiz />
+        {widgetsReady ? (
+          <ErrorBoundary variant="inline">
+            <Suspense
+              fallback={<div aria-hidden="true" className="min-h-[7rem]" />}
+            >
+              <PersonaQuiz />
+            </Suspense>
+          </ErrorBoundary>
+        ) : (
+          <div aria-hidden="true" className="min-h-[7rem]" />
+        )}
       </section>
 
       {/* TRUST MARQUEE */}

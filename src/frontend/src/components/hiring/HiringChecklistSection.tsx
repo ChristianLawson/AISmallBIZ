@@ -296,9 +296,9 @@ export function HiringChecklistSection() {
       </div>
 
       {/* On-screen title (hidden on print) */}
-      <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2 print:hidden">
+      <div className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2 print:hidden">
         Hiring Interview Checklist
-      </h2>
+      </div>
       <p className="text-muted-foreground text-base mb-5 max-w-2xl print:hidden">
         Work through every group before you extend an offer. Your progress saves
         automatically: close the tab and come back any time.
@@ -328,9 +328,9 @@ export function HiringChecklistSection() {
             data-ocid={`hiring.checklist.group.${gi + 1}`}
             className="rounded-xl border border-border bg-card p-5 print:rounded-none print:border print:border-gray-400 print:p-3"
           >
-            <div className="font-display text-base font-bold text-foreground mb-3 pb-2 border-b border-border print:border-gray-400">
+            <h3 className="font-display text-base font-bold text-foreground mb-3 pb-2 border-b border-border print:border-gray-400">
               {group.category}
-            </div>
+            </h3>
             <ul className="space-y-2.5">
               {group.items.map((item, ii) => {
                 const isChecked = Boolean(checked[item.id]);

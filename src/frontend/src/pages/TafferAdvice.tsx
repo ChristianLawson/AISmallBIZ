@@ -655,12 +655,12 @@ export default function TafferAdvice() {
         >
           <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-0">
             <div
-              className="rounded-xl bg-[#EEF2FF] border-l-4 border-[#6366F1] px-6 py-5 mb-4"
+              className="rounded-xl bg-[#EEF2FF] dark:bg-indigo-950/50 border-l-4 border-[#6366F1] px-6 py-5 mb-4"
               data-ocid="taffer.rule_callout"
             >
               <div className="flex items-center gap-2 mb-2">
                 <Flame size={16} className="text-[#6366F1] shrink-0" />
-                <span className="text-xs font-semibold text-[#6366F1] uppercase tracking-wide">
+                <span className="text-xs font-semibold text-[rgb(var(--accent-indigo-text))] uppercase tracking-wide">
                   {tafferRule.title}
                 </span>
               </div>
@@ -680,7 +680,7 @@ export default function TafferAdvice() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="flex gap-4 p-5 rounded-xl border-l-4 border-[#6366F1] bg-[#EEF2FF]"
+            className="flex gap-4 p-5 rounded-xl border-l-4 border-[#6366F1] bg-[#EEF2FF] dark:bg-indigo-950/50"
           >
             <Users size={24} className="shrink-0 text-[#6366F1] mt-0.5" />
             <div>
@@ -701,6 +701,7 @@ export default function TafferAdvice() {
       {/* Accordion sections: reordered by business type */}
       <section className="bg-background">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+          <h2 className="sr-only">Business advice by topic</h2>
           <AnimatePresence>
             <Accordion.Root
               type="multiple"

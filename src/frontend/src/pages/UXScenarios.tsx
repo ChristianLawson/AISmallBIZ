@@ -305,6 +305,7 @@ export default function UXScenarios() {
       {/* Scenario Cards */}
       <section className="bg-background">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+          <h2 className="sr-only">Owner stories</h2>
           <div
             className="grid grid-cols-1 md:grid-cols-2 gap-7"
             data-ocid="ux_scenarios.list"

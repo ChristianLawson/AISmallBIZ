@@ -153,7 +153,7 @@ export default function BakeryGuide() {
               </span>
             </h1>
 
-            <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-[#71717A]">
+            <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-muted-readable">
               You get a 7-day action plan, trending viral menu items, Jon
               Taffer&rsquo;s rescue principles, and Appreciated Branding adapted
               for bakeries and cafes. Following this playbook fills your display
@@ -211,7 +211,7 @@ export default function BakeryGuide() {
                   "flex items-center gap-1.5 whitespace-nowrap text-[15px] font-medium px-3 py-2 rounded-md transition-colors duration-200 shrink-0",
                   activeSection === s.id
                     ? "bg-[#EEF2FF] text-[#6366F1]"
-                    : "text-zinc-500 hover:text-[#6366F1]",
+                    : "text-muted-readable hover:text-primary-text",
                 ].join(" ")}
               >
                 <s.icon size={12} />
@@ -230,6 +230,7 @@ export default function BakeryGuide() {
           accentColor={ACCENT}
         />
 
+        <h2 className="sr-only">Getting started</h2>
         <NYCHelpCallout />
 
         {activeTab === "quickstart" ? (
@@ -412,7 +413,7 @@ export default function BakeryGuide() {
               <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
                 Bakery & Café Q&amp;A
               </h2>
-              <p className="text-[#71717A] text-lg mb-8 max-w-2xl">
+              <p className="text-muted-readable text-lg mb-8 max-w-2xl">
                 Real answers to the questions bakery and café owners ask most.
               </p>
               <BakeryQASection />
@@ -440,7 +441,7 @@ export default function BakeryGuide() {
           <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-3">
             Ready to Transform Your Bakery?
           </h2>
-          <p className="text-[#71717A] mb-6 max-w-xl mx-auto">
+          <p className="text-muted-readable mb-6 max-w-xl mx-auto">
             Start with Day 1 of the Quick Start plan. Clean the display case
             today: the first impression shift begins immediately.
           </p>

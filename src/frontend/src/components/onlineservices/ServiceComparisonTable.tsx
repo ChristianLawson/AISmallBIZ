@@ -97,12 +97,9 @@ export function ServiceComparisonTable() {
           borderBottom: "1px solid oklch(0.28 0.12 330 / 0.15)",
         }}
       >
-        <h3
-          className="font-display text-lg font-bold"
-          style={{ color: "oklch(0.28 0.12 330)" }}
-        >
+        <h2 className="font-display text-lg font-bold text-foreground">
           Side-by-Side Comparison
-        </h3>
+        </h2>
         <p className="text-xs text-muted-foreground mt-0.5">
           Compare all 10 services at a glance
         </p>
@@ -116,19 +113,19 @@ export function ServiceComparisonTable() {
                 borderBottom: "1px solid oklch(0.90 0.006 75)",
               }}
             >
-              <th className="text-left px-4 py-3 font-semibold text-foreground w-32">
+              <th className="text-left px-4 py-3 font-semibold text-[#27272a] w-32">
                 Service
               </th>
-              <th className="text-left px-4 py-3 font-semibold text-foreground">
+              <th className="text-left px-4 py-3 font-semibold text-[#27272a]">
                 Starting Price
               </th>
-              <th className="text-left px-4 py-3 font-semibold text-foreground">
+              <th className="text-left px-4 py-3 font-semibold text-[#27272a]">
                 Formation Speed
               </th>
-              <th className="text-left px-4 py-3 font-semibold text-foreground">
+              <th className="text-left px-4 py-3 font-semibold text-[#27272a]">
                 Compliance Support
               </th>
-              <th className="text-left px-4 py-3 font-semibold text-foreground">
+              <th className="text-left px-4 py-3 font-semibold text-[#27272a]">
                 Best For Stage
               </th>
               <th className="px-4 py-3" />
@@ -147,15 +144,13 @@ export function ServiceComparisonTable() {
                 }}
                 data-ocid={`online-services-guide.comparison_row.${i + 1}`}
               >
-                <td className="px-4 py-3 font-semibold text-foreground">
+                <td className="px-4 py-3 font-semibold text-[#27272a]">
                   {svc.name}
                 </td>
-                <td className="px-4 py-3 text-muted-foreground">{svc.price}</td>
-                <td className="px-4 py-3 text-muted-foreground">{svc.speed}</td>
-                <td className="px-4 py-3 text-muted-foreground">
-                  {svc.compliance}
-                </td>
-                <td className="px-4 py-3 text-muted-foreground">{svc.stage}</td>
+                <td className="px-4 py-3 text-[#3f3f46]">{svc.price}</td>
+                <td className="px-4 py-3 text-[#3f3f46]">{svc.speed}</td>
+                <td className="px-4 py-3 text-[#3f3f46]">{svc.compliance}</td>
+                <td className="px-4 py-3 text-[#3f3f46]">{svc.stage}</td>
                 <td className="px-4 py-3">
                   <a
                     href={svc.url}

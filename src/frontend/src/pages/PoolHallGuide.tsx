@@ -173,7 +173,7 @@ export default function PoolHallGuide() {
               <span className="text-gradient-vibrant">Thriving Community</span>
             </h1>
 
-            <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-[#71717A]">
+            <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-muted-readable">
               You get a 7-day action plan, a viral menu strategy, Jon
               Taffer&rsquo;s Bar Rescue principles, and Appreciated Branding
               tactics that bring more women through your doors. More customers
@@ -227,7 +227,7 @@ export default function PoolHallGuide() {
                   "flex items-center gap-1.5 whitespace-nowrap text-[15px] font-medium px-3 py-2 rounded-md transition-colors duration-200 shrink-0",
                   activeSection === s.id
                     ? "bg-[#EEF2FF] text-[#6366F1]"
-                    : "text-zinc-500 hover:text-[#6366F1]",
+                    : "text-muted-readable hover:text-primary-text",
                 ].join(" ")}
               >
                 <s.icon size={12} />
@@ -240,6 +240,7 @@ export default function PoolHallGuide() {
 
       {/* PAGE CONTENT */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-20">
+        <h2 className="sr-only">Getting started</h2>
         <GuidePrerequisiteBanner />
 
         <GuideTabToggle
@@ -448,7 +449,7 @@ export default function PoolHallGuide() {
               <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
                 Pool Hall Q&amp;A
               </h2>
-              <p className="text-[#71717A] text-lg mb-8 max-w-2xl">
+              <p className="text-muted-readable text-lg mb-8 max-w-2xl">
                 Real answers to the questions pool hall owners ask most.
               </p>
               <PoolHallQA />
@@ -476,7 +477,7 @@ export default function PoolHallGuide() {
           <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-3">
             Ready to Transform Your Pool Hall?
           </h2>
-          <p className="text-[#71717A] mb-6 max-w-xl mx-auto">
+          <p className="text-muted-readable mb-6 max-w-xl mx-auto">
             Start with Day 1 of the Quick Start plan. Post the signage today:
             the rest follows.
           </p>

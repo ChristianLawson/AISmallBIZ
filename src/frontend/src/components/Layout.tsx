@@ -1,8 +1,17 @@
-import { Footer } from "@/components/Footer";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Header } from "@/components/Header";
+import { lazyWithIdentity } from "@/hooks/useAuth";
 import { useLocation } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
+
+// The footer hosts the newsletter form, which calls `useActor`. It sits below
+// the fold on every route, so it is split out of the entry bundle and loaded
+// only after the deferred identity provider is mounted. The fallback reserves
+// its height so the swap-in causes no layout shift.
+const Footer = lazyWithIdentity(() =>
+  import("@/components/Footer").then((m) => ({ default: m.Footer })),
+);
 
 function ScrollToTop() {
   const location = useLocation();
@@ -31,7 +40,13 @@ export function Layout({ children }: LayoutProps) {
       <main id="main-content" className="flex-1 pt-16">
         {children}
       </main>
-      <Footer />
+      <ErrorBoundary variant="inline">
+        <Suspense
+          fallback={<div aria-hidden="true" className="min-h-[24rem]" />}
+        >
+          <Footer />
+        </Suspense>
+      </ErrorBoundary>
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 /**
  * Detects whether the user's IP address is on a "different subnet" from the
- * app's server.  This is used to decide whether to show a login prompt on the
+ * app's server. This is used to decide whether to show a login prompt on the
  * Cloud Outage Tracker page.
  *
  * Approach:
@@ -15,6 +15,10 @@ import { useEffect, useState } from "react";
  * 3. Compare the first two octets of the user's IP with the server subnet.
  * 4. If the fetch fails or is blocked, default to `true` (different subnet)
  *    so the login prompt is shown as a fail-safe.
+ *
+ * The lookup is opt-in: it only runs when a caller passes `{ enabled: true }`.
+ * Pages that do not need subnet detection (including the homepage) never fire
+ * the external request, so it stays off the critical path of the initial load.
  */
 
 const IPIFY_URL = "https://api.ipify.org?format=json";
@@ -39,11 +43,24 @@ function getFirstTwoOctets(ip: string): string | null {
   return `${match[1]}.${match[2]}`;
 }
 
-export function useIpSubnet() {
+interface UseIpSubnetOptions {
+  /**
+   * When false (the default) the external IP lookup is skipped entirely and
+   * the hook returns the fail-safe default without any network request.
+   */
+  enabled?: boolean;
+}
+
+export function useIpSubnet({ enabled = false }: UseIpSubnetOptions = {}) {
   const [isDifferentSubnet, setIsDifferentSubnet] = useState<boolean>(true);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isLoading, setIsLoading] = useState<boolean>(enabled);
 
   useEffect(() => {
+    if (!enabled) {
+      setIsLoading(false);
+      return;
+    }
+
     let cancelled = false;
 
     async function detect() {
@@ -89,7 +106,7 @@ export function useIpSubnet() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [enabled]);
 
   return { isDifferentSubnet, isLoading };
 }

@@ -73,7 +73,7 @@ export default function HiringPage() {
               </span>
             </h1>
 
-            <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-[#71717A]">
+            <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-muted-readable">
               You get a practical hiring toolkit that helps you place the right
               person in the right seat and avoid costly bad hires that drain
               payroll and customer trust. Used together, these resources save
@@ -149,8 +149,8 @@ export default function HiringPage() {
                 className={[
                   "flex items-center gap-1.5 whitespace-nowrap text-[15px] font-medium px-3 py-2 rounded-md transition-colors duration-200 shrink-0",
                   activeSection === s.id
-                    ? "bg-[#EEF2FF] text-[#6366F1]"
-                    : "text-zinc-500 hover:text-[#6366F1]",
+                    ? "bg-[#EEF2FF] dark:bg-muted text-[#4338CA] dark:text-[rgb(var(--accent-indigo-text))]"
+                    : "text-muted-foreground hover:text-[#4338CA] dark:hover:text-[rgb(var(--accent-indigo-text))]",
                 ].join(" ")}
               >
                 <s.icon size={12} />
@@ -175,13 +175,13 @@ export default function HiringPage() {
 
         {/* CTA */}
         <section
-          className="rounded-2xl p-10 text-center bg-[#EEF2FF] border border-[#C7D2FE]"
+          className="rounded-2xl p-10 text-center bg-[#EEF2FF] dark:bg-card border border-[#C7D2FE]"
           data-ocid="hiring.cta_section"
         >
           <h2 className="font-display text-3xl font-bold text-foreground mb-3">
             Need Help Hiring for Your Business?
           </h2>
-          <p className="text-[#71717A] text-lg mb-6 max-w-2xl mx-auto">
+          <p className="text-[#52525b] dark:text-muted-foreground text-lg mb-6 max-w-2xl mx-auto">
             Ask AISmallBiz&trade; a question about a specific role, candidate,
             or hiring scenario and get a tailored answer.
           </p>

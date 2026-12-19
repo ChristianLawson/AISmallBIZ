@@ -1978,22 +1978,22 @@ export default function AskAQuestion() {
         data-ocid="ask.taffer_callout"
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
-          <div className="rounded-2xl p-7 bg-[#EEF2FF]">
+          <div className="rounded-2xl p-7 bg-[#EEF2FF] dark:bg-indigo-950/50">
             <div className="flex items-start gap-4">
               <AlertTriangle
                 size={28}
                 className="shrink-0 mt-0.5 text-[#6366F1]"
               />
               <div>
-                <h2 className="font-display text-xl md:text-2xl font-bold mb-3 leading-snug text-[#1e1b4b]">
+                <h2 className="font-display text-xl md:text-2xl font-bold mb-3 leading-snug text-[#1e1b4b] dark:text-indigo-100">
                   Jon Taffer&apos;s Challenge to You
                 </h2>
-                <p className="text-base leading-relaxed text-[#6366F1]/80">
+                <p className="text-base leading-relaxed text-[#4338ca] dark:text-indigo-200">
                   Asking the right question is the first act of taking control.
                   Most small business owners fail not because they lacked
                   answers , but because they never asked the right question in
                   the first place. Don&apos;t just read the answer.{" "}
-                  <strong className="text-[#1e1b4b]">
+                  <strong className="text-[#1e1b4b] dark:text-indigo-100">
                     Act on it within 24 hours.
                   </strong>
                 </p>
@@ -2009,13 +2009,13 @@ export default function AskAQuestion() {
         data-ocid="ask.branding_callout"
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
-          <div className="rounded-xl p-6 flex items-start gap-4 bg-[#EEF2FF] border border-[#6366F1]/20">
+          <div className="rounded-xl p-6 flex items-start gap-4 bg-[#EEF2FF] dark:bg-indigo-950/50 border border-[#6366F1]/20">
             <Quote size={28} className="shrink-0 mt-0.5 text-[#6366F1]/50" />
             <div>
-              <h2 className="font-display text-xl font-bold mb-2 text-[#312e81]">
+              <h2 className="font-display text-xl font-bold mb-2 text-[#312e81] dark:text-indigo-100">
                 Appreciated Branding Insight
               </h2>
-              <p className="text-base leading-relaxed italic text-[#4338ca]">
+              <p className="text-base leading-relaxed italic text-[#4338ca] dark:text-indigo-200">
                 Every question you ask about improving your business is an act
                 of empathy toward your customers. The fact that you&apos;re here
                 , asking, learning, growing , already puts you ahead of 80% of
@@ -2236,9 +2236,9 @@ export default function AskAQuestion() {
               size={32}
               className="text-primary mx-auto mb-4 opacity-80"
             />
-            <h3 className="font-display text-2xl font-bold text-foreground mb-2">
+            <h2 className="font-display text-2xl font-bold text-foreground mb-2">
               Explore Our Full Guides Library
-            </h3>
+            </h2>
             <p className="text-muted-foreground mb-6 max-w-md mx-auto">
               Deep-dive guides on every topic: Google Maps, social media,
               business planning, AI tools, branding, and more.

@@ -41,7 +41,10 @@ export default function QuickBooksGuide() {
       {/* Step-by-step */}
       <div className="mb-10">
         <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-          <CheckCircle2 size={18} className="text-[#6366F1]" />
+          <CheckCircle2
+            size={18}
+            className="text-[rgb(var(--accent-indigo-text))]"
+          />
           Getting Started in 5 Steps
         </h2>
         <div className="space-y-4">
@@ -51,13 +54,13 @@ export default function QuickBooksGuide() {
               data-ocid={`quickbooks.step.item.${i + 1}`}
               className="flex gap-4 rounded-xl border border-border bg-card p-5 hover:border-[#6366F1]/30 transition-colors duration-200"
             >
-              <div className="w-8 h-8 rounded-full bg-[#6366F1] text-white flex items-center justify-center text-sm font-bold shrink-0">
+              <div className="w-8 h-8 rounded-full bg-[rgb(var(--accent-indigo-text))] text-white dark:text-[rgb(var(--primary-foreground))] flex items-center justify-center text-sm font-bold shrink-0">
                 {i + 1}
               </div>
               <div>
-                <p className="text-base font-semibold text-foreground mb-1">
+                <h3 className="text-base font-semibold text-foreground mb-1">
                   {step.title}
-                </p>
+                </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   {step.desc}
                 </p>
@@ -70,7 +73,10 @@ export default function QuickBooksGuide() {
       {/* Pro Tips */}
       <div className="rounded-xl border border-border bg-card p-6 mb-10">
         <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-          <ExternalLink size={18} className="text-[#6366F1]" />
+          <ExternalLink
+            size={18}
+            className="text-[rgb(var(--accent-indigo-text))]"
+          />
           Pro Tips for Small Business Owners
         </h2>
         <ul className="space-y-3">
@@ -81,7 +87,7 @@ export default function QuickBooksGuide() {
             >
               <CheckCircle2
                 size={14}
-                className="text-[#6366F1] shrink-0 mt-0.5"
+                className="text-[rgb(var(--accent-indigo-text))] shrink-0 mt-0.5"
               />
               {tip}
             </li>

@@ -93,10 +93,10 @@ export default {
         sm: ["0.917rem", { lineHeight: "1.5" }],
       },
       fontFamily: {
-        display: ["Playfair Display", "Georgia", "serif"],
-        body: ["Inter", "system-ui", "-apple-system", "sans-serif"],
-        sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
-        mono: ["JetBrains Mono", "Fira Code", "monospace"],
+        display: ["Lora", "Georgia", "Times New Roman", "serif"],
+        body: ["General Sans", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        sans: ["General Sans", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
       borderRadius: {
         lg: "var(--radius)",

@@ -272,8 +272,8 @@ export default function PlumbersGuide() {
                 className={[
                   "whitespace-nowrap text-[15px] font-medium px-3 py-2 rounded-md transition-colors duration-200 shrink-0",
                   activeSection === s.id
-                    ? "bg-[rgba(99,102,241,0.10)] text-[#6366F1]"
-                    : "text-[rgb(var(--text-muted-readable))] hover:text-[#6366F1]",
+                    ? "bg-[rgba(99,102,241,0.10)] text-[rgb(var(--accent-indigo-text))]"
+                    : "text-[rgb(var(--text-muted-readable))] hover:text-[rgb(var(--accent-indigo-text))]",
                 ].join(" ")}
               >
                 {s.label}
@@ -332,7 +332,9 @@ export default function PlumbersGuide() {
                     </span>
                     <div className="min-w-0">
                       <h3 className="font-display text-lg font-bold text-[rgb(var(--foreground))] mb-1.5 leading-snug">
-                        <span className="text-[#6366F1] mr-2">{i + 1}.</span>
+                        <span className="text-[rgb(var(--accent-indigo-text))] mr-2">
+                          {i + 1}.
+                        </span>
                         {item.title}
                       </h3>
                       <p className="text-[0.9375rem] leading-[1.7] text-[rgb(var(--text-muted-readable))]">
@@ -377,7 +379,7 @@ export default function PlumbersGuide() {
                 <p className="text-[0.875rem] leading-[1.65] text-[rgb(var(--text-muted-readable))] flex-1">
                   {tool.desc}
                 </p>
-                <span className="inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-[#6366F1]">
+                <span className="inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-[rgb(var(--accent-indigo-text))]">
                   Visit site
                   <ArrowRight
                     className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
@@ -406,7 +408,7 @@ export default function PlumbersGuide() {
                 data-ocid={`plumbers_guide.getting_started.item.${i + 1}`}
               >
                 <span
-                  className="shrink-0 w-8 h-8 rounded-full bg-[#6366F1] text-white flex items-center justify-center font-bold text-sm"
+                  className="shrink-0 w-8 h-8 rounded-full bg-[#4338CA] text-white flex items-center justify-center font-bold text-sm"
                   aria-hidden="true"
                 >
                   {i + 1}
@@ -472,7 +474,7 @@ export default function PlumbersGuide() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-[#6366F1] border border-[#6366F1]/40 rounded-lg px-4 py-2 hover:bg-[rgba(99,102,241,0.08)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus-visible:ring-offset-2 focus-visible:ring-offset-[rgb(var(--background))]"
+              className="inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-[rgb(var(--accent-indigo-text))] border border-[#6366F1]/40 rounded-lg px-4 py-2 hover:bg-[rgba(99,102,241,0.08)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus-visible:ring-offset-2 focus-visible:ring-offset-[rgb(var(--background))]"
               data-ocid="plumbers_guide.checklist.print_button"
             >
               <Printer className="w-4 h-4" aria-hidden="true" />
@@ -547,7 +549,7 @@ export default function PlumbersGuide() {
               <Link
                 to="/ai-job-guides"
                 className="button-cta w-full sm:w-auto"
-                style={{ background: ACCENT, color: "#fff" }}
+                style={{ background: "#4338CA", color: "#fff" }}
                 data-ocid="plumbers_guide.cta.explore_guides_button"
               >
                 Explore more guides
@@ -556,7 +558,7 @@ export default function PlumbersGuide() {
               <Link
                 to="/ai-training"
                 className="button-cta w-full sm:w-auto"
-                style={{ background: ACCENT, color: "#fff" }}
+                style={{ background: "#4338CA", color: "#fff" }}
                 data-ocid="plumbers_guide.cta.ai_training_button"
               >
                 AI Training and Tools

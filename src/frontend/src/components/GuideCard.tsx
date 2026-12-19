@@ -95,10 +95,10 @@ export function GuideCard({ guide, index = 0 }: GuideCardProps) {
             </div>
           </div>
           <div>
-            <h3 className="font-display font-semibold text-xl leading-snug text-foreground line-clamp-2 group-hover:text-primary transition-colors duration-200">
+            <h3 className="font-display font-semibold text-xl leading-snug text-foreground line-clamp-2 group-hover:text-primary-text transition-colors duration-200">
               {guide.title}
             </h3>
-            <p className="mt-1 text-[15px] font-medium text-primary flex items-center gap-1">
+            <p className="mt-1 text-[15px] font-medium text-primary-text flex items-center gap-1">
               Open Guide
               <ArrowRight size={11} className="inline" />
             </p>

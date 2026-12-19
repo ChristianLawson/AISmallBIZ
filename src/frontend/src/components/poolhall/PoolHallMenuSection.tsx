@@ -229,7 +229,7 @@ export function PoolHallMenuSection() {
       <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
         Viral Food &amp; Drink Menu
       </h2>
-      <p className="text-[#71717A] text-lg mb-8 max-w-2xl">
+      <p className="text-muted-readable text-lg mb-8 max-w-2xl">
         Instagrammable items that drive free social media advertising, plus a
         rotating monthly special to keep customers coming back.
       </p>
@@ -297,7 +297,7 @@ export function PoolHallMenuSection() {
               </span>
             </div>
           </div>
-          <p className="text-base text-[#71717A] leading-relaxed mb-4">
+          <p className="text-base text-muted-readable leading-relaxed mb-4">
             {MAY_FOOD_FEATURED.description}
           </p>
           <div
@@ -333,7 +333,7 @@ export function PoolHallMenuSection() {
               {MAY_FOOD_FEATURED.presentationTips.map((tip) => (
                 <li
                   key={tip}
-                  className="flex items-start gap-2 text-[15px] text-[#71717A]"
+                  className="flex items-start gap-2 text-[15px] text-muted-readable"
                 >
                   <span style={{ color: "oklch(0.55 0.25 315)" }}>✦</span>
                   <span>{tip}</span>
@@ -409,7 +409,7 @@ export function PoolHallMenuSection() {
           </span>
         </div>
 
-        <p className="text-base text-[#71717A] leading-relaxed mb-4">
+        <p className="text-base text-muted-readable leading-relaxed mb-4">
           {currentSpecial.description}
         </p>
 
@@ -432,7 +432,7 @@ export function PoolHallMenuSection() {
 
         {/* Month picker */}
         <div className="mt-6">
-          <p className="text-[15px] text-[#71717A] mb-3 font-medium">
+          <p className="text-[15px] text-muted-readable mb-3 font-medium">
             Preview all 12 monthly rotations:
           </p>
           <div className="flex flex-wrap gap-2">
@@ -481,7 +481,7 @@ export function PoolHallMenuSection() {
           <h3 className="font-display font-bold text-lg text-foreground mb-1">
             The Planned Loss Strategy
           </h3>
-          <p className="text-[15px] text-[#71717A] leading-relaxed">
+          <p className="text-[15px] text-muted-readable leading-relaxed">
             Include branded take-home trinkets: mini pool cue charms and 8-ball
             coasters: with certain food orders. Customers "steal" them, then
             post them on social media as an inside joke. This creates an
@@ -526,7 +526,7 @@ export function PoolHallMenuSection() {
                       {item.category}
                     </span>
                   </div>
-                  <p className="text-[15px] text-[#71717A] leading-relaxed mb-2">
+                  <p className="text-[15px] text-muted-readable leading-relaxed mb-2">
                     {item.description}
                   </p>
                   <div

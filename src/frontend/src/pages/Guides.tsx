@@ -480,8 +480,15 @@ export default function Guides() {
             className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
             data-ocid="guides.loading_state"
           >
-            {[0, 1, 2, 3, 4, 5].map((i) => (
-              <Card key={i} className="h-64">
+            {[
+              "skeleton-1",
+              "skeleton-2",
+              "skeleton-3",
+              "skeleton-4",
+              "skeleton-5",
+              "skeleton-6",
+            ].map((id) => (
+              <Card key={id} className="h-64">
                 <CardContent className="p-6 space-y-3">
                   <Skeleton className="h-5 w-20 rounded-full" />
                   <Skeleton className="h-6 w-full" />
@@ -505,9 +512,9 @@ export default function Guides() {
             <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-5">
               <Search className="text-muted-foreground" size={28} />
             </div>
-            <h3 className="font-display font-semibold text-foreground text-xl mb-2">
+            <h2 className="font-display font-semibold text-foreground text-xl mb-2">
               {hasFilters ? "No guides found" : "No guides yet"}
-            </h3>
+            </h2>
             <p className="text-sm text-muted-foreground mb-6 max-w-sm mx-auto">
               {hasFilters
                 ? "Try a different search term or browse all guides."

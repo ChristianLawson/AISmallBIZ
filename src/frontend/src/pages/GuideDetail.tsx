@@ -29,6 +29,40 @@ import { useMemo } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
+type GuideHeading = { id: string; text: string; level: 2 | 3; line: number };
+
+function guideHeadings(content: string): GuideHeading[] {
+  const headings: GuideHeading[] = [];
+  let firstDepth: number | undefined;
+  const lines = content.split(/\r?\n/);
+  let fence: string | null = null;
+  lines.forEach((line, index) => {
+    const fenceMatch = line.match(/^\s{0,3}(`{3,}|~{3,})/);
+    if (fenceMatch) {
+      if (!fence) fence = fenceMatch[1][0];
+      else if (fence === fenceMatch[1][0]) fence = null;
+      return;
+    }
+    if (fence) return;
+    const match = line.match(/^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$/);
+    if (!match) return;
+    const depth = match[1].length;
+    firstDepth ??= depth;
+    const previous = headings.at(-1)?.level ?? 1;
+    const level = Math.max(
+      2,
+      Math.min(3, previous + 1, 2 + depth - firstDepth),
+    ) as 2 | 3;
+    headings.push({
+      id: `toc-${headings.length}`,
+      text: match[2],
+      level,
+      line: index + 1,
+    });
+  });
+  return headings;
+}
+
 function GuideSkeleton() {
   return (
     <div className="space-y-6" data-ocid="guide_detail.loading_state">
@@ -130,6 +164,35 @@ export default function GuideDetail() {
 
   const isGoogleMaps = guide?.topic === Topic.googleMaps;
   const isSocialAds = guide?.topic === Topic.socialAds;
+  const headings = useMemo(
+    () => guideHeadings(guide?.content ?? ""),
+    [guide?.content],
+  );
+  const headingByLine = useMemo(
+    () => new Map(headings.map((heading) => [heading.line, heading])),
+    [headings],
+  );
+
+  const renderHeading = ({
+    node,
+    children,
+  }: {
+    node?: { position?: { start?: { line?: number } } };
+    children?: React.ReactNode;
+  }) => {
+    const heading = headingByLine.get(node?.position?.start?.line ?? -1);
+    if (heading?.level === 3)
+      return (
+        <h3 id={heading.id} className="scroll-mt-24">
+          {children}
+        </h3>
+      );
+    return (
+      <h2 id={heading?.id} className="scroll-mt-24">
+        {children}
+      </h2>
+    );
+  };
 
   // Estimate read time from content length if not provided
   const readTime = guide ? Number(guide.readTimeMinutes) : 0;
@@ -202,7 +265,10 @@ export default function GuideDetail() {
             {/* Main content */}
             <main className="flex-1 min-w-0">
               {isLoading ? (
-                <GuideSkeleton />
+                <>
+                  <h1 className="sr-only">Loading guide</h1>
+                  <GuideSkeleton />
+                </>
               ) : guide ? (
                 <motion.article
                   initial={{ opacity: 0, y: 16 }}
@@ -274,10 +340,20 @@ export default function GuideDetail() {
 
                   {/* Markdown content */}
                   <div
-                    className="prose prose-neutral max-w-none text-foreground/90 prose-headings:font-display prose-headings:text-foreground prose-headings:max-w-4xl prose-p:max-w-prose prose-li:max-w-prose prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-code:text-primary prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-blockquote:border-l-primary prose-blockquote:text-muted-foreground prose-li:marker:text-primary"
+                    className="prose prose-neutral dark:prose-invert max-w-none text-foreground/90 prose-headings:font-display prose-headings:text-foreground prose-headings:max-w-4xl prose-p:max-w-prose prose-li:max-w-prose prose-a:text-primary-text prose-a:underline prose-strong:text-foreground prose-code:text-primary-text prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-blockquote:border-l-primary prose-blockquote:text-muted-foreground prose-li:marker:text-primary"
                     data-ocid="guide_detail.content"
                   >
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]}
+                      components={{
+                        h1: renderHeading,
+                        h2: renderHeading,
+                        h3: renderHeading,
+                        h4: renderHeading,
+                        h5: renderHeading,
+                        h6: renderHeading,
+                      }}
+                    >
                       {guide.content}
                     </ReactMarkdown>
                   </div>
@@ -392,9 +468,9 @@ export default function GuideDetail() {
                   <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-6">
                     <BookOpen size={28} className="text-muted-foreground" />
                   </div>
-                  <h2 className="font-display text-2xl font-bold text-foreground mb-2">
+                  <h1 className="font-display text-2xl font-bold text-foreground mb-2">
                     Guide Not Found
-                  </h2>
+                  </h1>
                   <p className="text-muted-readable mb-8 max-w-sm mx-auto">
                     This guide may have been removed or is not published yet.
                     Browse our full library to find what you need.
@@ -422,18 +498,9 @@ export default function GuideDetail() {
             >
               <div className="lg:sticky lg:top-20">
                 {/* Table of Contents */}
-                {guide?.content &&
+                {headings.length > 1 &&
                   (() => {
-                    const headings = Array.from(
-                      guide.content.matchAll(/^#{1,3}\s+(.+)$/gm),
-                    )
-                      .slice(0, 8)
-                      .map((m, i) => ({
-                        id: `section-${i}`,
-                        text: m[1].trim(),
-                        level: m[0].match(/^(#{1,3})/)?.[1].length ?? 1,
-                      }));
-                    return headings.length > 1 ? (
+                    return (
                       <div
                         className="mb-6 rounded-xl border border-border/60 bg-card p-4"
                         data-ocid="guide_detail.toc"
@@ -443,13 +510,13 @@ export default function GuideDetail() {
                           In This Guide
                         </h2>
                         <ol className="space-y-1.5">
-                          {headings.map((h, i) => (
+                          {headings.slice(0, 8).map((h, i) => (
                             <li
                               key={h.id}
-                              className={h.level === 1 ? "" : "pl-3"}
+                              className={h.level === 2 ? "" : "pl-3"}
                             >
                               <a
-                                href={`#toc-${i}`}
+                                href={`#${h.id}`}
                                 data-ocid={`guide_detail.toc.item.${i + 1}`}
                                 className="text-xs text-muted-foreground hover:text-primary transition-colors duration-200 leading-snug block"
                               >
@@ -459,7 +526,7 @@ export default function GuideDetail() {
                           ))}
                         </ol>
                       </div>
-                    ) : null;
+                    );
                   })()}
 
                 {/* Related guides */}

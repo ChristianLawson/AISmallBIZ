@@ -1,7 +1,8 @@
-import { InternetIdentityProvider } from "@caffeineai/core-infrastructure";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { AuthProvider } from "@/hooks/useAuth";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "next-themes";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./index.css";
@@ -27,25 +28,38 @@ const queryClient = new QueryClient({
   },
 });
 
+/**
+ * Removes the inline branded loading screen from index.html only after React
+ * has committed its first render. Running this in an effect (rather than
+ * synchronously before createRoot) guarantees the splash stays visible until
+ * the app is actually ready to paint, so users never see a blank screen while
+ * the first route chunk resolves.
+ */
+function SplashRemover() {
+  useEffect(() => {
+    const loadingEl = document.getElementById("aisb-loading");
+    if (loadingEl) {
+      loadingEl.remove();
+    }
+  }, []);
+  return null;
+}
+
 function Providers({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="light">
       <QueryClientProvider client={queryClient}>
-        <InternetIdentityProvider>{children}</InternetIdentityProvider>
+        <ErrorBoundary variant="page">
+          <AuthProvider>{children}</AuthProvider>
+        </ErrorBoundary>
       </QueryClientProvider>
     </ThemeProvider>
   );
 }
 
-// Remove the inline branded loading screen from index.html before React mounts
-// so it never lingers if the bundle hydrates faster than a paint cycle.
-const loadingEl = document.getElementById("aisb-loading");
-if (loadingEl) {
-  loadingEl.remove();
-}
-
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <Providers>
+    <SplashRemover />
     <App />
   </Providers>,
 );

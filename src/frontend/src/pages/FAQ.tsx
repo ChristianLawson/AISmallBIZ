@@ -385,7 +385,7 @@ function AccordionSection({
               <Accordion.Content className="overflow-hidden data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up">
                 <div
                   data-ocid={`${ocidPrefix}.answer.${index + 1}`}
-                  className="px-6 pb-6 pt-0 text-muted-foreground leading-relaxed"
+                  className="px-6 pb-6 pt-0 text-muted-foreground leading-relaxed [&_a]:underline [&_a]:decoration-current [&_a]:underline-offset-4"
                 >
                   {item.answer}
                 </div>
@@ -497,6 +497,9 @@ export default function FAQ() {
           </div>
 
           {/* Tab: About AISmallBiz */}
+          <h2 className="sr-only">
+            {activeTab === "about" ? "About AISmallBiz" : "Business Q&A"}
+          </h2>
           {activeTab === "about" && (
             <motion.div
               key="about"
@@ -545,14 +548,14 @@ export default function FAQ() {
           </p>
 
           {/* Hero Taffer quote */}
-          <div className="rounded-2xl p-7 mb-8 bg-[#EEF2FF]">
+          <div className="rounded-2xl p-7 mb-8 bg-[#EEF2FF] dark:bg-indigo-950/50">
             <AlertTriangle size={28} className="mb-3 text-[#6366F1]" />
-            <blockquote className="font-display text-xl md:text-2xl font-bold italic leading-snug mb-3 text-[#1e1b4b]">
+            <blockquote className="font-display text-xl md:text-2xl font-bold italic leading-snug mb-3 text-[#1e1b4b] dark:text-indigo-100">
               &ldquo;FAQs are questions your customers are too polite to say out
               loud. The real question is: why are these things unclear in the
               first place? Fix the root problem.&rdquo;
             </blockquote>
-            <p className="text-sm text-[#6366F1]/70">
+            <p className="text-sm text-[#4338ca] dark:text-indigo-200">
               : Jon Taffer, Bar Rescue. Applied to your business: every FAQ is a
               symptom of a broken communication somewhere in your operations.
             </p>
@@ -586,7 +589,7 @@ export default function FAQ() {
             ).map((p) => (
               <Card key={p.quote}>
                 <CardContent className="p-5">
-                  <blockquote className="font-display text-base font-semibold italic mb-2 text-[#312e81]">
+                  <blockquote className="font-display text-base font-semibold italic mb-2 text-[#312e81] dark:text-indigo-200">
                     {p.quote}
                   </blockquote>
                   <p className="text-sm text-muted-foreground leading-relaxed">
@@ -625,10 +628,10 @@ export default function FAQ() {
           </p>
 
           {/* Pull quote */}
-          <div className="rounded-xl p-5 mb-10 flex items-start gap-4 bg-[#EEF2FF] border border-[#6366F1]/20">
+          <div className="rounded-xl p-5 mb-10 flex items-start gap-4 bg-[#EEF2FF] dark:bg-indigo-950/50 border border-[#6366F1]/20">
             <Quote size={32} className="shrink-0 text-[#6366F1]/60" />
             <div>
-              <p className="font-display text-lg font-semibold italic leading-relaxed text-[#312e81]">
+              <p className="font-display text-lg font-semibold italic leading-relaxed text-[#312e81] dark:text-indigo-100">
                 &ldquo;Every question a customer asks is a gift. It tells you
                 exactly where your brand communication has a gap.&rdquo;
               </p>
@@ -699,7 +702,7 @@ export default function FAQ() {
                 <CardContent className="p-0">
                   <div className="flex">
                     <div className="flex-none w-16 flex items-center justify-center bg-[#6366F1]/8">
-                      <span className="font-display text-2xl font-bold rotate-90 tracking-tight text-[#6366F1]/50">
+                      <span className="font-display text-2xl font-bold rotate-90 tracking-tight text-[#4338ca] dark:text-indigo-200">
                         {p.number}
                       </span>
                     </div>
@@ -715,8 +718,10 @@ export default function FAQ() {
                       <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                         {p.body}
                       </p>
-                      <div className="rounded-lg p-3 text-xs bg-[#EEF2FF] border-l-[3px] border-[#6366F1]/40">
-                        <strong className="text-[#6366F1]">Apply this:</strong>{" "}
+                      <div className="rounded-lg p-3 text-xs bg-[#EEF2FF] dark:bg-indigo-950/50 border-l-[3px] border-[#6366F1]/40">
+                        <strong className="text-[#4338ca] dark:text-indigo-200">
+                          Apply this:
+                        </strong>{" "}
                         <span className="text-muted-foreground">
                           {p.example}
                         </span>

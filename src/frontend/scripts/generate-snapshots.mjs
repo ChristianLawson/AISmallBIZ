@@ -806,6 +806,216 @@ function buildNoscriptSummary(meta) {
 }
 
 /**
+ * Build the crawler-visible <noscript> fallback content for the homepage.
+ *
+ * The homepage is served by Vite's dist/index.html (the SPA shell), which this
+ * script does not overwrite because that would destroy the hashed bundle tags
+ * Vite emitted. Instead the fallback is injected into dist/index.html at build
+ * time. This function returns the inner HTML of the <noscript> block: the hero
+ * headline, the hero subtitle, an intro paragraph, the features summary, and
+ * links to every main guide. The content mirrors the homepage component and
+ * the HOME_FALLBACK export in seo.ts. No em dashes, no en dashes, no
+ * contractions.
+ *
+ * @param {{title:string,description:string}} meta The homepage route meta.
+ * @returns {string}
+ */
+function buildHomeNoscriptContent(meta) {
+  const features = [
+    {
+      title: "AI Business Guides",
+      description:
+        "Find the exact guide for your business type. No more guessing.",
+    },
+    {
+      title: "Workflow Automation",
+      description:
+        "Automate repetitive tasks with step by step training workflows.",
+    },
+    {
+      title: "Website Health Monitoring",
+      description:
+        "Check whether the tools your business depends on are up and running.",
+    },
+    {
+      title: "Social Media Marketing",
+      description:
+        "Learn to plan and schedule posts with a clear 30 day action plan.",
+    },
+    {
+      title: "NYC Small Business Resources",
+      description:
+        "Find free courses, support centers, and programs near you.",
+    },
+    {
+      title: "Brand Strategy",
+      description:
+        "Build your brand playbook with interactive worksheets. Skip the consultant.",
+    },
+    {
+      title: "AI Job Guides",
+      description:
+        "Detailed AI adoption guides for plumbers, restaurants, accountants, dentists, real estate, contractors, law firms, and insurance agents.",
+    },
+  ];
+
+  const guides = [
+    { title: "Security for Small Business", path: "/security-guide" },
+    { title: "AI Job Guides", path: "/ai-job-guides" },
+    { title: "AI Training", path: "/ai-training" },
+    { title: "Branding Guide", path: "/branding" },
+    { title: "Hiring Guide", path: "/hiring" },
+    { title: "Social Media Guide", path: "/social-media-guide" },
+    { title: "Start Your Business Guide", path: "/start-your-business" },
+    { title: "Online Services Guide", path: "/online-services-guide" },
+    { title: "NYC Deli Guide", path: "/deli-guide" },
+    { title: "Salon Guide", path: "/salon-guide" },
+    { title: "Restaurant Guide", path: "/restaurant-guide" },
+    { title: "Retail Guide", path: "/retail-guide" },
+    { title: "Pool Hall Guide", path: "/pool-hall-guide" },
+    { title: "Fitness Studio Guide", path: "/fitness-studio-guide" },
+    { title: "Bakery and Cafe Guide", path: "/bakery-guide" },
+    { title: "Cleaning Service Guide", path: "/cleaning-service" },
+    { title: "Online Schooling Guide", path: "/online-schooling" },
+    { title: "Boutique Clothing Store Guide", path: "/boutique-guide" },
+    { title: "Pizza Shop Guide", path: "/pizza-shop-guide" },
+    { title: "Browse All Guides", path: "/guides" },
+    { title: "Start Here", path: "/start-here" },
+    {
+      title: "How to Prepare Your Small Business for AI Search",
+      path: "/ai-search-prep",
+    },
+    { title: "Small Business Owner Personas", path: "/personas" },
+    { title: "About AISmallBiz", path: "/about" },
+  ];
+
+  const lines = [];
+  lines.push("<h1>Free AI Guidance for Small Businesses</h1>");
+  lines.push("<p>People First, Machines Second.</p>");
+  lines.push(
+    "<p>AISmallBiz offers free AI help for small business owners. Browse practical guides, ready to run workflows, and tool tutorials for Google Maps, social media, hiring, branding, and daily operations. No signup is required to start.</p>",
+  );
+
+  lines.push("<h2>Everything Your Business Needs</h2>");
+  lines.push("<ul>");
+  for (const feature of features) {
+    lines.push(
+      `<li><strong>${escapeHtml(feature.title)}</strong>: ${escapeHtml(feature.description)}</li>`,
+    );
+  }
+  lines.push("</ul>");
+
+  lines.push("<h2>Browse All Guides</h2>");
+  lines.push("<ul>");
+  for (const guide of guides) {
+    lines.push(
+      `<li><a href="${SITE_URL}${guide.path}">${escapeHtml(guide.title)}</a></li>`,
+    );
+  }
+  lines.push("</ul>");
+
+  lines.push(
+    `<p>Visit the homepage at <a href="${SITE_URL}/">${SITE_URL}</a> for more free AI help for small businesses.</p>`,
+  );
+
+  return lines.join("\n        ");
+}
+
+/**
+ * Inject a crawler-visible <noscript> fallback into the built dist/index.html
+ * (the homepage SPA shell) without disturbing the hashed bundle tags or the
+ * branded loading screen.
+ *
+ * The homepage route "/" is served by Vite's dist/index.html. Unlike every
+ * other route, this script does not write a separate snapshot file for it,
+ * because overwriting dist/index.html would destroy the hashed <script> and
+ * <link> tags Vite emitted. Instead this function reads dist/index.html,
+ * inserts a <noscript> block as the first child of <body> (before the #root
+ * loading screen), and writes the file back. Browsers with JavaScript enabled
+ * ignore the <noscript> block entirely, so human visitors are unaffected:
+ * React still boots from the untouched bundle tags and replaces #root on
+ * mount.
+ *
+ * The injection is idempotent: if a <noscript> block is already present (for
+ * example, a prior run in the same build), the existing block is replaced
+ * rather than duplicated.
+ *
+ * @param {{title:string,description:string}} meta The homepage route meta.
+ * @returns {string} The relative path written, for the summary.
+ */
+function injectHomeFallback(meta) {
+  if (!existsSync(DIST_INDEX_HTML)) {
+    throw new Error(
+      "[generate-snapshots] dist/index.html not found at " + DIST_INDEX_HTML +
+        ". This script runs in the closeBundle hook after Vite writes dist/index.html, so the file must exist.",
+    );
+  }
+  let indexHtml = readFileSync(DIST_INDEX_HTML, "utf8");
+
+  const noscriptContent = buildHomeNoscriptContent(meta);
+  const noscriptBlock =
+    "    <noscript>\n" +
+    "      <style>#aisb-loading { display: none !important; }</style>\n" +
+    "      <main>\n" +
+    "        <div>\n" +
+    "          <strong>AISmallBiz (TM)</strong>\n" +
+    "        </div>\n" +
+    "        " + noscriptContent + "\n" +
+    "      </main>\n" +
+    "    </noscript>\n";
+
+  // Idempotency: remove any previously injected homepage <noscript> block so a
+  // repeated run replaces it instead of stacking duplicates. The block is
+  // identified by the AISmallBiz (TM) marker inside <main>.
+  const existingNoscriptRegex =
+    /[ \t]*<noscript>\s*(?:<style>[^<]*<\/style>\s*)?<main>\s*<div>\s*<strong>AISmallBiz \(TM\)<\/strong>[\s\S]*?<\/noscript>\n?/;
+  indexHtml = indexHtml.replace(existingNoscriptRegex, "");
+
+  // Insert the fallback as the first child of <body>, before the #root loading
+  // screen. This keeps the loading screen markup intact for human visitors and
+  // places the crawler-readable content at the top of the body.
+  const bodyOpenRegex = /<body>\s*\n/;
+  if (!bodyOpenRegex.test(indexHtml)) {
+    throw new Error(
+      "[generate-snapshots] dist/index.html has no <body> opening tag. Cannot inject the homepage noscript fallback.",
+    );
+  }
+  indexHtml = indexHtml.replace(bodyOpenRegex, (match) => match + noscriptBlock);
+
+  writeFileSync(DIST_INDEX_HTML, indexHtml, "utf8");
+
+  // Post-write verification: re-read dist/index.html and confirm the fallback
+  // is present, the hero headline is present, and the bundle tags survived.
+  const verifiedHtml = readFileSync(DIST_INDEX_HTML, "utf8");
+  if (!verifiedHtml.includes("<noscript>")) {
+    throw new Error(
+      "[generate-snapshots] Post-write verification failed for dist/index.html: the homepage noscript fallback is missing.",
+    );
+  }
+  if (!verifiedHtml.includes("Free AI Guidance for Small Businesses")) {
+    throw new Error(
+      "[generate-snapshots] Post-write verification failed for dist/index.html: the hero headline is missing from the fallback.",
+    );
+  }
+  if (!verifiedHtml.includes('<script type="module"')) {
+    throw new Error(
+      "[generate-snapshots] Post-write verification failed for dist/index.html: the <script type=\"module\"> bundle tag is missing. The React app would not boot for human visitors.",
+    );
+  }
+  if (!verifiedHtml.includes('id="root"')) {
+    throw new Error(
+      "[generate-snapshots] Post-write verification failed for dist/index.html: the #root loading screen is missing.",
+    );
+  }
+
+  console.log(
+    "[generate-snapshots] Injected homepage noscript fallback into dist/index.html (hero headline, features summary, and guide links).",
+  );
+
+  return "index.html";
+}
+
+/**
  * Build the complete HTML snapshot for a single route. The <head> contains
  * the route-specific meta tags (title, description, og:*, twitter:*, JSON-LD,
  * canonical) PLUS the extracted script and stylesheet tags from the built
@@ -882,12 +1092,14 @@ ${jsonLdScript}${bundleTags}  </head>
 /**
  * Generate all snapshots. Returns a summary of what was written.
  *
- * The homepage route "/" is skipped entirely: Vite already produces
- * dist/index.html (the SPA entry and aliasing fallback), and overwriting it
- * would destroy the hashed bundle tags Vite emitted. Dynamic routes (paths
- * containing "$", such as "/guides/$id" and "/workflows/$slug") are also
- * skipped because they have no concrete URL to snapshot; the SPA runtime
- * handles them client-side via the enable_aliasing fallback.
+ * The homepage route "/" is handled specially: Vite already produces
+ * dist/index.html (the SPA entry and aliasing fallback), so instead of writing
+ * a separate snapshot file (which would destroy the hashed bundle tags Vite
+ * emitted), this function injects a crawler-visible <noscript> fallback
+ * directly into dist/index.html. Dynamic routes (paths containing "$", such as
+ * "/guides/$id" and "/workflows/$slug") are skipped because they have no
+ * concrete URL to snapshot; the SPA runtime handles them client-side via the
+ * enable_aliasing fallback.
  *
  * @returns {{count:number,files:string[]}}
  */
@@ -936,12 +1148,21 @@ export function generateSnapshots() {
   const routePathSet = new Set(allRoutePaths);
 
   for (const seed of seeds) {
-    // Skip the homepage route "/" entirely. Vite already produces
-    // dist/index.html (the SPA entry and aliasing fallback), and overwriting
-    // it would destroy the hashed bundle tags Vite emitted. The homepage
-    // meta is already in dist/index.html because index.html (the Vite source
-    // template) carries the homepage title and Organization JSON-LD.
+    // The homepage route "/" is served by Vite's dist/index.html (the SPA
+    // entry and aliasing fallback). We do NOT write a separate snapshot file
+    // for it, because overwriting dist/index.html would destroy the hashed
+    // bundle tags Vite emitted. Instead we inject a crawler-visible <noscript>
+    // fallback (hero headline, features summary, and guide links) directly
+    // into dist/index.html, preserving the bundle tags and the branded loading
+    // screen. This gives the homepage the same prerendered fallback treatment
+    // as every other route while leaving human visitors unaffected.
     if (seed.path === "/") {
+      const homeFile = injectHomeFallback({
+        path: seed.path,
+        title: seed.title,
+        description: seed.description,
+      });
+      files.push(homeFile);
       continue;
     }
     // Skip dynamic route placeholders (paths containing "$", such as

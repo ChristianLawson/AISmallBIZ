@@ -330,6 +330,7 @@ export default function NYCCloudOutageTracker() {
 
   return (
     <div className="min-h-screen bg-background">
+      <h1 className="sr-only">Website Health</h1>
       {/* ── Live Cloud Health ────────────────────────────────────────── */}
       <section className="bg-card border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
@@ -704,9 +705,9 @@ export default function NYCCloudOutageTracker() {
                 Tools &amp; Resources
               </Badge>
             </div>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight">
               Website Health
-            </h1>
+            </h2>
             <p className="mt-3 text-base sm:text-lg text-muted-foreground max-w-3xl leading-relaxed">
               This page checks whether the tools and websites your business
               depends on are up and running, so you hear about problems before

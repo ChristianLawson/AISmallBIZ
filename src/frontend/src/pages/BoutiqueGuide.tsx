@@ -156,7 +156,7 @@ export default function BoutiqueGuide() {
               </span>
             </h1>
 
-            <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-[#71717A]">
+            <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-muted-readable">
               You get a complete 7-day action plan that fills your boutique with
               paying local customers, plus monthly trend spotlights, referral
               systems, and Appreciated Branding tactics that turn one visit into
@@ -193,7 +193,7 @@ export default function BoutiqueGuide() {
             <div className="flex flex-wrap justify-center gap-3 mt-2">
               <Button
                 className="rounded-lg font-semibold px-6"
-                style={{ background: ACCENT }}
+                style={{ background: ACCENT, color: "#fff" }}
                 data-ocid="boutique-guide.hero_cta_button"
                 onClick={() => scrollTo("quickstart")}
                 type="button"
@@ -235,7 +235,7 @@ export default function BoutiqueGuide() {
                   "flex items-center gap-1.5 whitespace-nowrap text-[15px] font-medium px-3 py-2 rounded-md transition-colors duration-200 shrink-0",
                   activeSection === s.id
                     ? "bg-[#EEF2FF] text-[#6366F1]"
-                    : "text-zinc-500 hover:text-[#6366F1]",
+                    : "text-muted-readable hover:text-primary-text",
                 ].join(" ")}
               >
                 <s.icon size={12} />
@@ -248,6 +248,7 @@ export default function BoutiqueGuide() {
 
       {/* PAGE CONTENT */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-20">
+        <h2 className="sr-only">Getting started</h2>
         <GuidePrerequisiteBanner />
 
         <GuideTabToggle
@@ -441,7 +442,7 @@ export default function BoutiqueGuide() {
             </p>
             <Button
               className="rounded-lg font-semibold px-6"
-              style={{ background: ACCENT }}
+              style={{ background: ACCENT, color: "#fff" }}
               data-ocid="boutique-guide.next_step_cta_button"
               onClick={() => scrollTo("quickstart")}
               type="button"

@@ -84,7 +84,7 @@ export function Footer() {
                 Questions or suggestions? Email{" "}
                 <a
                   href="mailto:AISmallBIZ.Suggestions@gmail.com"
-                  className="text-primary-text hover:underline focus-visible:ring-2 focus-visible:ring-ring rounded"
+                  className="text-primary-text underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-ring rounded"
                 >
                   AISmallBIZ.Suggestions@gmail.com
                 </a>
@@ -173,7 +173,7 @@ export function Footer() {
                 href={`https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(hostname)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary-text hover:underline focus-visible:ring-2 focus-visible:ring-ring rounded"
+                className="text-primary-text underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-ring rounded"
               >
                 caffeine.ai
               </a>

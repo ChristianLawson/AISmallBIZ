@@ -163,9 +163,12 @@ const TOPIC_ICONS: Record<Topic, React.ElementType> = {
 };
 
 const GOAL_COLORS: Record<Goal, string> = {
-  [Goal.googleMaps]: "bg-[#6366F1]/10 text-[#6366F1] border-[#6366F1]/20",
-  [Goal.socialAds]: "bg-[#6366F1]/10 text-[#6366F1] border-[#6366F1]/20",
-  [Goal.businessPlanning]: "bg-[#6366F1]/10 text-[#6366F1] border-[#6366F1]/20",
+  [Goal.googleMaps]:
+    "bg-[#6366F1]/10 text-[rgb(var(--accent-indigo-text))] border-[#6366F1]/20",
+  [Goal.socialAds]:
+    "bg-[#6366F1]/10 text-[rgb(var(--accent-indigo-text))] border-[#6366F1]/20",
+  [Goal.businessPlanning]:
+    "bg-[#6366F1]/10 text-[rgb(var(--accent-indigo-text))] border-[#6366F1]/20",
 };
 
 const CHALLENGE_GUIDE_MAP: Record<
@@ -474,14 +477,19 @@ export default function Dashboard() {
       <section className="bg-card border-b border-border/60">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
           {isLoading ? (
-            <WelcomeSkeleton />
+            <>
+              <h1 className="sr-only">Your business dashboard</h1>
+              <WelcomeSkeleton />
+            </>
           ) : profile ? (
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
               <div className="space-y-2">
                 <div className="flex items-center gap-2 flex-wrap">
                   <h1 className="font-display text-3xl font-bold text-foreground">
                     Welcome back,{" "}
-                    <span className="text-primary">{profile.businessName}</span>
+                    <span className="text-primary-text">
+                      {profile.businessName}
+                    </span>
                     !
                   </h1>
                   {isStartup && (
@@ -551,7 +559,9 @@ export default function Dashboard() {
                 Update profile
               </Link>
             </div>
-          ) : null}
+          ) : (
+            <h1 className="sr-only">Your business dashboard</h1>
+          )}
         </div>
       </section>
 
@@ -598,7 +608,7 @@ export default function Dashboard() {
 
       {/* Startup Launch Roadmap */}
       {isStartup && (
-        <section className="bg-[#EEF2FF] border-b border-[#6366F1]/20">
+        <section className="bg-[#EEF2FF] dark:bg-card border-b border-[#6366F1]/20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
             <SectionHeader subtitle="Follow these 5 steps to launch your business successfully">
               🚀 Your Launch Roadmap
@@ -620,19 +630,19 @@ export default function Dashboard() {
                     <div
                       className={`relative rounded-xl border p-4 flex flex-col gap-2 h-full transition-smooth hover:-translate-y-0.5 ${
                         isActive
-                          ? "border-[#6366F1]/50 bg-[#EEF2FF] shadow-elevated"
-                          : "border-border/60 bg-card hover:border-[#6366F1]/30 hover:bg-[#EEF2FF]/60"
+                          ? "border-[#6366F1]/50 bg-[#EEF2FF] dark:bg-muted shadow-elevated"
+                          : "border-border/60 bg-card hover:border-[#6366F1]/30 hover:bg-[#EEF2FF]/60 dark:hover:bg-muted"
                       }`}
                     >
                       {isActive && (
-                        <span className="absolute -top-2 left-4 text-xs font-bold bg-[#6366F1] text-white px-2 py-0.5 rounded-full">
+                        <span className="absolute -top-2 left-4 text-xs font-bold bg-[#4f46e5] text-white px-2 py-0.5 rounded-full">
                           Start Here
                         </span>
                       )}
                       <span
                         className={`text-xs font-bold rounded-full w-7 h-7 flex items-center justify-center ${
                           isActive
-                            ? "bg-[#6366F1] text-white"
+                            ? "bg-[#4f46e5] text-white"
                             : "bg-muted text-muted-foreground"
                         }`}
                       >
@@ -726,9 +736,9 @@ export default function Dashboard() {
                   >
                     <div className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
-                      <p className="font-semibold text-sm text-foreground">
+                      <h3 className="font-semibold text-sm text-foreground">
                         {challenge}
-                      </p>
+                      </h3>
                     </div>
                     {links.length > 0 && (
                       <div className="flex flex-wrap gap-2">
@@ -746,7 +756,7 @@ export default function Dashboard() {
                                 | "/taffer-advice"
                                 | "/online-services-guide"
                             }
-                            className="inline-flex items-center gap-1.5 text-xs font-medium text-primary bg-primary/8 border border-primary/20 rounded-full px-3 py-1 hover:bg-primary/15 transition-colors duration-200"
+                            className="inline-flex items-center gap-1.5 text-xs font-medium text-primary-text bg-primary/8 border border-primary/20 rounded-full px-3 py-1 hover:bg-primary/15 transition-colors duration-200"
                           >
                             <BookOpen size={11} />
                             {link.label}
@@ -776,14 +786,14 @@ export default function Dashboard() {
               }
               data-ocid="dashboard.industry_quickaction_card"
             >
-              <div className="flex items-center gap-4 p-5 rounded-xl border border-[#6366F1]/25 bg-[#EEF2FF] hover:bg-[#dde7ff] hover:border-[#6366F1]/45 transition-smooth group">
+              <div className="flex items-center gap-4 p-5 rounded-xl border border-[#6366F1]/25 bg-[#EEF2FF] dark:bg-card hover:bg-[#dde7ff] dark:hover:bg-muted hover:border-[#6366F1]/45 transition-smooth group">
                 <div className="p-3 rounded-lg bg-[#6366F1]/15 text-[#6366F1] shrink-0">
                   <industryAction.icon size={22} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-display font-semibold text-base text-foreground group-hover:text-[#6366F1] transition-colors duration-200">
+                  <h2 className="font-display font-semibold text-base text-foreground group-hover:text-[rgb(var(--accent-indigo-text))] transition-colors duration-200">
                     {industryAction.title}
-                  </p>
+                  </h2>
                   <p className="text-sm text-muted-foreground mt-0.5 leading-relaxed">
                     {industryAction.description}
                   </p>
@@ -842,7 +852,7 @@ export default function Dashboard() {
                           </div>
                           <div className="flex items-center gap-2">
                             {isPriority && (
-                              <span className="text-xs font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20">
+                              <span className="text-xs font-semibold text-primary-text bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20">
                                 Your Goal
                               </span>
                             )}
@@ -953,9 +963,9 @@ export default function Dashboard() {
                   key={slug}
                   data-ocid={`dashboard.action_items.group.${gi + 1}`}
                 >
-                  <p className="font-display font-semibold text-sm text-muted-foreground uppercase tracking-wider mb-3">
+                  <h3 className="font-display font-semibold text-sm text-muted-foreground uppercase tracking-wider mb-3">
                     {group.title}
-                  </p>
+                  </h3>
                   <div className="flex flex-col gap-2">
                     {group.items.map((item, ii) => (
                       <ChecklistRow

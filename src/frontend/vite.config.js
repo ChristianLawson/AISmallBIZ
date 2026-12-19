@@ -77,14 +77,52 @@ process.env.II_URL = process.env.II_URL || ii_url;
 process.env.STORAGE_GATEWAY_URL =
   process.env.STORAGE_GATEWAY_URL || "https://blob.caffeine.ai";
 
+// Heavy libraries are isolated into their own chunks so they are only fetched
+// by the routes that actually use them. React core and the app entry stay in
+// the entry chunk. Matching is done on the resolved module id so scoped
+// packages (e.g. @react-three/*) and subpath imports are all captured.
+const HEAVY_CHUNK_GROUPS = [
+  {
+    name: "backend",
+    test: /[\\/]node_modules[\\/](@dfinity|@icp-sdk)[\\/]/,
+  },
+  { name: "three", test: /[\\/]node_modules[\\/](three|@react-three)[\\/]/ },
+  { name: "charts", test: /[\\/]node_modules[\\/](recharts|d3-[^\\/]+|victory-vendor)[\\/]/ },
+  { name: "rich-text", test: /[\\/]node_modules[\\/](react-quill-new|quill)[\\/]/ },
+  {
+    name: "markdown",
+    test: /[\\/]node_modules[\\/](react-markdown|remark-[^\\/]+|rehype-[^\\/]+|micromark[^\\/]*|mdast-[^\\/]+|hast-[^\\/]+|unified|unist-[^\\/]+|vfile[^\\/]*|property-information|space-separated-tokens|comma-separated-tokens|decode-named-character-reference|character-entities[^\\/]*|trim-lines|devlop|bail|trough|is-plain-obj|zwitch|longest-streak|ccount|markdown-table|escape-string-regexp|html-url-attributes|estree-util-[^\\/]+|style-to-object|inline-style-parser|web-namespaces|hastscript|html-void-elements|parse-entities|character-reference-invalid|is-alphanumerical|is-decimal|is-hexadecimal|is-alphabetical)[\\/]/,
+  },
+  { name: "carousel", test: /[\\/]node_modules[\\/]embla-carousel[^\\/]*[\\/]/ },
+  { name: "command-palette", test: /[\\/]node_modules[\\/](cmdk|@radix-ui[\\/]react-dialog)[\\/]/ },
+  { name: "drawer", test: /[\\/]node_modules[\\/]vaul[\\/]/ },
+  { name: "calendar", test: /[\\/]node_modules[\\/](react-day-picker|date-fns)[\\/]/ },
+  { name: "resizable", test: /[\\/]node_modules[\\/]react-resizable-panels[\\/]/ },
+  { name: "input-otp", test: /[\\/]node_modules[\\/]input-otp[\\/]/ },
+];
+
+function manualChunks(id) {
+  if (!id.includes("node_modules")) {
+    return undefined;
+  }
+  for (const group of HEAVY_CHUNK_GROUPS) {
+    if (group.test.test(id)) {
+      return group.name;
+    }
+  }
+  return undefined;
+}
+
 export default defineConfig({
   logLevel: "error",
   build: {
     emptyOutDir: true,
     sourcemap: false,
-    minify: false,
+    minify: "esbuild",
+    chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
+        manualChunks,
         assetFileNames: (assetInfo) => {
           if (assetInfo.name && assetInfo.name.includes("social-card")) {
             return "assets/generated/social-card.png";
@@ -93,9 +131,6 @@ export default defineConfig({
         },
       },
     },
-  },
-  css: {
-    postcss: "./postcss.config.js",
   },
   optimizeDeps: {
     esbuildOptions: {

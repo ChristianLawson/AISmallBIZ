@@ -2,11 +2,14 @@ import type { backendInterface } from "../backend";
 import type { Principal } from "@icp-sdk/core/principal";
 import {
   UserRole,
+  ApprovalStatus,
   type OutageRecord,
   type ProviderHealthStatus,
   type ProviderStats,
   type Course,
   type Guide,
+  Topic,
+  AuthorType,
   type Contribution,
   type AdminStats,
   type BusinessProfile,
@@ -25,11 +28,6 @@ import {
   type Topic__1,
   type _CaffeineEmailUnsubscribeResult,
 } from "../backend";
-
-// ApprovalStatus is referenced by the backend (UserApproval.ApprovalStatus) but
-// is not emitted into the generated backend.d.ts bindings. Define a local type
-// alias so this mock type-checks; the mock never instantiates it as a value.
-type ApprovalStatus = { pending: null } | { approved: null } | { rejected: null };
 
 // ─── Mock backend for visual QA of the Cloud Health dashboard ─────────────
 // Returns realistic data so the Live Cloud Health grid, Historical Outage
@@ -509,7 +507,41 @@ function matchesFilter(o: OutageRecord, filter: OutageFilter): boolean {
 
 const EMPTY_RESULT: Result = { hasMore: false, rows: [] };
 
+const SAMPLE_GUIDES: Guide[] = [
+  {
+    id: 1n,
+    title: "Google Maps Optimization for Local Businesses",
+    topic: Topic.googleMaps,
+    content: "Keep your listing accurate, add fresh photos, and respond to reviews.",
+    isPublished: true,
+    businessTypeTags: ["deli", "restaurant"],
+    authorName: "AISmallBiz Editorial",
+    authorType: AuthorType.admin,
+    publishedAt: 1760000000000000000n,
+    recommendedNext: [],
+    excerpt: "Make your local business easier to find with a practical Maps checklist.",
+    readTimeMinutes: 8n,
+  },
+  {
+    id: 2n,
+    title: "Build Your Small Business Plan",
+    topic: Topic.businessPlanning,
+    content: "Define your customers, costs, and priorities before you grow.",
+    isPublished: true,
+    businessTypeTags: ["retail", "consulting"],
+    authorName: "AISmallBiz Editorial",
+    authorType: AuthorType.admin,
+    publishedAt: 1750000000000000000n,
+    recommendedNext: [],
+    excerpt: "A clear framework for planning your next business milestone.",
+    readTimeMinutes: 12n,
+  },
+];
+
 export const mockBackend: backendInterface = {
+  async getApiDoc(): Promise<string> {
+    return "";
+  },
   async fetchProviderHealthStatus(): Promise<ProviderHealthStatus[]> {
     return buildHealth();
   },
@@ -542,15 +574,21 @@ export const mockBackend: backendInterface = {
   async getCallerUserRole(): Promise<UserRole> { return UserRole.guest; },
   async getCourses(): Promise<Course[]> { return []; },
   async getExpiredCourses(): Promise<Course[]> { return []; },
-  async getFeaturedGuides(): Promise<Guide[]> { return []; },
-  async getGuide(_id: GuideId): Promise<Guide | null> { return null; },
+  async getFeaturedGuides(): Promise<Guide[]> { return SAMPLE_GUIDES; },
+  async getGuide(id: GuideId): Promise<Guide | null> { return SAMPLE_GUIDES.find((guide) => guide.id === id) ?? null; },
   async getMyContributions(): Promise<Contribution[]> { return []; },
   async getPersonalizedRecommendations(): Promise<Guide[]> { return []; },
   async getUpcomingCourses(): Promise<Course[]> { return []; },
   async isCallerAdmin(): Promise<boolean> { return true; },
   async isCallerApproved(): Promise<boolean> { return true; },
   async listApprovals(): Promise<UserApprovalInfo[]> { return []; },
-  async listGuides(_filter: GuideFilter): Promise<Guide[]> { return []; },
+  async listGuides(filter: GuideFilter): Promise<Guide[]> {
+    return SAMPLE_GUIDES.filter((guide) =>
+      (!filter.topic || guide.topic === filter.topic) &&
+      (!filter.keyword || `${guide.title} ${guide.excerpt}`.toLowerCase().includes(filter.keyword.toLowerCase())) &&
+      (!filter.businessTypeTag || guide.businessTypeTags.includes(filter.businessTypeTag))
+    );
+  },
   async listPendingContributions(): Promise<Contribution[]> { return []; },
   async rejectContribution(_id: ContributionId, _reason: string | null): Promise<boolean> { return true; },
   async requestApproval(): Promise<void> {},
@@ -572,7 +610,16 @@ export const mockBackend: backendInterface = {
   }): Promise<_CaffeineEmailUnsubscribeResult> {
     return { __kind__: "Ok", Ok: {} };
   },
-  async _caffeineEmailVerify(_email: string): Promise<void> {},
+  async _caffeineEmailConfirmVerification(_token: string): Promise<
+    { __kind__: "ok"; ok: string } | { __kind__: "err"; err: string }
+  > {
+    return { __kind__: "ok", ok: "verified" };
+  },
+  async _caffeineEmailUnsubscribe(_token: string): Promise<
+    { __kind__: "ok"; ok: { topic?: string } } | { __kind__: "err"; err: string }
+  > {
+    return { __kind__: "ok", ok: {} };
+  },
   async addNewsletterTopic(_name: string): Promise<bigint> { return BigInt(3); },
   async getNewsletterContent(_topicId: bigint): Promise<NewsletterContent | null> {
     return {

@@ -1,17 +1,18 @@
 {
-  "overview": "AISmallBiz is a showcase site for small business AI guidance with a verified, scheduled newsletter program.",
+  "overview": "Restores the AISmallBiz site so visitors can use guides, newsletter signup, sign-in and role-based pages without the error screen.",
   "features": [
-    "Newsletter signup with email verification",
-    "Scheduled weekly and monthly newsletter sends",
-    "Per-topic unsubscribe links",
-    "Admin newsletter content management"
+    "Reliable homepage, newsletter area and footer",
+    "Guides and existing public pages load normally",
+    "Sign-in and protected pages keep their access rules",
+    "Clear recoverable message if an unexpected failure occurs",
+    "Existing design, content, loading screen and SEO preserved"
   ],
-  "category": "productivity",
+  "category": "small-business-resource-site",
   "tags": [
-    "newsletter",
-    "email",
     "small-business",
-    "ai"
+    "guides",
+    "newsletter",
+    "site-repair"
   ],
-  "last_updated": "2026-08-28T12:32:29.017Z"
+  "last_updated": "2026-11-02T03:29:12.523Z"
 }

@@ -31,12 +31,15 @@ import FloatValue "mo:caffeineai-oql/FloatValue";
 import NatValue "mo:caffeineai-oql/NatValue";
 import BoolValue "mo:caffeineai-oql/BoolValue";
 import Subscribers "mo:caffeineai-email-marketing/subscribers";
+import UnsubscribeTokens "mo:caffeineai-email-marketing/unsubscribeTokens";
 import VerifiedEmails "mo:caffeineai-email-verification/verifiedEmails";
+import VerificationTokens "mo:caffeineai-email-verification/verificationTokens";
 import MixinEmailUnsubscribe "mo:caffeineai-email-marketing/unsubscribeMixin";
 import MixinEmailVerification "mo:caffeineai-email-verification/verificationMixin";
 import NewsletterTypes "types/newsletter";
 import NewsletterMixin "mixins/newsletter-api";
 import NewsletterLib "lib/newsletter";
+import ApiDocMixin "mixins/api-doc";
 
 
 
@@ -47,6 +50,7 @@ import NewsletterLib "lib/newsletter";
    // --- Authorization ---
    let accessControlState : AccessControl.AccessControlState;
    include MixinAuthorization(accessControlState);
+   include ApiDocMixin();
 
    // --- User Approval (contribution authors) ---
    let approvalState : UserApproval.UserApprovalState;
@@ -136,6 +140,8 @@ import NewsletterLib "lib/newsletter";
    // platform callback links.
    let emailSubscribers : Subscribers.State;
    let verifiedEmails : VerifiedEmails.State;
+   let unsubscribeTokens : UnsubscribeTokens.State;
+   let verificationTokens : VerificationTokens.State;
    let subscriberNames : Map.Map<Text, Text>;
    let newsletterContent : Map.Map<Nat, NewsletterTypes.NewsletterContent>;
 
@@ -198,9 +204,9 @@ import NewsletterLib "lib/newsletter";
    // content per topic. The weekly and monthly topics are seeded by the
    // migration chain; the unsubscribe and verification mixins handle the
    // platform callback links.
-   include MixinEmailUnsubscribe(emailSubscribers);
-   include MixinEmailVerification(verifiedEmails);
-   include NewsletterMixin(accessControlState, emailSubscribers, verifiedEmails, subscriberNames, newsletterContent);
+   include MixinEmailUnsubscribe(emailSubscribers, unsubscribeTokens);
+   include MixinEmailVerification(verifiedEmails, verificationTokens);
+   include NewsletterMixin(accessControlState, emailSubscribers, verifiedEmails, unsubscribeTokens, verificationTokens, subscriberNames, newsletterContent);
 
   // Schedule weekly fetch for Friday 4pm — must be done in actor context for <system> capability
   transient let _courseFetchTimer = Timer.setTimer<system>(#nanoseconds (CourseLib.calculateDelayToFriday4pm(Time.now())), func() : async () {

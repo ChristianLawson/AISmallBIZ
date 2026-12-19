@@ -540,8 +540,11 @@ function NotFound() {
     <Layout>
       <section className="py-16 md:py-20 bg-background">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <div className="w-14 h-14 rounded-xl bg-[#EEF2FF] dark:bg-[#1e1b4b]/50 flex items-center justify-center mx-auto mb-5">
-            <Lightbulb size={26} className="text-[#6366F1]" />
+          <div className="w-14 h-14 rounded-xl bg-[#EEF2FF] dark:bg-muted flex items-center justify-center mx-auto mb-5">
+            <Lightbulb
+              size={26}
+              className="text-[#4338CA] dark:text-[rgb(var(--accent-indigo-text))]"
+            />
           </div>
           <h1 className="font-display font-bold text-2xl md:text-3xl text-foreground mb-3">
             Workflow not found
@@ -591,13 +594,13 @@ export default function WorkflowDetailPage() {
               data-ocid={`workflow.${workflow.slug}.step.item.${i + 1}`}
               className="flex gap-4 rounded-xl border border-border bg-card p-5 hover:border-[#6366F1]/30 transition-colors duration-200"
             >
-              <div className="w-8 h-8 rounded-full bg-[#6366F1] text-white flex items-center justify-center text-sm font-bold shrink-0">
+              <div className="w-8 h-8 rounded-full bg-[#6366F1] text-white dark:text-[#09090b] flex items-center justify-center text-sm font-bold shrink-0">
                 {i + 1}
               </div>
               <div>
-                <p className="text-base font-semibold text-foreground mb-1">
+                <h3 className="text-base font-semibold text-foreground mb-1">
                   {step.title}
-                </p>
+                </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   {step.desc}
                 </p>

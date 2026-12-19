@@ -20,8 +20,14 @@
     <meta name="twitter:image" content="https://www.aismallbiz.org/assets/generated/social-card.png" />
     <meta name="twitter:image:alt" content="AISmallBiz: Admin Panel for Site Managers" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="stylesheet" crossorigin href="/assets/index-BAt894W-.css">
-    <script type="module" crossorigin src="/assets/index-YbcVXmYy.js"></script>  </head>
+    <link rel="modulepreload" crossorigin href="/assets/command-palette-Dl4x55Ct.js">
+    <link rel="preconnect" href="https://blob.caffeine.ai" crossorigin />
+    <link rel="preconnect" href="https://icp-api.io" crossorigin />
+    <link rel="preconnect" href="https://identity.internetcomputer.org" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/GeneralSans.woff2" crossorigin />
+    <link rel="preload" as="image" href="/assets/generated/hero-women-business.dim_1200x600.jpg" fetchpriority="low" />
+    <link rel="stylesheet" crossorigin href="/assets/index-VbMPh8gs.css">
+    <script type="module" crossorigin src="/assets/index-Q6nKdpcT.js"></script>  </head>
   <body>
     <noscript>
       <main>

@@ -1,65 +1,9 @@
-import SecurityGuide from "@/pages/SecurityGuide";
+import { ErrorBoundary, RouteErrorFallback } from "@/components/ErrorBoundary";
 import { Layout } from "@/components/Layout";
 import SeoMeta from "@/components/SeoMeta";
 import { Toaster } from "@/components/ui/sonner";
-import AIJobGuidesHub from "@/pages/AIJobGuidesHub";
-import AISearchPrepPage from "@/pages/AISearchPrepPage";
-import AITrainingPage from "@/pages/AITrainingPage";
-import About from "@/pages/About";
-import Admin from "@/pages/Admin";
-import AskAQuestion from "@/pages/AskAQuestion";
-import BakeryGuide from "@/pages/BakeryGuide";
-import BoutiqueGuide from "@/pages/BoutiqueGuide";
-import BrandingBestPractices from "@/pages/BrandingBestPractices";
-import CleaningServiceGuide from "@/pages/CleaningServiceGuide";
-import Contribute from "@/pages/Contribute";
-import Dashboard from "@/pages/Dashboard";
-import FAQ from "@/pages/FAQ";
-import FitnessStudioGuide from "@/pages/FitnessStudioGuide";
-import GuideDetail from "@/pages/GuideDetail";
-import Guides from "@/pages/Guides";
-import HiringPage from "@/pages/HiringPage";
+import { lazyWithIdentity } from "@/hooks/useAuth";
 import Home from "@/pages/Home";
-import HomeServicesPage from "@/pages/HomeServicesPage";
-import LearnPage from "@/pages/LearnPage";
-import NYCCloudOutageTracker from "@/pages/NYCCloudOutageTracker";
-import NYCDeliGuide from "@/pages/NYCDeliGuide";
-import NYCRestaurantGuide from "@/pages/NYCRestaurantGuide";
-import NYCRetailGuide from "@/pages/NYCRetailGuide";
-import NYCSalonGuide from "@/pages/NYCSalonGuide";
-import NycResourcesPage from "@/pages/NycResourcesPage";
-import Onboarding from "@/pages/Onboarding";
-import OnlineSchoolingPage from "@/pages/OnlineSchoolingPage";
-import OnlineServicesGuide from "@/pages/OnlineServicesGuide";
-import PersonasPage from "@/pages/PersonasPage";
-import PizzaShopGuide from "@/pages/PizzaShopGuide";
-import PoolHallGuide from "@/pages/PoolHallGuide";
-import PrivacyPolicy from "@/pages/PrivacyPolicy";
-import SocialMediaGuide from "@/pages/SocialMediaGuide";
-import StartHerePage from "@/pages/StartHerePage";
-import StartYourBusinessGuide from "@/pages/StartYourBusinessGuide";
-import TafferAdvice from "@/pages/TafferAdvice";
-import TermsOfUse from "@/pages/TermsOfUse";
-import UXScenarios from "@/pages/UXScenarios";
-import AccountantsGuide from "@/pages/ai-job-guides/AccountantsGuide";
-import ContractorsGuide from "@/pages/ai-job-guides/ContractorsGuide";
-import DentistsGuide from "@/pages/ai-job-guides/DentistsGuide";
-import InsuranceAgentsGuide from "@/pages/ai-job-guides/InsuranceAgentsGuide";
-import LawFirmsGuide from "@/pages/ai-job-guides/LawFirmsGuide";
-import PlumbersGuide from "@/pages/ai-job-guides/PlumbersGuide";
-import RealEstateGuide from "@/pages/ai-job-guides/RealEstateGuide";
-import RestaurantsGuide from "@/pages/ai-job-guides/RestaurantsGuide";
-import CanvaGuide from "@/pages/tool-guides/CanvaGuide";
-import DocuSignGuide from "@/pages/tool-guides/DocuSignGuide";
-import GoogleWorkspaceGuide from "@/pages/tool-guides/GoogleWorkspaceGuide";
-import HubSpotGuide from "@/pages/tool-guides/HubSpotGuide";
-import Microsoft365Guide from "@/pages/tool-guides/Microsoft365Guide";
-import PayPalGuide from "@/pages/tool-guides/PayPalGuide";
-import QuickBooksGuide from "@/pages/tool-guides/QuickBooksGuide";
-import SlackGuide from "@/pages/tool-guides/SlackGuide";
-import SquareGuide from "@/pages/tool-guides/SquareGuide";
-import StripeGuide from "@/pages/tool-guides/StripeGuide";
-import WorkflowDetailPage from "@/pages/workflows/WorkflowDetailPage";
 import {
   Outlet,
   RouterProvider,
@@ -67,6 +11,152 @@ import {
   createRoute,
   createRouter,
 } from "@tanstack/react-router";
+import { Suspense, lazy } from "react";
+
+// Route-level code splitting: every non-home page is loaded on demand so the
+// homepage never downloads code for unrelated routes. Home stays eager so the
+// first paint is not gated on a dynamic import.
+const AIJobGuidesHub = lazy(() => import("@/pages/AIJobGuidesHub"));
+const AISearchPrepPage = lazy(() => import("@/pages/AISearchPrepPage"));
+const AITrainingPage = lazy(() => import("@/pages/AITrainingPage"));
+const About = lazy(() => import("@/pages/About"));
+// Pages that (transitively) call `useActor` use lazyWithIdentity so their chunk
+// only loads once the deferred InternetIdentityProvider subtree is mounted.
+const Admin = lazyWithIdentity(() => import("@/pages/Admin"));
+const AskAQuestion = lazy(() => import("@/pages/AskAQuestion"));
+const BakeryGuide = lazyWithIdentity(() => import("@/pages/BakeryGuide"));
+const BoutiqueGuide = lazyWithIdentity(() => import("@/pages/BoutiqueGuide"));
+const BrandingBestPractices = lazy(
+  () => import("@/pages/BrandingBestPractices"),
+);
+const CleaningServiceGuide = lazyWithIdentity(
+  () => import("@/pages/CleaningServiceGuide"),
+);
+const Contribute = lazyWithIdentity(() => import("@/pages/Contribute"));
+const Dashboard = lazyWithIdentity(() => import("@/pages/Dashboard"));
+const FAQ = lazy(() => import("@/pages/FAQ"));
+const FitnessStudioGuide = lazyWithIdentity(
+  () => import("@/pages/FitnessStudioGuide"),
+);
+const GuideDetail = lazyWithIdentity(() => import("@/pages/GuideDetail"));
+const Guides = lazyWithIdentity(() => import("@/pages/Guides"));
+const HiringPage = lazy(() => import("@/pages/HiringPage"));
+const HomeServicesPage = lazy(() => import("@/pages/HomeServicesPage"));
+const LearnPage = lazy(() => import("@/pages/LearnPage"));
+const NYCCloudOutageTracker = lazyWithIdentity(
+  () => import("@/pages/NYCCloudOutageTracker"),
+);
+const NYCDeliGuide = lazyWithIdentity(() => import("@/pages/NYCDeliGuide"));
+const NYCRestaurantGuide = lazyWithIdentity(
+  () => import("@/pages/NYCRestaurantGuide"),
+);
+const NYCRetailGuide = lazyWithIdentity(() => import("@/pages/NYCRetailGuide"));
+const NYCSalonGuide = lazyWithIdentity(() => import("@/pages/NYCSalonGuide"));
+const NycResourcesPage = lazyWithIdentity(
+  () => import("@/pages/NycResourcesPage"),
+);
+const Onboarding = lazyWithIdentity(() => import("@/pages/Onboarding"));
+const OnlineSchoolingPage = lazy(() => import("@/pages/OnlineSchoolingPage"));
+const OnlineServicesGuide = lazyWithIdentity(
+  () => import("@/pages/OnlineServicesGuide"),
+);
+const PersonasPage = lazy(() => import("@/pages/PersonasPage"));
+const PizzaShopGuide = lazyWithIdentity(() => import("@/pages/PizzaShopGuide"));
+const PoolHallGuide = lazyWithIdentity(() => import("@/pages/PoolHallGuide"));
+const PrivacyPolicy = lazy(() => import("@/pages/PrivacyPolicy"));
+const SecurityGuide = lazy(() => import("@/pages/SecurityGuide"));
+const SocialMediaGuide = lazy(() => import("@/pages/SocialMediaGuide"));
+const StartHerePage = lazy(() => import("@/pages/StartHerePage"));
+const StartYourBusinessGuide = lazy(
+  () => import("@/pages/StartYourBusinessGuide"),
+);
+const TafferAdvice = lazy(() => import("@/pages/TafferAdvice"));
+const TermsOfUse = lazy(() => import("@/pages/TermsOfUse"));
+const UXScenarios = lazy(() => import("@/pages/UXScenarios"));
+const AccountantsGuide = lazy(
+  () => import("@/pages/ai-job-guides/AccountantsGuide"),
+);
+const ContractorsGuide = lazy(
+  () => import("@/pages/ai-job-guides/ContractorsGuide"),
+);
+const DentistsGuide = lazy(() => import("@/pages/ai-job-guides/DentistsGuide"));
+const InsuranceAgentsGuide = lazy(
+  () => import("@/pages/ai-job-guides/InsuranceAgentsGuide"),
+);
+const LawFirmsGuide = lazy(() => import("@/pages/ai-job-guides/LawFirmsGuide"));
+const PlumbersGuide = lazy(() => import("@/pages/ai-job-guides/PlumbersGuide"));
+const RealEstateGuide = lazy(
+  () => import("@/pages/ai-job-guides/RealEstateGuide"),
+);
+const RestaurantsGuide = lazy(
+  () => import("@/pages/ai-job-guides/RestaurantsGuide"),
+);
+const CanvaGuide = lazy(() => import("@/pages/tool-guides/CanvaGuide"));
+const DocuSignGuide = lazy(() => import("@/pages/tool-guides/DocuSignGuide"));
+const GoogleWorkspaceGuide = lazy(
+  () => import("@/pages/tool-guides/GoogleWorkspaceGuide"),
+);
+const HubSpotGuide = lazy(() => import("@/pages/tool-guides/HubSpotGuide"));
+const Microsoft365Guide = lazy(
+  () => import("@/pages/tool-guides/Microsoft365Guide"),
+);
+const PayPalGuide = lazy(() => import("@/pages/tool-guides/PayPalGuide"));
+const QuickBooksGuide = lazy(
+  () => import("@/pages/tool-guides/QuickBooksGuide"),
+);
+const SlackGuide = lazy(() => import("@/pages/tool-guides/SlackGuide"));
+const SquareGuide = lazy(() => import("@/pages/tool-guides/SquareGuide"));
+const StripeGuide = lazy(() => import("@/pages/tool-guides/StripeGuide"));
+const WorkflowDetailPage = lazy(
+  () => import("@/pages/workflows/WorkflowDetailPage"),
+);
+
+/**
+ * Lightweight route-loading placeholder shown while a lazy route chunk is
+ * fetched. It mirrors the branded splash (amber mark on the app background) so
+ * the transition reads as a continuation of the first paint rather than a blank
+ * flash, and it reserves the full viewport so there is no layout shift.
+ */
+function RouteFallback() {
+  return (
+    <div
+      data-ocid="loading_state"
+      className="flex min-h-screen w-full flex-col items-center justify-center gap-5 bg-background px-6 text-center"
+    >
+      <div className="flex items-center gap-3">
+        <svg
+          width="40"
+          height="40"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M12 2C7.86 2 4.5 5.36 4.5 9.5C4.5 14.5 12 22 12 22C12 22 19.5 14.5 19.5 9.5C19.5 5.36 16.14 2 12 2Z"
+            fill="currentColor"
+            className="text-primary"
+          />
+          <circle cx="12" cy="9.5" r="3.2" className="fill-background" />
+        </svg>
+        <span className="font-display text-2xl font-bold tracking-tight text-foreground">
+          AISmallBiz
+        </span>
+      </div>
+      <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
+        Loading free AI help for small businesses
+      </p>
+      <div
+        className="h-1 w-[120px] overflow-hidden rounded-full bg-muted"
+        aria-hidden="true"
+      >
+        <div className="h-full w-2/5 animate-pulse rounded-full bg-primary" />
+      </div>
+      <output className="sr-only">Loading page</output>
+    </div>
+  );
+}
 
 const rootRoute = createRootRoute({
   component: () => (
@@ -526,7 +616,10 @@ const routeTree = rootRoute.addChildren([
   stripeGuideRoute,
 ]);
 
-const router = createRouter({ routeTree });
+const router = createRouter({
+  routeTree,
+  defaultErrorComponent: RouteErrorFallback,
+});
 
 declare module "@tanstack/react-router" {
   interface Register {
@@ -535,5 +628,11 @@ declare module "@tanstack/react-router" {
 }
 
 export default function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <ErrorBoundary variant="page">
+      <Suspense fallback={<RouteFallback />}>
+        <RouterProvider router={router} />
+      </Suspense>
+    </ErrorBoundary>
+  );
 }

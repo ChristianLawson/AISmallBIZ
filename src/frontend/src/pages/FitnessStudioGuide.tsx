@@ -153,7 +153,7 @@ export default function FitnessStudioGuide() {
               <span className="text-gradient-vibrant">Thriving Community</span>
             </h1>
 
-            <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-[#71717A]">
+            <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-muted-readable">
               You get a 7-day action plan, June 2026 trending classes, Jon
               Taffer&rsquo;s rescue principles, and Appreciated Branding adapted
               for boutique fitness studios. Following this playbook grows your
@@ -210,7 +210,7 @@ export default function FitnessStudioGuide() {
                   "flex items-center gap-1.5 whitespace-nowrap text-[15px] font-medium px-3 py-2 rounded-md transition-colors duration-200 shrink-0",
                   activeSection === s.id
                     ? "bg-[#EEF2FF] text-[#6366F1]"
-                    : "text-zinc-500 hover:text-[#6366F1]",
+                    : "text-muted-readable hover:text-primary-text",
                 ].join(" ")}
               >
                 <s.icon size={12} />
@@ -231,6 +231,7 @@ export default function FitnessStudioGuide() {
           accentColor={ACCENT}
         />
 
+        <h2 className="sr-only">Getting started</h2>
         <NYCHelpCallout showWENYC />
 
         {activeTab === "quickstart" ? (
@@ -399,7 +400,7 @@ export default function FitnessStudioGuide() {
               <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
                 Fitness Studio Q&amp;A
               </h2>
-              <p className="text-[#71717A] text-lg mb-8 max-w-2xl">
+              <p className="text-muted-readable text-lg mb-8 max-w-2xl">
                 Real answers to the questions fitness studio owners ask most.
               </p>
               <FitnessStudioQASection />
@@ -427,7 +428,7 @@ export default function FitnessStudioGuide() {
           <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-3">
             Ready to Transform Your Fitness Studio?
           </h2>
-          <p className="text-[#71717A] mb-6 max-w-xl mx-auto">
+          <p className="text-muted-readable mb-6 max-w-xl mx-auto">
             Start with Day 1 of the Quick Start plan. Post the signage today:
             the culture shift begins immediately.
           </p>

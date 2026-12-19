@@ -20,6 +20,22 @@
     <meta name="twitter:image" content="https://www.aismallbiz.org/assets/generated/social-card.png" />
     <meta name="twitter:image:alt" content="AISmallBiz: Free AI Help for Small Businesses" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <!--
+      Performance: start critical resources loading sooner.
+      - The above-the-fold body typeface (General Sans) is preloaded so body and
+        UI text paints in the intended face without a post-paint swap. The
+        display face (Lora) is used below the fold and is left to load normally.
+      - The hero background image is a decorative, low-opacity layer, so it is
+        preloaded at low priority: it starts early but yields to the critical
+        font and text path instead of delaying first paint.
+      - Preconnects warm TLS/DNS to the external origins the app contacts on
+        first load (IC boundary node, Internet Identity provider, storage gateway).
+    -->
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/GeneralSans.woff2" crossorigin />
+    <link rel="preload" as="image" href="/assets/generated/hero-women-business.dim_1200x600.jpg" fetchpriority="low" />
+    <link rel="preconnect" href="https://icp-api.io" crossorigin />
+    <link rel="preconnect" href="https://identity.internetcomputer.org" crossorigin />
+    <link rel="preconnect" href="https://blob.caffeine.ai" crossorigin />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -31,10 +47,60 @@
         "sameAs": ["https://www.aismallbiz.org"]
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-YbcVXmYy.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BAt894W-.css">
+    <script type="module" crossorigin src="/assets/index-Q6nKdpcT.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/command-palette-Dl4x55Ct.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-VbMPh8gs.css">
   </head>
   <body>
+    <noscript>
+      <style>#aisb-loading { display: none !important; }</style>
+      <main>
+        <div>
+          <strong>AISmallBiz (TM)</strong>
+        </div>
+        <h1>Free AI Guidance for Small Businesses</h1>
+        <p>People First, Machines Second.</p>
+        <p>AISmallBiz offers free AI help for small business owners. Browse practical guides, ready to run workflows, and tool tutorials for Google Maps, social media, hiring, branding, and daily operations. No signup is required to start.</p>
+        <h2>Everything Your Business Needs</h2>
+        <ul>
+        <li><strong>AI Business Guides</strong>: Find the exact guide for your business type. No more guessing.</li>
+        <li><strong>Workflow Automation</strong>: Automate repetitive tasks with step by step training workflows.</li>
+        <li><strong>Website Health Monitoring</strong>: Check whether the tools your business depends on are up and running.</li>
+        <li><strong>Social Media Marketing</strong>: Learn to plan and schedule posts with a clear 30 day action plan.</li>
+        <li><strong>NYC Small Business Resources</strong>: Find free courses, support centers, and programs near you.</li>
+        <li><strong>Brand Strategy</strong>: Build your brand playbook with interactive worksheets. Skip the consultant.</li>
+        <li><strong>AI Job Guides</strong>: Detailed AI adoption guides for plumbers, restaurants, accountants, dentists, real estate, contractors, law firms, and insurance agents.</li>
+        </ul>
+        <h2>Browse All Guides</h2>
+        <ul>
+        <li><a href="https://www.aismallbiz.org/security-guide">Security for Small Business</a></li>
+        <li><a href="https://www.aismallbiz.org/ai-job-guides">AI Job Guides</a></li>
+        <li><a href="https://www.aismallbiz.org/ai-training">AI Training</a></li>
+        <li><a href="https://www.aismallbiz.org/branding">Branding Guide</a></li>
+        <li><a href="https://www.aismallbiz.org/hiring">Hiring Guide</a></li>
+        <li><a href="https://www.aismallbiz.org/social-media-guide">Social Media Guide</a></li>
+        <li><a href="https://www.aismallbiz.org/start-your-business">Start Your Business Guide</a></li>
+        <li><a href="https://www.aismallbiz.org/online-services-guide">Online Services Guide</a></li>
+        <li><a href="https://www.aismallbiz.org/deli-guide">NYC Deli Guide</a></li>
+        <li><a href="https://www.aismallbiz.org/salon-guide">Salon Guide</a></li>
+        <li><a href="https://www.aismallbiz.org/restaurant-guide">Restaurant Guide</a></li>
+        <li><a href="https://www.aismallbiz.org/retail-guide">Retail Guide</a></li>
+        <li><a href="https://www.aismallbiz.org/pool-hall-guide">Pool Hall Guide</a></li>
+        <li><a href="https://www.aismallbiz.org/fitness-studio-guide">Fitness Studio Guide</a></li>
+        <li><a href="https://www.aismallbiz.org/bakery-guide">Bakery and Cafe Guide</a></li>
+        <li><a href="https://www.aismallbiz.org/cleaning-service">Cleaning Service Guide</a></li>
+        <li><a href="https://www.aismallbiz.org/online-schooling">Online Schooling Guide</a></li>
+        <li><a href="https://www.aismallbiz.org/boutique-guide">Boutique Clothing Store Guide</a></li>
+        <li><a href="https://www.aismallbiz.org/pizza-shop-guide">Pizza Shop Guide</a></li>
+        <li><a href="https://www.aismallbiz.org/guides">Browse All Guides</a></li>
+        <li><a href="https://www.aismallbiz.org/start-here">Start Here</a></li>
+        <li><a href="https://www.aismallbiz.org/ai-search-prep">How to Prepare Your Small Business for AI Search</a></li>
+        <li><a href="https://www.aismallbiz.org/personas">Small Business Owner Personas</a></li>
+        <li><a href="https://www.aismallbiz.org/about">About AISmallBiz</a></li>
+        </ul>
+        <p>Visit the homepage at <a href="https://www.aismallbiz.org/">https://www.aismallbiz.org</a> for more free AI help for small businesses.</p>
+      </main>
+    </noscript>
     <div id="root">
       <!--
         Branded loading screen.

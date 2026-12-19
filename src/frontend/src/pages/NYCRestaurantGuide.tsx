@@ -162,7 +162,7 @@ export default function NYCRestaurantGuide() {
               a Legendary Restaurant in 2026
             </h1>
 
-            <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-[#71717A]">
+            <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-muted-readable">
               You get a clear, step-by-step plan to bring more diners through
               your door, keep them coming back, and protect your profit margin
               every week. That means steadier revenue, fewer empty seats, and
@@ -218,7 +218,7 @@ export default function NYCRestaurantGuide() {
                   "flex items-center gap-1.5 whitespace-nowrap text-[15px] font-medium px-3 py-2 rounded-md transition-colors duration-200 shrink-0",
                   activeSection === s.id
                     ? "bg-[#EEF2FF] text-[#6366F1]"
-                    : "text-zinc-500 hover:text-[#6366F1]",
+                    : "text-muted-readable hover:text-primary-text",
                 ].join(" ")}
               >
                 <s.icon size={12} />
@@ -232,6 +232,7 @@ export default function NYCRestaurantGuide() {
       {/* PAGE CONTENT */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-20">
         {/* Prerequisite Banner */}
+        <h2 className="sr-only">Getting started</h2>
         <GuidePrerequisiteBanner />
 
         {/* Quick Start / Full Guide Toggle */}
@@ -414,7 +415,7 @@ export default function NYCRestaurantGuide() {
             <h2 className="font-display text-3xl font-bold text-foreground">
               Restaurant Owner FAQs
             </h2>
-            <p className="text-[#71717A] mt-2 max-w-xl mx-auto">
+            <p className="text-muted-readable mt-2 max-w-xl mx-auto">
               Have a question specific to restaurants? Find quick answers below.
             </p>
           </div>
@@ -476,10 +477,10 @@ export default function NYCRestaurantGuide() {
           className="rounded-2xl p-10 text-center bg-[#EEF2FF] border border-[#C7D2FE]"
           data-ocid="restaurant-guide.cta_section"
         >
-          <h2 className="font-display text-3xl font-bold text-foreground mb-3">
+          <h2 className="font-display text-3xl font-bold text-[#27272a] mb-3">
             Ready to Build Your Legendary Restaurant?
           </h2>
-          <p className="text-[#71717A] text-lg mb-6 max-w-2xl mx-auto">
+          <p className="text-[#3f3f46] text-lg mb-6 max-w-2xl mx-auto">
             Use AISmallBiz™ to get a personalized action plan tailored to your
             specific restaurant, neighborhood, and goals.
           </p>

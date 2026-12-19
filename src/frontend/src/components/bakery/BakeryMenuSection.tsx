@@ -236,7 +236,7 @@ export function BakeryMenuSection() {
       <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
         Viral Bakery &amp; Café Menu
       </h2>
-      <p className="text-[#71717A] text-lg mb-8 max-w-2xl">
+      <p className="text-muted-readable text-lg mb-8 max-w-2xl">
         Instagrammable items that drive organic social advertising, plus a
         rotating monthly featured item to keep customers coming back.
       </p>
@@ -304,7 +304,7 @@ export function BakeryMenuSection() {
               </span>
             </div>
           </div>
-          <p className="text-base text-[#71717A] leading-relaxed mb-4">
+          <p className="text-base text-muted-readable leading-relaxed mb-4">
             {JUNE_FOOD_FEATURED.description}
           </p>
           <div
@@ -340,7 +340,7 @@ export function BakeryMenuSection() {
               {JUNE_FOOD_FEATURED.presentationTips.map((tip) => (
                 <li
                   key={tip}
-                  className="flex items-start gap-2 text-[15px] text-[#71717A]"
+                  className="flex items-start gap-2 text-[15px] text-muted-readable"
                 >
                   <span style={{ color: "oklch(0.50 0.18 145)" }}>✦</span>
                   <span>{tip}</span>
@@ -408,7 +408,7 @@ export function BakeryMenuSection() {
             {currentSpecial.type}
           </span>
         </div>
-        <p className="text-base text-[#71717A] leading-relaxed mb-4">
+        <p className="text-base text-muted-readable leading-relaxed mb-4">
           {currentSpecial.description}
         </p>
         <div
@@ -428,7 +428,7 @@ export function BakeryMenuSection() {
           </span>
         </div>
         <div className="mt-6">
-          <p className="text-[15px] text-[#71717A] mb-3 font-medium">
+          <p className="text-[15px] text-muted-readable mb-3 font-medium">
             Preview all 12 monthly rotations:
           </p>
           <div className="flex flex-wrap gap-2">
@@ -477,7 +477,7 @@ export function BakeryMenuSection() {
           <h3 className="font-display font-bold text-lg text-foreground mb-1">
             The Planned Loss Strategy
           </h3>
-          <p className="text-[15px] text-[#71717A] leading-relaxed">
+          <p className="text-[15px] text-muted-readable leading-relaxed">
             Include branded take-home items: mini recipe cards, branded pastry
             bags, or oven-themed stickers: with orders above a threshold.
             Customers photograph them and post the haul. Each branded bag in a
@@ -521,7 +521,7 @@ export function BakeryMenuSection() {
                       {item.category}
                     </span>
                   </div>
-                  <p className="text-[15px] text-[#71717A] leading-relaxed mb-2">
+                  <p className="text-[15px] text-muted-readable leading-relaxed mb-2">
                     {item.description}
                   </p>
                   <div

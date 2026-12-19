@@ -102,12 +102,9 @@ export function ServiceFinderQuiz() {
           ⚡
         </div>
         <div>
-          <h3
-            className="font-display text-lg font-bold"
-            style={{ color: "oklch(0.28 0.12 330)" }}
-          >
+          <h2 className="font-display text-lg font-bold text-foreground">
             60-Second Service Finder
-          </h3>
+          </h2>
           <p className="text-xs text-muted-foreground">
             3 quick questions → your top 2 recommended services
           </p>

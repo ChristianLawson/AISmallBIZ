@@ -2,7 +2,7 @@ import { Layout } from "@/components/Layout";
 import { TopicBadge } from "@/components/TopicBadge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -125,7 +125,7 @@ function SubmissionForm() {
           </h3>
           <p className="text-muted-foreground max-w-sm">
             Thank you for sharing your knowledge. Our team will review your
-            guide and notify you once it&apos;s approved.
+            guide and notify you once it is approved.
           </p>
         </div>
         <Button
@@ -468,9 +468,9 @@ export default function Contribute() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
         <Card className="shadow-elevated" data-ocid="contribute.form_card">
           <CardHeader className="pb-4">
-            <CardTitle className="text-lg font-display">
+            <h2 className="text-lg font-display font-semibold leading-none">
               Submit a Guide
-            </CardTitle>
+            </h2>
             <p className="text-sm text-muted-foreground">
               Fields marked with <span className="text-destructive">*</span> are
               required.

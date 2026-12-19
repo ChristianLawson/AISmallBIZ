@@ -35,7 +35,7 @@ import { type ElementType, useEffect, useState } from "react";
  * accent icons. Long form text stays dark on light for reading.
  */
 
-const INDIGO = "#6366F1";
+const INDIGO = "#4338CA";
 const INDIGO_SOFT = "rgba(99, 102, 241, 0.08)";
 const INDIGO_BORDER = "rgba(99, 102, 241, 0.25)";
 
@@ -235,10 +235,7 @@ function SectionHeader({
         >
           <Icon size={20} style={{ color: INDIGO }} />
         </div>
-        <span
-          className="text-sm font-semibold uppercase tracking-wider"
-          style={{ color: INDIGO }}
-        >
+        <span className="text-sm font-semibold uppercase tracking-wider text-[rgb(var(--accent-indigo-text))]">
           {kicker}
         </span>
       </div>
@@ -299,10 +296,9 @@ export default function DentistsGuide() {
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-20 md:py-28">
           <div className="flex flex-col items-center text-center gap-6 max-w-4xl mx-auto">
             <span
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold"
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold text-[rgb(var(--accent-indigo-text))]"
               style={{
                 background: INDIGO_SOFT,
-                color: INDIGO,
                 border: `1px solid ${INDIGO_BORDER}`,
               }}
             >
@@ -351,8 +347,8 @@ export default function DentistsGuide() {
                 className={[
                   "flex items-center gap-1.5 whitespace-nowrap text-[15px] font-medium px-3 py-2 rounded-md transition-colors duration-200 shrink-0",
                   activeSection === s.id
-                    ? "bg-[rgba(99,102,241,0.12)] text-[#6366F1]"
-                    : "text-zinc-500 hover:text-[#6366F1] dark:text-zinc-400 dark:hover:text-[#6366F1]",
+                    ? "bg-[rgba(99,102,241,0.12)] text-[rgb(var(--accent-indigo-text))]"
+                    : "text-[rgb(var(--text-muted-readable))] hover:text-[rgb(var(--accent-indigo-text))]",
                 ].join(" ")}
               >
                 <s.icon size={12} aria-hidden="true" />
@@ -489,8 +485,7 @@ export default function DentistsGuide() {
                   {tool.blurb}
                 </p>
                 <span
-                  className="inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold mt-1"
-                  style={{ color: INDIGO }}
+                  className="inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold mt-1 text-[rgb(var(--accent-indigo-text))]"
                   data-ocid={`dentists.tools.link.${i + 1}`}
                 >
                   Visit {tool.name}
@@ -623,7 +618,7 @@ export default function DentistsGuide() {
               <p className="text-sm font-semibold text-foreground">
                 Your progress
               </p>
-              <p className="text-sm font-bold" style={{ color: INDIGO }}>
+              <p className="text-sm font-bold text-[rgb(var(--accent-indigo-text))]">
                 {checkedCount} / {totalItems}
               </p>
             </div>

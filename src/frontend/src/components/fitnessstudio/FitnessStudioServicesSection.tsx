@@ -219,7 +219,7 @@ export function FitnessStudioServicesSection() {
       <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
         Classes, Services &amp; Monthly Spotlight
       </h2>
-      <p className="text-[#71717A] text-lg mb-8 max-w-2xl">
+      <p className="text-muted-readable text-lg mb-8 max-w-2xl">
         Trending fitness offerings with a rotating monthly featured class: plus
         the core services that retain members year-round.
       </p>
@@ -273,7 +273,7 @@ export function FitnessStudioServicesSection() {
               {JUNE_FEATURED.badge}
             </span>
           </div>
-          <p className="text-base text-[#71717A] leading-relaxed mb-4">
+          <p className="text-base text-muted-readable leading-relaxed mb-4">
             {JUNE_FEATURED.description}
           </p>
           <div
@@ -309,7 +309,7 @@ export function FitnessStudioServicesSection() {
               {JUNE_FEATURED.presentationTips.map((tip) => (
                 <li
                   key={tip}
-                  className="flex items-start gap-2 text-[15px] text-[#71717A]"
+                  className="flex items-start gap-2 text-[15px] text-muted-readable"
                 >
                   <span style={{ color: "oklch(0.50 0.22 290)" }}>✦</span>
                   <span>{tip}</span>
@@ -376,7 +376,7 @@ export function FitnessStudioServicesSection() {
             {currentSpecial.type}
           </span>
         </div>
-        <p className="text-base text-[#71717A] leading-relaxed mb-4">
+        <p className="text-base text-muted-readable leading-relaxed mb-4">
           {currentSpecial.description}
         </p>
         <div
@@ -397,7 +397,7 @@ export function FitnessStudioServicesSection() {
         </div>
         {/* Month picker */}
         <div className="mt-6">
-          <p className="text-[15px] text-[#71717A] mb-3 font-medium">
+          <p className="text-[15px] text-muted-readable mb-3 font-medium">
             Preview all 12 monthly rotations:
           </p>
           <div className="flex flex-wrap gap-2">
@@ -463,7 +463,7 @@ export function FitnessStudioServicesSection() {
                       {item.category}
                     </span>
                   </div>
-                  <p className="text-[15px] text-[#71717A] leading-relaxed mb-2">
+                  <p className="text-[15px] text-muted-readable leading-relaxed mb-2">
                     {item.description}
                   </p>
                   <div

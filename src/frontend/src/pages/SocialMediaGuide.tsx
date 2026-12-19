@@ -176,7 +176,7 @@ export default function SocialMediaGuide() {
                   "flex items-center gap-1.5 whitespace-nowrap text-[15px] font-medium px-3 py-2 rounded-md transition-colors duration-200 shrink-0",
                   activeSection === s.id
                     ? "bg-accent-neutral-soft text-accent-neutral dark:bg-accent-neutral-soft dark:text-accent-neutral"
-                    : "text-zinc-500 hover:text-accent-neutral dark:text-zinc-400 dark:hover:text-accent-neutral",
+                    : "text-muted-readable hover:text-accent-neutral dark:hover:text-accent-neutral",
                 ].join(" ")}
               >
                 <s.icon size={12} />

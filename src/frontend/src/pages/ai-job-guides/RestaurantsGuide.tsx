@@ -352,8 +352,8 @@ export default function RestaurantsGuide() {
                   className={[
                     "flex items-center gap-1.5 whitespace-nowrap text-[15px] font-medium px-3 py-2 rounded-md transition-colors duration-200 shrink-0",
                     active
-                      ? "bg-[#EEF2FF] text-[#6366F1]"
-                      : "text-zinc-500 hover:text-[#6366F1]",
+                      ? "bg-[#EEF2FF] text-[#4338CA]"
+                      : "text-[rgb(var(--text-muted-readable))] hover:text-[rgb(var(--accent-indigo-text))]",
                   ].join(" ")}
                 >
                   <Icon size={12} aria-hidden="true" />
@@ -496,7 +496,7 @@ export default function RestaurantsGuide() {
                   {tool.what}
                 </p>
                 <span
-                  className="inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold text-[#6366F1] mt-1"
+                  className="inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold text-[rgb(var(--accent-indigo-text))] mt-1"
                   data-ocid={`restaurants_guide.tools.link.${i + 1}`}
                 >
                   Visit {tool.name}
@@ -539,7 +539,7 @@ export default function RestaurantsGuide() {
                 data-ocid={`restaurants_guide.getting_started.item.${i + 1}`}
               >
                 <span
-                  className="shrink-0 w-9 h-9 rounded-full bg-[#6366F1] text-white flex items-center justify-center font-bold text-sm"
+                  className="shrink-0 w-9 h-9 rounded-full bg-[#4338CA] text-white flex items-center justify-center font-bold text-sm"
                   aria-hidden="true"
                 >
                   {i + 1}

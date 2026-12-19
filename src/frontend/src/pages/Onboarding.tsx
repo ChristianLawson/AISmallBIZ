@@ -219,9 +219,9 @@ export default function Onboarding() {
         <Card className="max-w-md w-full shadow-elevated">
           <CardContent className="pt-10 pb-8 px-8 text-center">
             <div className="text-4xl mb-4">\uD83D\uDD12</div>
-            <h2 className="font-display text-xl font-semibold text-foreground mb-2">
+            <h1 className="font-display text-xl font-semibold text-foreground mb-2">
               Get Business &amp; Technology Updates for Your Business
-            </h2>
+            </h1>
             <p className="text-muted-foreground text-sm mb-6">
               Sign in to receive personalized AI-powered business updates,
               technology recommendations, and industry-specific guides tailored
@@ -250,6 +250,7 @@ export default function Onboarding() {
         data-ocid="onboarding.loading_state"
         className="min-h-screen bg-background flex items-center justify-center"
       >
+        <h1 className="sr-only">Business onboarding</h1>
         <div className="text-muted-foreground text-sm animate-pulse">
           Loading your profile…
         </div>
@@ -272,9 +273,9 @@ export default function Onboarding() {
           <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-6">
             <Spinner />
           </div>
-          <h2 className="font-display text-xl font-semibold text-foreground mb-2">
+          <h1 className="font-display text-xl font-semibold text-foreground mb-2">
             Setting up your personalized dashboard…
-          </h2>
+          </h1>
           <p className="text-sm text-muted-foreground">
             We’re tailoring your recommendations based on your goals and
             industry. Just a moment!
@@ -299,12 +300,12 @@ export default function Onboarding() {
         className="mb-6 text-center"
       >
         <span className="font-display font-bold text-2xl tracking-tight">
-          <span className="text-primary">AI</span>
+          <span className="text-primary-text">AI</span>
           <span className="text-foreground">SmallBiz</span>
         </span>
-        <p className="mt-2 text-base font-semibold text-foreground/90 font-display">
+        <h1 className="mt-2 text-base font-semibold text-foreground/90 font-display">
           6 steps to your personalized business hub
-        </p>
+        </h1>
         <p className="mt-1 text-sm text-foreground/70 font-body max-w-sm">
           Tell us about your business so we can personalize your recommendations
         </p>
