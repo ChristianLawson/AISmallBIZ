@@ -809,13 +809,14 @@ export default function PersonasPage() {
         >
           <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[15px] font-semibold mb-6 border border-primary/20 bg-primary/5 text-primary">
             <Users size={14} />
-            Owner Stories
+            Example Journeys
           </div>
           <h1 className="font-display font-serif text-4xl md:text-5xl lg:text-[3.25rem] font-bold text-foreground leading-tight text-balance mb-5">
-            See How Real Business Owners Use AISmallBiz™
+            Example Owner Journeys with AISmallBiz™
           </h1>
           <p className="text-lg md:text-xl text-muted-readable leading-relaxed max-w-2xl mx-auto text-balance">
-            Six detailed journeys: from day one to real results. Whether you are
+            Six made up example journeys that show how the guides fit together.
+            The owners, quotes and results are fictional. Whether you are
             starting from scratch or fixing what is broken, find the story that
             matches yours.
           </p>
@@ -884,8 +885,8 @@ export default function PersonasPage() {
           >
             <span className="inline-flex items-center gap-2">
               <CheckCircle2 size={14} className="text-emerald-500 shrink-0" />
-              These personas represent real owner archetypes from AISmallBiz™
-              community research
+              These owners are fictional examples. Their names, quotes and
+              results are made up to show how the guides can help.
             </span>
           </div>
         </div>

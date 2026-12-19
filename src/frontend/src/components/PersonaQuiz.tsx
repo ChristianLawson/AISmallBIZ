@@ -261,7 +261,7 @@ export function PersonaQuiz() {
                 Which business owner are you most like?
               </p>
               <p className="text-[15px] text-muted-readable mt-0.5">
-                Answer 5 quick questions: we will match you to a real owner
+                Answer 5 quick questions: we will match you to an example owner
                 journey.
               </p>
             </div>
