@@ -117,11 +117,11 @@ export function FitnessStudioBarRescueSection() {
           className="font-display text-xl md:text-2xl font-bold italic leading-snug mb-3"
           style={{ color: "oklch(0.97 0.006 75)" }}
         >
-          &ldquo;I don&rsquo;t rescue bars. I rescue owners. The bar is just the
-          symptom.&rdquo;
+          I don&rsquo;t rescue bars. I rescue owners. The bar is just the
+          symptom.
         </blockquote>
         <p className="text-sm" style={{ color: "oklch(0.80 0.008 75)" }}>
-          : Jon Taffer, Bar Rescue. Applied to fitness: if your retention rate
+          Inspired by Jon Taffer's Bar Rescue approach. Applied to fitness: if your retention rate
           is failing, that&rsquo;s an ownership decision. The culture, the
           atmosphere, the member experience: all of it is yours to fix.
         </p>

@@ -29,27 +29,27 @@ const BUSINESS_TYPE_PILLS = [
 
 const TAFFER_RULES: Record<string, { title: string; quote: string }> = {
   general: {
-    title: "Jon Taffer's #1 Rule for All Small Businesses",
+    title: "A Rule Inspired by Jon Taffer for All Small Businesses",
     quote:
       "Stop making excuses and start engineering solutions. Every problem in your business is a people problem, a systems problem, or a process problem. Find it. Fix it. Now.",
   },
   deli: {
-    title: "Jon Taffer's #1 Rule for Delis",
+    title: "A Rule Inspired by Jon Taffer for Delis",
     quote:
       "Your deli is not a food problem. Nobody walks out of a deli complaining about pastrami. They walk out complaining about slow service, unfriendly staff, or a dirty counter. Fix the operation. The sandwich takes care of itself.",
   },
   salon: {
-    title: "Jon Taffer's #1 Rule for Salons",
+    title: "A Rule Inspired by Jon Taffer for Salons",
     quote:
       "Retention is your entire business. If a client does not rebook at checkout, you did not do your job. Great hair is the minimum: the experience is the product.",
   },
   restaurant: {
-    title: "Jon Taffer's #1 Rule for Restaurants",
+    title: "A Rule Inspired by Jon Taffer for Restaurants",
     quote:
       "Stop blaming circumstances and start engineering solutions. A failing restaurant is never a food problem: it is always a people, systems, or process problem. The best chef in the world cannot save a broken operation.",
   },
   retail: {
-    title: "Jon Taffer's #1 Rule for Retail",
+    title: "A Rule Inspired by Jon Taffer for Retail",
     quote:
       "If your store is not worth visiting, you do not have a retail business: you have a warehouse. Every square foot of your floor should earn its keep. Experience first, inventory second.",
   },
@@ -665,7 +665,7 @@ export default function TafferAdvice() {
                 </span>
               </div>
               <p className="font-display text-lg sm:text-xl font-bold italic text-foreground/90 leading-snug">
-                &ldquo;{tafferRule.quote}&rdquo;
+                {tafferRule.quote}
               </p>
             </div>
           </div>

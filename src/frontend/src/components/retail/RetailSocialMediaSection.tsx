@@ -220,10 +220,10 @@ export function RetailSocialMediaSection() {
           className="text-sm font-semibold mb-1"
           style={{ color: "oklch(0.62 0.2 265)" }}
         >
-          Reid Holmes: Appreciated Branding
+          Inspired by Reid Holmes: Appreciated Branding
         </p>
         <p className="text-sm text-muted-foreground leading-relaxed italic">
-          &ldquo;{REID_HOLMES_INSIGHT}&rdquo;
+          {REID_HOLMES_INSIGHT}
         </p>
       </div>
 

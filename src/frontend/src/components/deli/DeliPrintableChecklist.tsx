@@ -253,11 +253,11 @@ export function DeliPrintableChecklist() {
         {/* Reid Holmes brand note */}
         <div className="mt-8 rounded-xl border border-[#C7D2FE] bg-[#EEF2FF] p-5 text-center print:mt-6 print:border-gray-300 print:bg-gray-50">
           <p className="text-sm font-semibold text-foreground italic mb-1">
-            "Every checked box is a step toward a brand your community
-            remembers."
+            Every checked box is a step toward a brand your community
+            remembers.
           </p>
           <p className="text-xs text-muted-foreground">
-            : Reid Holmes, Appreciated Branding
+            Inspired by Reid Holmes, Appreciated Branding
           </p>
         </div>
       </div>

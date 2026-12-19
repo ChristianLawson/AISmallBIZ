@@ -217,12 +217,12 @@ export function RetailBrandingSection() {
             className="font-display text-lg font-semibold italic leading-relaxed"
             style={{ color: "oklch(0.28 0.08 15)" }}
           >
-            &ldquo;In retail, Appreciated Branding is the difference between a
+            In retail, Appreciated Branding is the difference between a
             store someone visits and a brand someone belongs to. One is
-            transactional. The other is a relationship.&rdquo;
+            transactional. The other is a relationship.
           </p>
           <p className="text-sm text-muted-foreground mt-2">
-            : Reid Holmes, <em>Appreciated Branding: This Is the Way</em>
+            Inspired by Reid Holmes, <em>Appreciated Branding: This Is the Way</em>
           </p>
         </div>
       </div>

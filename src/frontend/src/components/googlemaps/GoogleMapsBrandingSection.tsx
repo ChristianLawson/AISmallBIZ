@@ -92,12 +92,12 @@ export function GoogleMapsBrandingSection() {
             className="font-display text-lg font-semibold italic leading-relaxed"
             style={{ color: "oklch(0.28 0.08 18)" }}
           >
-            &ldquo;Your Google Maps listing isn&apos;t a directory entry &mdash;
+            Your Google Maps listing isn&apos;t a directory entry &mdash;
             it&apos;s the first impression 73% of your customers will ever see.
-            Make them feel something.&rdquo;
+            Make them feel something.
           </p>
           <p className="text-sm text-muted-foreground mt-2">
-            &mdash; Reid Holmes, <em>Appreciated Branding: This Is the Way</em>
+            Inspired by Reid Holmes, <em>Appreciated Branding: This Is the Way</em>
           </p>
         </div>
       </div>

@@ -115,12 +115,12 @@ export function BoutiqueBarRescueSection() {
           className="font-display text-xl md:text-2xl font-bold italic leading-snug mb-3"
           style={{ color: "oklch(0.97 0.006 75)" }}
         >
-          &ldquo;I don&rsquo;t rescue bars. I rescue businesses. And the first
+          I don&rsquo;t rescue bars. I rescue businesses. And the first
           thing I rescue is the experience &mdash; because without that, nothing
-          else works.&rdquo;
+          else works.
         </blockquote>
         <p className="text-sm" style={{ color: "oklch(0.80 0.008 75)" }}>
-          &mdash; Jon Taffer, Bar Rescue. For boutiques: if customers
+          Inspired by Jon Taffer's Bar Rescue approach. For boutiques: if customers
           don&rsquo;t feel welcome, styled, and respected &mdash; fix that
           before you change a single item on the rack.
         </p>

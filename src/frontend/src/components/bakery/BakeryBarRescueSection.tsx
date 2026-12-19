@@ -114,12 +114,12 @@ export function BakeryBarRescueSection() {
           className="font-display text-xl md:text-2xl font-bold italic leading-snug mb-3"
           style={{ color: "oklch(0.97 0.006 75)" }}
         >
-          &ldquo;Rescue the experience before you rescue the revenue. If people
+          Rescue the experience before you rescue the revenue. If people
           don&rsquo;t enjoy being in your space, no promotion will bring them
-          back.&rdquo;
+          back.
         </blockquote>
         <p className="text-sm" style={{ color: "oklch(0.80 0.008 75)" }}>
-          : Jon Taffer, Bar Rescue. For bakeries: if customers don&rsquo;t feel
+          Inspired by Jon Taffer's Bar Rescue approach. For bakeries: if customers don&rsquo;t feel
           welcomed, charmed, and served with speed: fix that before you change a
           single recipe.
         </p>

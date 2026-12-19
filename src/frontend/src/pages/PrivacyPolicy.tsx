@@ -244,7 +244,7 @@ export default function PrivacyPolicy() {
       <section className="bg-background">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 text-center">
           <p className="text-sm text-muted-decorative">
-            AISmallBiz (TM) is a registered trademark of Christian Lawson. This
+            AISmallBiz (TM) is a trademark of Christian Lawson. This
             Privacy Policy may be updated over time. The date above shows when
             it was last reviewed.
           </p>

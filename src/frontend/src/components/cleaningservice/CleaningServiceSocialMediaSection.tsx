@@ -248,12 +248,12 @@ export function CleaningServiceSocialMediaSection() {
         data-ocid="cleaning-service-guide.social_reid_insight"
       >
         <p className="font-display text-base font-semibold italic text-foreground mb-2">
-          &ldquo;Clients who feel safe recommending you to their neighbors are
+          Clients who feel safe recommending you to their neighbors are
           your best marketing asset &mdash; they&rsquo;re more credible than any
-          ad you will ever run.&rdquo;
+          ad you will ever run.
         </p>
         <p className="text-xs text-muted-foreground">
-          &mdash; Reid Holmes, Appreciated Branding. A Nextdoor post by a
+          Inspired by Reid Holmes, Appreciated Branding. A Nextdoor post by a
           satisfied neighbor reaches people who already trust that neighbor.
           That borrowed trust converts at 5&times; the rate of cold advertising.
           Make every client a potential advocate by making the experience worth

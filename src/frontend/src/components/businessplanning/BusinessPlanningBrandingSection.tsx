@@ -96,12 +96,12 @@ export function BusinessPlanningBrandingSection() {
             className="font-display text-lg font-semibold italic leading-relaxed"
             style={{ color: "oklch(0.28 0.08 15)" }}
           >
-            &ldquo;The businesses that last aren&rsquo;t the ones with the best
+            The businesses that last aren&rsquo;t the ones with the best
             products. They&rsquo;re the ones that built a reason to be loved
-            into every decision from day one.&rdquo;
+            into every decision from day one.
           </p>
           <p className="text-sm text-muted-foreground mt-2">
-            &mdash; Reid Holmes, <em>Appreciated Branding: This Is the Way</em>
+            Inspired by Reid Holmes, <em>Appreciated Branding: This Is the Way</em>
           </p>
         </div>
       </div>

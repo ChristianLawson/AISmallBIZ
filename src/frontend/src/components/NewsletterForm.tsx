@@ -70,7 +70,7 @@ export function NewsletterForm({ variant = "footer" }: NewsletterFormProps) {
         Get weekly small business tips
       </h3>
       <p className="text-sm text-muted-foreground">
-        Join 500+ business owners getting AI-powered advice every week.
+        Free AI-powered advice for small business owners, every week.
       </p>
     </div>
   );

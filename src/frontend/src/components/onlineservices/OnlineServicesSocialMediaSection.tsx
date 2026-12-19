@@ -274,11 +274,11 @@ export function OnlineServicesSocialMediaSection() {
         data-ocid="online-services-guide.social_reid_insight"
       >
         <p className="font-display text-base font-semibold italic text-foreground mb-2">
-          &ldquo;Every post should make potential clients feel you understand
-          their problem &mdash; before you ever mention your solution.&rdquo;
+          Every post should make potential clients feel you understand
+          their problem &mdash; before you ever mention your solution.
         </p>
         <p className="text-xs text-muted-foreground">
-          &mdash; Reid Holmes, Appreciated Branding. Empathy before expertise.
+          Inspired by Reid Holmes, Appreciated Branding. Empathy before expertise.
           When a decision-maker reads your LinkedIn post and thinks &lsquo;this
           person gets what I&rsquo;m dealing with,&rsquo; your sales
           conversation has already begun.

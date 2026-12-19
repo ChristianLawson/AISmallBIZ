@@ -104,12 +104,12 @@ export function SocialMediaBrandingSection() {
             className="font-display text-lg font-semibold italic leading-relaxed"
             style={{ color: "oklch(0.28 0.08 15)" }}
           >
-            &ldquo;In 2026, your social media presence is your brand. It&apos;s
+            In 2026, your social media presence is your brand. It&apos;s
             where customers decide if they trust you before they ever walk
-            through your door.&rdquo;
+            through your door.
           </p>
           <p className="text-sm text-muted-foreground mt-2">
-            &mdash; Reid Holmes, <em>Appreciated Branding: This Is the Way</em>
+            Inspired by Reid Holmes, <em>Appreciated Branding: This Is the Way</em>
           </p>
         </div>
       </div>

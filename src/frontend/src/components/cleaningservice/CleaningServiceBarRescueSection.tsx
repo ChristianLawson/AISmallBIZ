@@ -117,12 +117,12 @@ export function CleaningServiceBarRescueSection() {
           className="font-display text-xl md:text-2xl font-bold italic leading-snug mb-3"
           style={{ color: "oklch(0.97 0.006 75)" }}
         >
-          &ldquo;I don&rsquo;t save bars. I save businesses. The bar is the
+          I don&rsquo;t save bars. I save businesses. The bar is the
           vehicle: the systems, the standards, and the people are what I
-          actually fix.&rdquo;
+          actually fix.
         </blockquote>
         <p className="text-sm" style={{ color: "oklch(0.80 0.008 75)" }}>
-          : Jon Taffer, Bar Rescue. For cleaning services: the mop is the
+          Inspired by Jon Taffer's Bar Rescue approach. For cleaning services: the mop is the
           vehicle. The checklist, the team training, and the client
           communication protocol are what determine whether you scale or stall.
         </p>

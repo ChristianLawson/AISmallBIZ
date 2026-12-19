@@ -16,7 +16,6 @@ import {
   Megaphone,
   Palette,
   Sparkles,
-  Star,
   Users,
   Workflow,
 } from "lucide-react";
@@ -120,33 +119,6 @@ const BUSINESS_TYPES = [
   },
 ] as const;
 
-const TESTIMONIALS = [
-  {
-    name: "Maria G.",
-    role: "Brooklyn Deli Owner",
-    initials: "MG",
-    quote:
-      "I updated my Google Maps listing using the Deli Guide steps. Within 3 weeks I had 40% more map views and 15 new walk-in customers.",
-    stars: 5,
-  },
-  {
-    name: "Keisha W.",
-    role: "Harlem Salon Owner",
-    initials: "KW",
-    quote:
-      "The Salon Guide gave me a full year of social media content ideas. My Instagram grew 60% in 90 days.",
-    stars: 5,
-  },
-  {
-    name: "Carlos M.",
-    role: "Bronx Restaurant Owner",
-    initials: "CM",
-    quote:
-      "I used the Jon Taffer section and realized I was leaving $3,000/month on the table in food waste alone. Fixed in 2 weeks.",
-    stars: 5,
-  },
-];
-
 const WHAT_WE_OFFER = [
   {
     emoji: "📚",
@@ -175,7 +147,6 @@ const WHAT_WE_OFFER = [
 ];
 
 const STATS = [
-  { value: "500+", label: "Business owners helped" },
   { value: "10", label: "Industry guides" },
   { value: "100%", label: "Free to access" },
   { value: "Weekly", label: "Updated content" },
@@ -245,13 +216,14 @@ const SOCIAL_PROOF_BADGES = [
 ];
 
 const MARQUEE_ITEMS = [
-  "✓ 500+ Business Owners",
-  "★ Trusted by NYC Delis",
-  "★ Salon Pros",
-  "★ Restaurant Owners",
-  "★ Retailers",
-  "★ Online Entrepreneurs",
-  "✓ Jon Taffer Principles",
+  "✓ Free Forever",
+  "✓ No Signup Needed",
+  "✓ Guides for Delis",
+  "✓ Salons",
+  "✓ Restaurants",
+  "✓ Retailers",
+  "✓ Online Businesses",
+  "✓ Small Business Rescue Lessons",
   "✓ Appreciated Branding Framework",
 ];
 
@@ -758,73 +730,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SOCIAL PROOF */}
-      <section
-        data-ocid="home.testimonials.section"
-        className="bg-muted/30 border-y border-primary/10 py-24 md:py-28 px-4"
-        aria-label="Customer testimonials"
-      >
-        <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-center mb-14"
-          >
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
-              Real Business Owners. Real Results.
-            </h2>
-            <p className="text-muted-readable">Stories from our community.</p>
-          </motion.div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((t, i) => (
-              <motion.div
-                key={t.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.12, duration: 0.5 }}
-                data-ocid={`home.testimonial.item.${i + 1}`}
-                className="bg-primary rounded-2xl p-6 flex flex-col gap-4 shadow-elevated"
-              >
-                <div className="text-3xl text-primary-foreground/40 font-display leading-none select-none">
-                  &ldquo;
-                </div>
-                <div className="flex gap-0.5">
-                  {Array.from({ length: t.stars }).map((_, s) => (
-                    <Star
-                      // biome-ignore lint/suspicious/noArrayIndexKey: static star count
-                      key={s}
-                      size={14}
-                      className="fill-yellow-400 text-yellow-400"
-                    />
-                  ))}
-                </div>
-                <p className="text-primary-foreground text-[15px] leading-relaxed flex-1">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-                <div className="flex items-center gap-3 pt-2 border-t border-primary-foreground/15">
-                  <div className="w-9 h-9 rounded-full bg-primary-foreground/20 flex items-center justify-center shrink-0">
-                    <span className="font-display font-bold text-[15px] text-primary-foreground">
-                      {t.initials}
-                    </span>
-                  </div>
-                  <div>
-                    <p className="text-[15px] font-semibold text-primary-foreground">
-                      {t.name}
-                    </p>
-                    <p className="text-[15px] text-primary-foreground/70">
-                      {t.role}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* WHAT IS AISMALLBIZ */}
       <section
         data-ocid="home.about.section"
@@ -1004,7 +909,7 @@ export default function Home() {
         data-ocid="home.stats.section"
         className="bg-stats-vibrant py-16 px-4"
       >
-        <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8">
           {STATS.map((stat, i) => (
             <motion.div
               key={stat.label}

@@ -84,7 +84,7 @@ const SEARCH_ITEMS = [
   { label: "Business Planning", to: "/guides", category: "Topic" },
   { label: "Appreciated Branding", to: "/branding", category: "Article" },
   {
-    label: "Business Rescue (Jon Taffer)",
+    label: "Business Rescue",
     to: "/taffer-advice",
     category: "Article",
   },

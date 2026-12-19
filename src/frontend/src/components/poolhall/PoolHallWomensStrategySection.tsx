@@ -339,9 +339,9 @@ export function PoolHallWomensStrategySection() {
             style={{ color: "oklch(0.62 0.12 50 / 0.5)" }}
           />
           <p className="text-[15px] leading-relaxed text-foreground">
-            <strong>Taffer&apos;s read:</strong> &ldquo;Your competitors are
+            <strong>Inspired by Taffer:</strong> Your competitors are
             bars. To win, you don&apos;t need to be better at pool: you need to
-            be safer and more welcoming.&rdquo;
+            be safer and more welcoming.
           </p>
         </div>
       </div>
@@ -504,7 +504,7 @@ export function PoolHallWomensStrategySection() {
                   borderLeft: "3px solid oklch(0.65 0.12 50 / 0.6)",
                 }}
               >
-                <strong className="text-foreground">Taffer Action:</strong>{" "}
+                <strong className="text-foreground">Taffer-style action:</strong>{" "}
                 <span className="text-muted-foreground">
                   Train staff to handle harassment or inappropriate behavior
                   swiftly and professionally. Ensure security cameras are active
@@ -553,11 +553,11 @@ export function PoolHallWomensStrategySection() {
                 borderLeft: "3px solid oklch(0.65 0.12 50 / 0.5)",
               }}
             >
-              <strong className="text-foreground">Taffer says:</strong>{" "}
+              <strong className="text-foreground">Inspired by Taffer:</strong>{" "}
               <span className="text-muted-foreground">
-                &ldquo;When women walk in and see a female bartender or coach,
+                When women walk in and see a female bartender or coach,
                 the psychological safety signal is immediate. This single hire
-                changes the room.&rdquo;
+                changes the room.
               </span>
             </div>
           </CardContent>
@@ -588,10 +588,10 @@ export function PoolHallWomensStrategySection() {
               }}
             >
               <p className="text-sm text-foreground">
-                <strong>Taffer insight:</strong>{" "}
+                <strong>Inspired by Taffer:</strong>{" "}
                 <em>
-                  &ldquo;Pool Tournaments run by women, for women, will attract
-                  more women: and those women bring their friends.&rdquo;
+                  Pool Tournaments run by women, for women, will attract
+                  more women: and those women bring their friends.
                 </em>
               </p>
             </div>
@@ -700,11 +700,11 @@ export function PoolHallWomensStrategySection() {
                 borderLeft: "3px solid oklch(0.62 0.1 15 / 0.4)",
               }}
             >
-              <strong className="text-foreground">Reid Holmes insight:</strong>{" "}
+              <strong className="text-foreground">Inspired by Reid Holmes:</strong>{" "}
               <span className="text-muted-foreground">
-                &ldquo;Your atmosphere IS your brand promise. If the space feels
+                Your atmosphere IS your brand promise. If the space feels
                 hostile before anyone opens their mouth, no policy will fix
-                it.&rdquo;
+                it.
               </span>
             </div>
           </CardContent>
@@ -813,12 +813,12 @@ export function PoolHallWomensStrategySection() {
           }}
         >
           <p className="text-sm text-foreground leading-relaxed">
-            <strong>Taffer:</strong>{" "}
+            <strong>Inspired by Taffer:</strong>{" "}
             <em>
-              &ldquo;When you create a destination food-and-drink establishment,
+              When you create a destination food-and-drink establishment,
               more people are drawn to visit: which leads to more social media
               posts and attracts high-follower influencers who provide rave
-              reviews and massive free advertising.&rdquo;
+              reviews and massive free advertising.
             </em>
           </p>
         </div>
@@ -1160,13 +1160,13 @@ export function PoolHallWomensStrategySection() {
               className="font-display text-[15px] font-semibold italic leading-relaxed"
               style={{ color: "oklch(0.28 0.08 15)" }}
             >
-              &ldquo;Appreciated Branding isn&apos;t about a campaign. It&apos;s
+              Appreciated Branding isn&apos;t about a campaign. It&apos;s
               about creating a space where every customer: especially those who
               have historically felt excluded: leaves feeling genuinely valued.
-              That feeling is your most powerful marketing tool.&rdquo;
+              That feeling is your most powerful marketing tool.
             </p>
             <p className="text-xs text-muted-foreground mt-2">
-              : Reid Holmes, <em>Appreciated Branding: This Is the Way</em>
+              Inspired by Reid Holmes, <em>Appreciated Branding: This Is the Way</em>
             </p>
           </div>
         </div>

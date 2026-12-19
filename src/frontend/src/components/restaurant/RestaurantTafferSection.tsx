@@ -258,10 +258,10 @@ export function RestaurantTafferSection() {
           className="font-display text-xl md:text-2xl font-bold italic leading-snug mb-3"
           style={{ color: "oklch(0.97 0.006 75)" }}
         >
-          &ldquo;Excuses don&rsquo;t save restaurants. Systems do.&rdquo;
+          Excuses don&rsquo;t save restaurants. Systems do.
         </blockquote>
         <p className="text-sm" style={{ color: "oklch(0.80 0.008 75)" }}>
-          : Jon Taffer, Bar Rescue. Applied to restaurants: if your dining room
+          Inspired by Jon Taffer's Bar Rescue approach. Applied to restaurants: if your dining room
           is struggling, the problem is systems: and systems can change. These
           four principles apply to every NYC restaurant, regardless of size,
           cuisine, or price point.

@@ -551,12 +551,12 @@ export default function FAQ() {
           <div className="rounded-2xl p-7 mb-8 bg-[#EEF2FF] dark:bg-indigo-950/50">
             <AlertTriangle size={28} className="mb-3 text-[#6366F1]" />
             <blockquote className="font-display text-xl md:text-2xl font-bold italic leading-snug mb-3 text-[#1e1b4b] dark:text-indigo-100">
-              &ldquo;FAQs are questions your customers are too polite to say out
+              FAQs are questions your customers are too polite to say out
               loud. The real question is: why are these things unclear in the
-              first place? Fix the root problem.&rdquo;
+              first place? Fix the root problem.
             </blockquote>
             <p className="text-sm text-[#4338ca] dark:text-indigo-200">
-              : Jon Taffer, Bar Rescue. Applied to your business: every FAQ is a
+              Inspired by Jon Taffer's Bar Rescue approach. Applied to your business: every FAQ is a
               symptom of a broken communication somewhere in your operations.
             </p>
           </div>

@@ -222,13 +222,13 @@ export function DeliBrandingSection() {
             className="font-display text-lg font-semibold italic leading-relaxed"
             style={{ color: "oklch(0.28 0.08 15)" }}
           >
-            &ldquo;Appreciated Branding is about demonstrating genuine care for
+            Appreciated Branding is about demonstrating genuine care for
             customers, solving their problems, and aligning with their values.
             It&#39;s about showing customers that they matter: not just for
-            their wallets but as individuals.&rdquo;
+            their wallets but as individuals.
           </p>
           <p className="text-sm text-muted-foreground mt-2">
-            : Reid Holmes, <em>Appreciated Branding: This Is the Way</em>
+            Inspired by Reid Holmes, <em>Appreciated Branding: This Is the Way</em>
           </p>
         </div>
       </div>

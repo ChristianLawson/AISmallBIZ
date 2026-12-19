@@ -564,16 +564,6 @@ const ROUTE_SEEDS: RouteSeed[] = [
     ogType: "article",
   },
   {
-    path: "/ux-scenarios",
-    title: "AISmallBiz: Small Business UX Scenarios and Examples",
-    description:
-      "Explore small business UX scenarios with AI help: real examples for shops, salons, and restaurants. See how owners use AI to fix everyday problems.",
-    ogTitle: "AISmallBiz: Small Business UX Scenarios and Examples",
-    ogDescription:
-      "Explore small business UX scenarios with AI help: real examples for shops, salons, and restaurants solving everyday problems.",
-    ogType: "website",
-  },
-  {
     path: "/personas",
     title: "AISmallBiz: Small Business Owner Personas",
     description:

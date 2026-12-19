@@ -24,7 +24,7 @@ const TIMELINE = [
   },
   {
     phase: "Week 1",
-    label: "Taffer Arrives",
+    label: "Applying the Taffer Approach",
     color: "#F59E0B",
     bg: "#FFFBEB",
     border: "#FDE68A",
@@ -43,7 +43,7 @@ const TIMELINE = [
   },
   {
     phase: "Month 1",
-    label: "Reid Holmes Repositions",
+    label: "Applying Appreciated Branding",
     color: "#6366F1",
     bg: "#EEF2FF",
     border: "#C7D2FE",
@@ -196,7 +196,7 @@ export function DeliCaseStudySection() {
                       className="text-xs font-bold mb-2 uppercase tracking-wide"
                       style={{ color: phase.color }}
                     >
-                      Taffer Says
+                      The Taffer Approach
                     </div>
                     <p className="text-xs text-foreground italic">
                       {phase.tafferQuote}

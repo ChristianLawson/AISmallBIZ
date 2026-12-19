@@ -219,9 +219,9 @@ export function PizzaShopWomensStrategySection() {
           }}
         >
           <p className="text-[15px] leading-relaxed text-foreground">
-            Jon Taffer&apos;s first rule:{" "}
+            A rule inspired by Jon Taffer:{" "}
             <strong>
-              &ldquo;You can&rsquo;t fix what you won&rsquo;t face.&rdquo;
+              You can&rsquo;t fix what you won&rsquo;t face.
             </strong>{" "}
             Here&apos;s what the data actually says about why women choose one
             pizza shop over another: and why it&apos;s a{" "}
@@ -428,7 +428,7 @@ export function PizzaShopWomensStrategySection() {
                   borderLeft: `3px solid ${ACCENT}`,
                 }}
               >
-                <strong className="text-foreground">Taffer Action:</strong>{" "}
+                <strong className="text-foreground">Taffer-style action:</strong>{" "}
                 <span className="text-muted-foreground">
                   Train staff to proactively assist any customer who appears
                   uncomfortable. Visible attentiveness is a deterrent and a
@@ -480,12 +480,12 @@ export function PizzaShopWomensStrategySection() {
                 borderLeft: `3px solid ${ACCENT}`,
               }}
             >
-              <strong className="text-foreground">Taffer says:</strong>{" "}
+              <strong className="text-foreground">Inspired by Taffer:</strong>{" "}
               <span className="text-muted-foreground">
-                &ldquo;When you create a destination food experience, more
+                When you create a destination food experience, more
                 people are drawn to visit: which leads to more social media
                 posts and attracts high-follower influencers who provide rave
-                reviews and massive free advertising.&rdquo;
+                reviews and massive free advertising.
               </span>
             </div>
           </CardContent>
@@ -516,11 +516,11 @@ export function PizzaShopWomensStrategySection() {
               }}
             >
               <p className="text-sm text-foreground">
-                <strong>Taffer insight:</strong>{" "}
+                <strong>Inspired by Taffer:</strong>{" "}
                 <em>
-                  &ldquo;The atmosphere IS your brand promise. If the space
+                  The atmosphere IS your brand promise. If the space
                   feels hostile before anyone opens their mouth, no policy will
-                  fix it.&rdquo;
+                  fix it.
                 </em>
               </p>
             </div>
@@ -548,11 +548,11 @@ export function PizzaShopWomensStrategySection() {
                 borderLeft: `3px solid ${ACCENT}`,
               }}
             >
-              <strong className="text-foreground">Reid Holmes insight:</strong>{" "}
+              <strong className="text-foreground">Inspired by Reid Holmes:</strong>{" "}
               <span className="text-muted-foreground">
-                &ldquo;Your atmosphere IS your brand promise. If the space feels
+                Your atmosphere IS your brand promise. If the space feels
                 unwelcoming before anyone opens their mouth, no menu will fix
-                it.&rdquo;
+                it.
               </span>
             </div>
           </CardContent>
@@ -699,12 +699,12 @@ export function PizzaShopWomensStrategySection() {
           }}
         >
           <p className="text-sm text-foreground leading-relaxed">
-            <strong>Taffer:</strong>{" "}
+            <strong>Inspired by Taffer:</strong>{" "}
             <em>
-              &ldquo;When you create a destination food-and-drink establishment,
+              When you create a destination food-and-drink establishment,
               more people are drawn to visit: which leads to more social media
               posts and attracts high-follower influencers who provide rave
-              reviews and massive free advertising.&rdquo;
+              reviews and massive free advertising.
             </em>
           </p>
         </div>
@@ -902,13 +902,13 @@ export function PizzaShopWomensStrategySection() {
               className="font-display text-[15px] font-semibold italic leading-relaxed"
               style={{ color: "#92400E" }}
             >
-              &ldquo;Appreciated Branding isn&apos;t about a campaign. It&apos;s
+              Appreciated Branding isn&apos;t about a campaign. It&apos;s
               about creating a space where every customer: especially those who
               have historically felt excluded: leaves feeling genuinely valued.
-              That feeling is your most powerful marketing tool.&rdquo;
+              That feeling is your most powerful marketing tool.
             </p>
             <p className="text-xs text-muted-foreground mt-2">
-              : Reid Holmes, <em>Appreciated Branding: This Is the Way</em>
+              Inspired by Reid Holmes, <em>Appreciated Branding: This Is the Way</em>
             </p>
           </div>
         </div>

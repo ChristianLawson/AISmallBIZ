@@ -231,13 +231,13 @@ export function PizzaShopBrandingSection() {
             className="font-display text-lg font-semibold italic leading-relaxed"
             style={{ color: "#92400E" }}
           >
-            &ldquo;Appreciated Branding is about demonstrating genuine care for
+            Appreciated Branding is about demonstrating genuine care for
             customers, solving their problems, and aligning with their values.
             It&rsquo;s about showing customers that they matter: not just for
-            their wallets but as individuals.&rdquo;
+            their wallets but as individuals.
           </p>
           <p className="text-sm text-muted-foreground mt-2">
-            : Reid Holmes, <em>Appreciated Branding: This Is the Way</em>
+            Inspired by Reid Holmes, <em>Appreciated Branding: This Is the Way</em>
           </p>
         </div>
       </div>

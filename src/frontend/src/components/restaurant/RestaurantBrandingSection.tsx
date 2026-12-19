@@ -222,15 +222,15 @@ export function RestaurantBrandingSection() {
           className="font-display text-lg md:text-xl italic font-semibold leading-relaxed mb-3"
           style={{ color: "oklch(0.22 0.02 50)" }}
         >
-          &ldquo;The restaurants that last in New York are not just feeding
+          The restaurants that last in New York are not just feeding
           people. They are providing an experience that people build their lives
-          around. That is Appreciated Branding at its highest expression.&rdquo;
+          around. That is Appreciated Branding at its highest expression.
         </blockquote>
         <cite
           className="text-sm not-italic font-semibold"
           style={{ color: "oklch(0.55 0.14 85)" }}
         >
-          : Reid Holmes, Appreciated Branding
+          Inspired by Reid Holmes, Appreciated Branding
         </cite>
       </div>
 

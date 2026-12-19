@@ -246,10 +246,10 @@ export function RetailTafferSection() {
           className="font-display text-xl md:text-2xl font-bold italic leading-snug mb-3"
           style={{ color: "oklch(0.97 0.006 75)" }}
         >
-          &ldquo;Jon Taffer&apos;s principles of accountability, systems, and
+          Jon Taffer&apos;s principles of accountability, systems, and
           customer experience apply directly to retail. The same questions he
           asks in a failing bar need to be asked in your store: today, before
-          another customer leaves without buying.&rdquo;
+          another customer leaves without buying.
         </blockquote>
         <p className="text-sm" style={{ color: "oklch(0.80 0.008 75)" }}>
           Applied to retail: if your store is struggling, the problem is

@@ -151,12 +151,12 @@ export function GoogleMapsTafferSection() {
           className="font-display text-xl md:text-2xl font-bold italic leading-snug mb-3"
           style={{ color: "oklch(0.97 0.006 75)" }}
         >
-          &ldquo;If your business isn&apos;t showing up on Google Maps, you
+          If your business isn&apos;t showing up on Google Maps, you
           don&apos;t have a business &mdash; you have a secret. And secrets
-          don&apos;t pay bills.&rdquo;
+          don&apos;t pay bills.
         </blockquote>
         <p className="text-sm" style={{ color: "oklch(0.80 0.008 75)" }}>
-          &mdash; Jon Taffer, Bar Rescue. Applied to Google Maps: visibility
+          Inspired by Jon Taffer's Bar Rescue approach. Applied to Google Maps: visibility
           isn&apos;t optional. It&apos;s the price of being in business in 2026.
         </p>
       </div>

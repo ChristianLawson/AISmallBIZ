@@ -280,12 +280,12 @@ export default function OnlineServicesGuide() {
             <div className="rounded-2xl p-7 mb-8 bg-accent-neutral-soft border border-accent-neutral-border">
               <AlertTriangle size={28} className="mb-3 text-accent-neutral" />
               <blockquote className="font-display text-xl md:text-2xl font-bold italic leading-snug mb-3 text-foreground">
-                &ldquo;Using the right tools to launch your business is not
+                Using the right tools to launch your business is not
                 optional. It is the difference between building on concrete and
-                building on sand.&rdquo;
+                building on sand.
               </blockquote>
               <p className="text-[15px] text-muted-readable">
-                Jon Taffer, Bar Rescue. The tools you choose at launch determine
+                Inspired by Jon Taffer's Bar Rescue approach. The tools you choose at launch determine
                 whether you have a real business or a liability.
               </p>
             </div>

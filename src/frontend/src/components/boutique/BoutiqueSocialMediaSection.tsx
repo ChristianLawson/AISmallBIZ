@@ -269,12 +269,12 @@ export function BoutiqueSocialMediaSection() {
         data-ocid="boutique-guide.social_reid_insight"
       >
         <p className="font-display text-base font-semibold italic text-foreground mb-2">
-          &ldquo;Fashion is emotional &mdash; your feed should make followers
+          Fashion is emotional &mdash; your feed should make followers
           feel like insiders. Not customers. Not transactions. People who are in
-          on something special.&rdquo;
+          on something special.
         </p>
         <p className="text-xs text-muted-foreground">
-          &mdash; Reid Holmes, Appreciated Branding. The boutiques that win on
+          Inspired by Reid Holmes, Appreciated Branding. The boutiques that win on
           Instagram don&rsquo;t post products &mdash; they post identity. Your
           grid should make a 28-year-old woman feel that following you means she
           has better taste. That feeling is what drives the purchase.

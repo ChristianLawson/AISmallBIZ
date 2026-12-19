@@ -11,7 +11,6 @@ const PRIMARY_LINKS = [
   { to: "/cloud-monitoring" as const, label: "Website Health" },
   { to: "/faq" as const, label: "FAQ" },
   { to: "/ask-a-question" as const, label: "Ask a Small Business Question" },
-  { to: "/ux-scenarios" as const, label: "Success Stories" },
   { to: "/personas" as const, label: "Owner Journeys" },
   { to: "/about" as const, label: "About" },
 ];
@@ -179,7 +178,13 @@ export function Footer() {
               </a>
             </p>
             <p className="text-xs text-muted-decorative">
-              AISmallBiz™ is a registered trademark of Christian Lawson.
+              AISmallBiz™ is a trademark of Christian Lawson.
+            </p>
+            <p className="text-xs text-muted-decorative">
+              AISmallBiz is an independent site. It is not affiliated with,
+              sponsored by, or endorsed by Jon Taffer, Bar Rescue, or Reid
+              Holmes. Their names appear only to credit the ideas that these
+              guides discuss.
             </p>
           </div>
           <div className="flex items-center gap-4">

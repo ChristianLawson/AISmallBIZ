@@ -195,11 +195,11 @@ export function PizzaShopTafferSection() {
           className="font-display text-xl md:text-2xl font-bold italic leading-snug mb-3"
           style={{ color: "#FEF3C7" }}
         >
-          &ldquo;I don&rsquo;t rescue bars. I rescue owners. The bar is just the
-          symptom.&rdquo;
+          I don&rsquo;t rescue bars. I rescue owners. The bar is just the
+          symptom.
         </blockquote>
         <p className="text-sm" style={{ color: "#FDE68A" }}>
-          : Jon Taffer, Bar Rescue. For pizza shops: if your average ticket is
+          Inspired by Jon Taffer's Bar Rescue approach. For pizza shops: if your average ticket is
           under $12, that is an ownership decision. Culture you tolerate is
           culture you create.
         </p>

@@ -72,7 +72,6 @@ const StartYourBusinessGuide = lazy(
 );
 const TafferAdvice = lazy(() => import("@/pages/TafferAdvice"));
 const TermsOfUse = lazy(() => import("@/pages/TermsOfUse"));
-const UXScenarios = lazy(() => import("@/pages/UXScenarios"));
 const AccountantsGuide = lazy(
   () => import("@/pages/ai-job-guides/AccountantsGuide"),
 );
@@ -421,12 +420,6 @@ const startHereRoute = createRoute({
   component: StartHerePage,
 });
 
-const uxScenariosRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/ux-scenarios",
-  component: UXScenarios,
-});
-
 const personasRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/personas",
@@ -579,7 +572,6 @@ const routeTree = rootRoute.addChildren([
   boutiqueGuideRoute,
   startYourBusinessRoute,
   startHereRoute,
-  uxScenariosRoute,
   personasRoute,
   aboutRoute,
   privacyPolicyRoute,

@@ -147,12 +147,12 @@ export function BusinessPlanningTafferSection() {
           className="font-display text-xl md:text-2xl font-bold italic leading-snug mb-3"
           style={{ color: "oklch(0.97 0.006 75)" }}
         >
-          &ldquo;A business without a plan isn&rsquo;t a business &mdash;
+          A business without a plan isn&rsquo;t a business &mdash;
           it&rsquo;s a wish. And wishes don&rsquo;t pay your rent, your staff,
-          or your vendors.&rdquo;
+          or your vendors.
         </blockquote>
         <p className="text-sm" style={{ color: "oklch(0.80 0.008 75)" }}>
-          &mdash; Jon Taffer, Bar Rescue. Applied to business planning: a plan
+          Inspired by Jon Taffer's Bar Rescue approach. Applied to business planning: a plan
           isn&rsquo;t a nice-to-have. It&rsquo;s your operating system.
         </p>
       </div>

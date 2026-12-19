@@ -279,7 +279,7 @@ export default function TermsOfUse() {
       <section className="bg-background">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 text-center">
           <p className="text-sm text-muted-decorative">
-            AISmallBiz (TM) is a registered trademark of Christian Lawson. These
+            AISmallBiz (TM) is a trademark of Christian Lawson. These
             Terms of Use may be updated over time. The date above shows when
             they were last reviewed.
           </p>

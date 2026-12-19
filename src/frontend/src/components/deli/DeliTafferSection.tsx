@@ -137,11 +137,11 @@ export function DeliTafferSection() {
           className="font-display text-xl md:text-2xl font-bold italic leading-snug mb-3"
           style={{ color: "oklch(0.97 0.006 75)" }}
         >
-          &ldquo;I do not rescue bars. I rescue owners. The bar is just the
-          symptom.&rdquo;
+          I do not rescue bars. I rescue owners. The bar is just the
+          symptom.
         </blockquote>
         <p className="text-sm" style={{ color: "oklch(0.80 0.008 75)" }}>
-          : Jon Taffer, Bar Rescue. Applied to delis, this means: if your deli
+          Inspired by Jon Taffer's Bar Rescue approach. Applied to delis, this means: if your deli
           is struggling, the problem is decisions: and decisions can change.
         </p>
       </div>

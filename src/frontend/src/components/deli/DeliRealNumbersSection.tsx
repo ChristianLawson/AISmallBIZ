@@ -149,7 +149,7 @@ export function DeliRealNumbersSection() {
                 Danger
               </th>
               <th className="text-left px-4 py-3 font-semibold text-[#6366F1]">
-                Taffer Says
+                The Taffer Approach
               </th>
             </tr>
           </thead>

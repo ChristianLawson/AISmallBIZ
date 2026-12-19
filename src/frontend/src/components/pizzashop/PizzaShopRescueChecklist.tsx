@@ -318,11 +318,11 @@ export function PizzaShopRescueChecklist() {
           className="font-display text-xl md:text-2xl font-bold italic leading-snug mb-3"
           style={{ color: "#FEF3C7" }}
         >
-          &ldquo;I do not rescue bars. I rescue owners. The bar is just the
-          symptom.&rdquo;
+          I do not rescue bars. I rescue owners. The bar is just the
+          symptom.
         </blockquote>
         <p className="text-sm" style={{ color: "#FDE68A" }}>
-          : Jon Taffer, Bar Rescue. For pizza shops: if your food cost is over
+          Inspired by Jon Taffer's Bar Rescue approach. For pizza shops: if your food cost is over
           30%, that is an ownership decision. If your staff does not upsell,
           that is a training decision. The culture you tolerate is the culture
           you create.

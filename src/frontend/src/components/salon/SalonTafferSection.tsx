@@ -167,11 +167,11 @@ export function SalonTafferSection() {
           className="font-display text-xl md:text-2xl font-bold italic leading-snug mb-3"
           style={{ color: "oklch(0.97 0.006 75)" }}
         >
-          &ldquo;I don&apos;t rescue bars. I rescue owners. The bar is just the
-          symptom.&rdquo;
+          I don&apos;t rescue bars. I rescue owners. The bar is just the
+          symptom.
         </blockquote>
         <p className="text-sm" style={{ color: "oklch(0.80 0.008 75)" }}>
-          : Jon Taffer, Bar Rescue. Applied to your salon: if your business is
+          Inspired by Jon Taffer's Bar Rescue approach. Applied to your salon: if your business is
           struggling, the problem is decisions: and decisions can change today.
         </p>
       </div>
@@ -191,7 +191,7 @@ export function SalonTafferSection() {
                   borderLeft: "3px solid oklch(0.28 0.12 330 / 0.3)",
                 }}
               >
-                &ldquo;{p.quote}&rdquo;
+                {p.quote}
               </blockquote>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 {p.detail}

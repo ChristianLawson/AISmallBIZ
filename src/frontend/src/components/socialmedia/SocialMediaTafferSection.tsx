@@ -149,12 +149,12 @@ export function SocialMediaTafferSection() {
           className="font-display text-xl md:text-2xl font-bold italic leading-snug mb-3"
           style={{ color: "oklch(0.97 0.006 75)" }}
         >
-          &ldquo;Posting a blurry photo of your lunch and calling it social
+          Posting a blurry photo of your lunch and calling it social
           media marketing is like putting a sign on your door that says &apos;we
-          don&apos;t really care.&apos; Your customers can tell.&rdquo;
+          don&apos;t really care.&apos; Your customers can tell.
         </blockquote>
         <p className="text-sm" style={{ color: "oklch(0.80 0.008 75)" }}>
-          &mdash; Jon Taffer, Bar Rescue. Applied to social media: if your
+          Inspired by Jon Taffer's Bar Rescue approach. Applied to social media: if your
           content looks lazy, your brand looks lazy.
         </p>
       </div>

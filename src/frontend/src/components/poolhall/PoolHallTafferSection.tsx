@@ -114,11 +114,11 @@ export function PoolHallTafferSection() {
           className="font-display text-xl md:text-2xl font-bold italic leading-snug mb-3"
           style={{ color: "oklch(0.97 0.006 75)" }}
         >
-          &ldquo;I don&rsquo;t rescue bars. I rescue owners. The bar is just the
-          symptom.&rdquo;
+          I don&rsquo;t rescue bars. I rescue owners. The bar is just the
+          symptom.
         </blockquote>
         <p className="text-sm" style={{ color: "oklch(0.80 0.008 75)" }}>
-          : Jon Taffer, Bar Rescue. For pool halls: if women aren&rsquo;t coming
+          Inspired by Jon Taffer's Bar Rescue approach. For pool halls: if women aren&rsquo;t coming
           back, that&rsquo;s an ownership decision. Culture you tolerate is
           culture you create.
         </p>
